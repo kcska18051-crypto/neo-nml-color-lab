@@ -430,8 +430,8 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     grid-template-columns: minmax(4.6rem, 25%) minmax(0, 1fr);
     align-items: start;
     gap: clamp(.9rem, 5vw, 1.45rem);
-    margin: clamp(8rem, 40vw, 13rem) 0 0;
-    padding: 1.15rem clamp(1rem, 5vw, 1.5rem) 1.2rem;
+    margin: calc(clamp(8rem, 40vw, 13rem) - .5625rem) 0 0;
+    padding: 1.15rem clamp(1rem, 5vw, 1.5rem) 1.7625rem;
   }
   .finish-detail, .coating { position: static; width: auto; }
   .finish-detail::before, .finish-detail::after { content: none; }
