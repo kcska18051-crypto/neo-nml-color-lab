@@ -614,3 +614,62 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .about-scenes img { object-position: center 66%; transform-origin: 90% 71%; scale: 1.1; }
   .about-product-stage { right: auto; left: 19%; bottom: 1.12rem; width: clamp(10rem, 53vw, 21rem); }
 }
+
+.catalog-entry {
+  border-bottom: 1px solid #d6dce0;
+  background: linear-gradient(145deg, #fff 40%, #edf1f2);
+}
+.catalog-entry-layout { padding-block: clamp(3rem, 6vw, 5.75rem); }
+.catalog-entry h2, .catalog-main h1 {
+  max-width: 20ch;
+  margin: 0 0 .85rem;
+  font: 750 clamp(2.2rem, 5.2vw, 4.7rem)/1 'Exo 2', system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+.catalog-entry p { margin: 0 0 1.5rem; color: #465157; }
+.make-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.make-grid a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.75rem;
+  padding: .8rem 1rem;
+  border: 1px solid #cfd7db;
+  border-bottom: 2px solid #a0b82e;
+  background: linear-gradient(148deg, #fff 30%, #edf1f3);
+  font: 750 1.16rem/1.15 'Exo 2', system-ui, sans-serif;
+  text-decoration: none;
+}
+.make-grid a:hover { background: linear-gradient(148deg, #fff, #e5edc8); }
+.make-grid a [aria-hidden] { color: #637e08; }
+.catalog-all {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding: .5rem 0;
+  font-weight: 800;
+  text-underline-offset: .25em;
+}
+.catalog-header { background: linear-gradient(150deg, #fff, #e6ebed); border-bottom: 1px solid #d0d2d4; }
+.catalog-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.4rem; }
+.catalog-header img { display: block; width: clamp(8rem, 30vw, 12.25rem); height: auto; }
+.catalog-header a { font-size: .9rem; }
+.catalog-main { padding-block: clamp(2rem, 5vw, 4rem); }
+.catalog-main h1 { margin-block: .8rem 1.4rem; }
+.shade-group + .shade-group { margin-top: 2rem; }
+.shade-group h2 { font-size: clamp(1.35rem, 3vw, 2rem); }
+.shade-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #d0d2d4; }
+.shade-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .55rem 0; border-bottom: 1px solid #e4e8eb; }
+.shade-list small { color: #465157; }
+@media (max-width: 36rem) {
+  .make-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .make-grid a { min-height: 3.65rem; padding-inline: .65rem; font-size: 1rem; }
+}
