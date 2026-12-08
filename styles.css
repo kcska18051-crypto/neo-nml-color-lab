@@ -659,11 +659,11 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .catalog-entry-heading p { grid-area: description; margin: 0; }
 .catalog-entry-cta {
   grid-area: action;
+  align-self: end;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   min-height: 2.7rem;
-  margin-top: .15rem;
   padding: .5rem clamp(.65rem, 2vw, 1.2rem);
   border: 1px solid #91a16c9b;
   border-radius: .45rem;
@@ -678,7 +678,6 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 @media (max-width: 42rem) {
   .catalog-entry-heading { grid-template-areas: "title title" "description action"; gap: .2rem .55rem; }
   .catalog-entry-heading p { font-size: .84rem; }
-  .catalog-entry-cta { margin-top: 0; }
 }
 .catalog-entry h2::after {
   content: '';
