@@ -15,25 +15,60 @@ a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .site-header {
   position: absolute;
-  inset: 0 0 auto;
+  inset: .65rem 0 auto;
   z-index: 2;
-  filter: drop-shadow(0 .5rem .65rem #18212629);
+  width: min(90rem, calc(100% - 1.5rem));
+  margin-inline: auto;
 }
 .site-header::before, .site-header::after {
   content: '';
   position: absolute;
-  z-index: -1;
+  inset: 0;
   pointer-events: none;
 }
 .site-header::before {
-  inset: 0;
-  background: linear-gradient(108deg, #a4c012 0 35%, #f5a749 90%, #e66c10 100%);
-  clip-path: polygon(0 0, 100% 0, 97.3% 89%, 34.8% 89%, 33.2% 100%, 0 100%);
+  z-index: -1;
+  border: 1px solid #fff9;
+  border-radius: 1.5rem;
+  background: linear-gradient(161deg, #ffffffeb, #f8fafbc4 58%, #edf2f7b5);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #ffffff90, 0 .65rem 1.5rem #16232524;
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
 }
 .site-header::after {
-  inset: 0 .45rem .16rem 0;
-  background: linear-gradient(172deg, #fff 3%, #f7f9f9 39%, #e3e8eb 78%, #f7f8f8 100%);
-  clip-path: polygon(0 0, 100% 0, 97.4% 87%, 34.5% 87%, 32.9% 100%, 0 100%);
+  z-index: -1;
+  inset: auto 1.15rem 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--lime) 21%, transparent 46%, transparent 84%, var(--orange));
+}
+@supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+  @media (min-width: 55.001rem) {
+    .site-header::before {
+      clip-path: shape(
+        from 0 24%, curve to 1.7% 0 with 0 8% / .65% 0,
+        line to 98.3% 0, curve to 100% 24% with 99.35% 0 / 100% 8%,
+        line to 100% 52%, curve to 97% 90% with 99.2% 67% / 98.8% 90%,
+        line to 38.6% 90%, curve to 31.5% 100% with 35% 90% / 34.8% 100%,
+        line to 1.7% 100%, curve to 0 76% with .65% 100% / 0 92%,
+        close
+      );
+    }
+    .site-header::after {
+      inset: 0;
+      height: auto;
+      border-radius: 0;
+      background: linear-gradient(90deg, transparent 24%, #b8d328 31%, #b0cb1f 35%, transparent 43%, transparent 93%, #f7a34d 97%, #ef7f1a);
+      clip-path: shape(
+        from 1.7% 98%, line to 31.5% 98%,
+        curve to 38.6% 88% with 34.8% 98% / 35% 88%,
+        line to 97% 88%, curve to 100% 50% with 98.8% 88% / 99.2% 65%,
+        line to 100% 53%, curve to 97% 92% with 99.2% 69% / 98.8% 92%,
+        line to 38.6% 92%, curve to 31.5% 100% with 35% 92% / 34.8% 100%,
+        line to 1.7% 100%, close
+      );
+    }
+  }
 }
 .header {
   display: flex;
@@ -172,9 +207,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.75rem); }
 .section { padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); font-family: system-ui, sans-serif; }
 @media (max-width: 55rem) {
-  .site-header::before { clip-path: polygon(0 0, 100% 0, 100% 60%, 94% 100%, 0 100%); }
-  .site-header::after { inset: 0 .25rem .15rem 0; clip-path: polygon(0 0, 100% 0, 100% 56%, 93.5% 100%, 0 100%); }
-  .header { min-height: 4.25rem; padding-inline-end: .55rem; gap: .65rem; }
+  .site-header::before { border-radius: 1.15rem; }
+  .site-header::after { height: 2px; }
+  .header { min-height: 4.25rem; padding-inline-end: 0; gap: .65rem; }
   .brand { flex-basis: min(55%, 12rem); min-width: 0; }
   .menu-toggle {
     display: inline-flex;
@@ -182,8 +217,9 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     align-items: center;
     min-height: 2.75rem;
     padding: .42rem .72rem;
-    border: 1px solid #65722c;
-    background: #e9f1c9;
+    border: 1px solid #84954280;
+    border-radius: 999px;
+    background: linear-gradient(150deg, #f7faeb, #dce8ae);
     color: var(--ink);
     font: 800 .87rem Manrope, system-ui, sans-serif;
     cursor: pointer;
@@ -213,8 +249,11 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     max-width: 23rem;
     margin-left: auto;
     padding: .45rem .9rem;
-    border-top: 2px solid var(--lime);
-    background: linear-gradient(155deg, #fff, #eef1f2);
+    border: 1px solid #ffffffd9;
+    border-radius: 1.05rem;
+    background: linear-gradient(155deg, #fffffff2, #eef1f2df);
+    backdrop-filter: blur(20px) saturate(1.35);
+    -webkit-backdrop-filter: blur(20px) saturate(1.35);
     box-shadow: 0 .6rem 1.3rem #1c251a38;
   }
   .header nav a { display: block; padding: .65rem .3rem; font-size: .94rem; }
