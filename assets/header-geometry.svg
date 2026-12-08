@@ -1,22 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 124" preserveAspectRatio="none">
   <defs>
     <linearGradient id="white" x2="0" y2="1">
-      <stop stop-color="#fff" stop-opacity=".92"/><stop offset=".19" stop-color="#fff" stop-opacity=".76"/><stop offset=".72" stop-color="#f6fafc" stop-opacity=".64"/><stop offset="1" stop-color="#fff" stop-opacity=".88"/>
+      <stop offset="0" stop-color="#f7fafb" stop-opacity=".98"/>
+      <stop offset=".06" stop-color="#fff" stop-opacity=".98"/>
+      <stop offset=".21" stop-color="#dfe6e9" stop-opacity=".92"/>
+      <stop offset=".52" stop-color="#f8fbfc" stop-opacity=".95"/>
+      <stop offset=".81" stop-color="#e6ebee" stop-opacity=".93"/>
+      <stop offset=".95" stop-color="#cbd5da" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#f9fbfc" stop-opacity=".98"/>
     </linearGradient>
     <linearGradient id="silver" x2="0" y2="1">
-      <stop stop-color="#fff" stop-opacity=".88"/><stop offset=".22" stop-color="#f5f9fc" stop-opacity=".68"/><stop offset=".73" stop-color="#e9f0f3" stop-opacity=".55"/><stop offset="1" stop-color="#f9fcfd" stop-opacity=".8"/>
+      <stop offset="0" stop-color="#f6fafc" stop-opacity=".99"/>
+      <stop offset=".05" stop-color="#aebbc3" stop-opacity=".98"/>
+      <stop offset=".16" stop-color="#c9d3d9" stop-opacity=".92"/>
+      <stop offset=".46" stop-color="#e5ebee" stop-opacity=".91"/>
+      <stop offset=".78" stop-color="#f0f4f5" stop-opacity=".94"/>
+      <stop offset=".94" stop-color="#becbd1" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#f7fafb" stop-opacity=".95"/>
     </linearGradient>
     <linearGradient id="lime" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#739306"/><stop offset=".27" stop-color="#c3e535"/><stop offset=".6" stop-color="#a5c719"/><stop offset=".86" stop-color="#e2f794"/><stop offset="1" stop-color="#f1faca"/>
+      <stop offset="0" stop-color="#526a06" stop-opacity="1"/>
+      <stop offset=".19" stop-color="#789e05" stop-opacity="1"/>
+      <stop offset=".39" stop-color="#a0cc0e" stop-opacity="1"/>
+      <stop offset=".5" stop-color="#dcf75c" stop-opacity="1"/>
+      <stop offset=".58" stop-color="#b8dd1a" stop-opacity="1"/>
+      <stop offset=".76" stop-color="#85ab04" stop-opacity="1"/>
+      <stop offset=".91" stop-color="#d9ee75" stop-opacity="1"/>
+      <stop offset="1" stop-color="#eef6bd" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="orange" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#a6450b"/><stop offset=".31" stop-color="#ec791c"/><stop offset=".66" stop-color="#ffb05c"/><stop offset=".83" stop-color="#eb7314"/><stop offset="1" stop-color="#ffe1b5"/>
+      <stop offset="0" stop-color="#6d3217" stop-opacity="1"/>
+      <stop offset=".22" stop-color="#b45013" stop-opacity="1"/>
+      <stop offset=".45" stop-color="#e66e12" stop-opacity="1"/>
+      <stop offset=".59" stop-color="#ffb457" stop-opacity="1"/>
+      <stop offset=".66" stop-color="#ffce80" stop-opacity="1"/>
+      <stop offset=".75" stop-color="#eb7818" stop-opacity="1"/>
+      <stop offset=".89" stop-color="#b74b0b" stop-opacity="1"/>
+      <stop offset="1" stop-color="#f8c284" stop-opacity="1"/>
     </linearGradient>
+    <pattern id="satin" width="2.8" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <path d="M0 .5H2.8" stroke="#fff" stroke-opacity=".2" stroke-width=".27"/>
+      <path d="M0 1.8H2.8" stroke="#52616a" stroke-opacity=".14" stroke-width=".21"/>
+    </pattern>
+    <linearGradient id="chrome" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#f4f8fa" stop-opacity=".72"/>
+      <stop offset=".3" stop-color="#b9c7cf" stop-opacity=".66"/>
+      <stop offset=".58" stop-color="#fff" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#a5b3bb" stop-opacity=".65"/>
+    </linearGradient>
+    <clipPath id="satin-surfaces"><use href="#logo-surface"/><use href="#navigation-surface"/></clipPath>
   </defs>
-  <path d="M0 0H364C333 0 313 23 295 53C273 91 254 124 222 124H0Z" fill="url(#white)"/>
-  <path d="M222 124C254 124 273 91 295 53C313 23 333 0 364 0H391C360 0 341 26 322 57C300 96 283 124 250 124Z" fill="url(#lime)"/>
-  <path d="M391 0H911C887 0 882 27 875 54C864 94 854 121 823 121H264C289 114 306 85 322 57C341 26 360 0 391 0Z" fill="url(#silver)"/>
-  <path d="M823 121C854 121 864 94 875 54C882 27 887 0 911 0H928C905 9 899 35 892 63C882 101 872 121 842 121Z" fill="url(#orange)"/>
-
-  <path d="M0 .45H911M0 123.5H220M268 120.5H821" fill="none" stroke="#fff" stroke-opacity=".69"/>
+  <path id="logo-surface" d="M0 0H364C333 0 313 23 295 53C273 91 254 124 222 124H0Z" fill="url(#white)"/>
+  <path id="lime-edge" d="M222 124C254 124 273 91 295 53C313 23 333 0 364 0H391C360 0 341 26 322 57C300 96 283 124 250 124Z" fill="url(#lime)"/>
+  <path id="navigation-surface" d="M391 0H911C887 0 882 27 875 54C864 94 854 121 823 121H264C289 114 306 85 322 57C341 26 360 0 391 0Z" fill="url(#silver)"/>
+  <path id="orange-edge" d="M823 121C854 121 864 94 875 54C882 27 887 0 911 0H928C905 9 899 35 892 63C882 101 872 121 842 121Z" fill="url(#orange)"/>
+  <rect width="100%" height="100%" clip-path="url(#satin-surfaces)" fill="url(#satin)" opacity=".67"/>
+  <path d="M0 1H911M0 123H222C254 123 273 91 295 53C313 23 333 1 364 1M266 120H823C854 120 864 94 875 54C882 27 887 1 911 1" fill="none" stroke="url(#chrome)" stroke-width="1.2"/>
+  <path d="M233 123C263 120 281 91 304 53C326 18 343 4 376 1M831 120C860 117 873 87 882 54C892 22 898 6 922 1" fill="none" stroke="#fff6bc" stroke-opacity=".68" stroke-width="1"/>
 </svg>
