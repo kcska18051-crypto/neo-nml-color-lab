@@ -713,8 +713,6 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   display: block;
   width: 100%;
   height: auto;
-  filter: grayscale(1);
-  transition: filter 360ms ease, transform 360ms ease;
 }
 .make-card-caption {
   display: flex;
@@ -725,29 +723,98 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   font-size: clamp(.9rem, 2vw, 1.36rem);
 }
 .make-card-arrow { color: #6c8707; transition: transform 220ms ease; }
-.make-grid .make-card-shade {
-  position: absolute;
-  top: .38rem;
-  right: .5rem;
-  color: #20242b;
-  font: 700 clamp(.59rem, 1vw, .72rem)/1 Manrope, system-ui, sans-serif;
-  opacity: 0;
-  transition: opacity 220ms ease;
+@property --paint-reveal {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -14%;
 }
-.make-card--lada { --paint-preview: sepia(.74) saturate(1.75) hue-rotate(85deg) brightness(.79); }
-.make-card--renault { --paint-preview: sepia(.75) saturate(1.85) hue-rotate(175deg) brightness(.78); }
-.make-card--volkswagen { --paint-preview: sepia(.75) saturate(4.2) hue-rotate(316deg) brightness(.86); }
-.make-card--hyundai { --paint-preview: sepia(.85) saturate(2.75) hue-rotate(177deg) brightness(.69); }
-.make-card--kia { --paint-preview: sepia(.72) saturate(1.9) hue-rotate(337deg) brightness(.72); }
-.make-card--toyota { --paint-preview: grayscale(1) brightness(.62) contrast(1.06); }
-.make-card:is(:hover, :focus-visible) img { filter: var(--paint-preview); transform: scale(1.025); }
-.make-card:is(:hover, :focus-visible) .make-card-shade { opacity: 1; }
-.make-card:is(:hover, :focus-visible) .make-card-arrow { transform: translate(.12rem, -.12rem); }
+.make-preview { position: relative; min-width: 0; }
+.make-preview--lada { --paint: #46905b; --paint-mask: url("assets/car-mask-lada.svg"); }
+.make-preview--renault { --paint: #5178ac; --paint-mask: url("assets/car-mask-renault.svg"); }
+.make-preview--volkswagen { --paint: #bd3d36; --paint-mask: url("assets/car-mask-volkswagen.svg"); }
+.make-preview--hyundai { --paint: #385b92; --paint-mask: url("assets/car-mask-hyundai.svg"); }
+.make-preview--kia { --paint: #98624e; --paint-mask: url("assets/car-mask-kia.svg"); }
+.make-preview--toyota { --paint: #72787e; --paint-mask: url("assets/car-mask-toyota.svg"); }
+.paint-wave {
+  --paint-reveal: -14%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(106deg,#000 calc(var(--paint-reveal) - 9%),transparent calc(var(--paint-reveal) + 9%));
+  mask-image: linear-gradient(106deg,#000 calc(var(--paint-reveal) - 9%),transparent calc(var(--paint-reveal) + 9%));
+  transition: --paint-reveal 680ms cubic-bezier(.22, .7, .27, 1);
+}
+.paint-wave::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paint);
+  -webkit-mask: var(--paint-mask) center / 100% 100% no-repeat;
+  mask: var(--paint-mask) center / 100% 100% no-repeat;
+}
+.make-grid a .make-card-shade {
+  position: absolute;
+  inset: .42rem .48rem auto auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .26rem;
+  padding: .17rem .23rem;
+  color: #20242b;
+  background: #f6f8f8e8;
+  font: 750 clamp(.57rem, 1vw, .72rem)/1.15 Manrope, system-ui, sans-serif;
+  opacity: 0;
+  translate: 0 -2px;
+  transition: opacity 210ms ease, translate 210ms ease;
+}
+.make-card-shade::before, .make-preview-toggle span {
+  content: '';
+  width: .73rem;
+  height: .73rem;
+  border: 1px solid #1a242340;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#ffffff62,transparent 55%,#151b1c40),var(--paint);
+}
+.make-preview-toggle {
+  position: absolute;
+  top: .1rem;
+  left: .15rem;
+  display: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.make-preview-toggle span {
+  box-sizing: content-box;
+  width: .92rem;
+  height: .92rem;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #35424a70;
+}
+.make-preview-toggle[aria-pressed="true"] span { box-shadow: 0 0 0 2px #5c7408; }
+.catalog-entry .paint-preview-note { margin: .7rem 0 0; font-size: .77rem; }
+.make-preview.is-previewing .paint-wave,
+.make-card:focus-visible .paint-wave { --paint-reveal: 116%; }
+.make-preview.is-previewing .make-card-shade,
+.make-card:focus-visible .make-card-shade { opacity: 1; translate: none; transition-delay: 125ms; }
+.make-card:focus-visible .make-card-arrow { transform: translate(.12rem,-.12rem); }
+@media (hover: hover) and (pointer: fine) {
+  .make-card:hover .paint-wave { --paint-reveal: 116%; }
+  .make-card:hover .make-card-shade { opacity: 1; translate: none; transition-delay: 125ms; }
+  .make-card:hover .make-card-arrow { transform: translate(.12rem,-.12rem); }
+}
 @media (max-width: 42rem) {
-  .make-grid--visual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .make-grid--visual { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .make-card-caption { padding: .46rem .55rem .52rem; }
 }
+@media (max-width: 42rem), (hover: none) {
+  .make-preview-toggle { display: grid; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .make-card-image img, .make-grid .make-card-shade, .make-card-arrow { transition: none; }
-  .make-card:is(:hover, :focus-visible) img, .make-card:is(:hover, :focus-visible) .make-card-arrow { transform: none; }
+  .paint-wave, .make-grid a .make-card-shade, .make-card-arrow { transition: none !important; }
+  .make-card:is(:hover,:focus-visible) .make-card-arrow { transform: none; }
 }

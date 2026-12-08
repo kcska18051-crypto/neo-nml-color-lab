@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Неоэнамель — Технология точного цвета</title>
-  <link rel="stylesheet" href="styles.css?v=20261208-car-cards-2">
+  <link rel="stylesheet" href="styles.css?v=20261208-paint-wave">
 </head>
 <body>
   <header class="site-header">
@@ -73,61 +73,74 @@
         <h2 id="colors-title">Цвета по маркам автомобилей</h2>
         <p>Выберите марку, чтобы посмотреть её оттенки.</p>
         <ul class="make-grid make-grid--visual">
-          <li>
-            <a class="make-card make-card--lada" href="colors/?make=lada">
+          <li class="make-preview make-preview--lada">
+            <a class="make-card" href="colors/?make=lada">
               <span class="make-card-image">
                 <img src="assets/car-lada.webp" alt="" width="448" height="236" loading="lazy">
+                <span class="paint-wave" aria-hidden="true"></span>
                 <span class="make-card-shade" aria-hidden="true">Изумруд 385</span>
               </span>
               <span class="make-card-caption"><span>Lada</span><span class="make-card-arrow" aria-hidden="true">↗</span></span>
             </a>
+            <button class="make-preview-toggle" type="button" aria-label="Показать оттенок: Lada" aria-pressed="false"><span aria-hidden="true"></span></button>
           </li>
-          <li>
-            <a class="make-card make-card--renault" href="colors/?make=renault">
+          <li class="make-preview make-preview--renault">
+            <a class="make-card" href="colors/?make=renault">
               <span class="make-card-image">
                 <img src="assets/car-renault.webp" alt="" width="448" height="236" loading="lazy">
+                <span class="paint-wave" aria-hidden="true"></span>
                 <span class="make-card-shade" aria-hidden="true">Bleu Mineral RNF</span>
               </span>
               <span class="make-card-caption"><span>Renault</span><span class="make-card-arrow" aria-hidden="true">↗</span></span>
             </a>
+            <button class="make-preview-toggle" type="button" aria-label="Показать оттенок: Renault" aria-pressed="false"><span aria-hidden="true"></span></button>
           </li>
-          <li>
-            <a class="make-card make-card--volkswagen" href="colors/?make=volkswagen">
+          <li class="make-preview make-preview--volkswagen">
+            <a class="make-card" href="colors/?make=volkswagen">
               <span class="make-card-image">
                 <img src="assets/car-volkswagen.webp" alt="" width="448" height="236" loading="lazy">
+                <span class="paint-wave" aria-hidden="true"></span>
                 <span class="make-card-shade" aria-hidden="true">Tornado Red LY3D</span>
               </span>
               <span class="make-card-caption"><span>Volkswagen</span><span class="make-card-arrow" aria-hidden="true">↗</span></span>
             </a>
+            <button class="make-preview-toggle" type="button" aria-label="Показать оттенок: Volkswagen" aria-pressed="false"><span aria-hidden="true"></span></button>
           </li>
-          <li>
-            <a class="make-card make-card--hyundai" href="colors/?make=hyundai">
+          <li class="make-preview make-preview--hyundai">
+            <a class="make-card" href="colors/?make=hyundai">
               <span class="make-card-image">
                 <img src="assets/car-hyundai.webp" alt="" width="448" height="236" loading="lazy">
+                <span class="paint-wave" aria-hidden="true"></span>
                 <span class="make-card-shade" aria-hidden="true">Blue Sapphire WGM</span>
               </span>
               <span class="make-card-caption"><span>Hyundai</span><span class="make-card-arrow" aria-hidden="true">↗</span></span>
             </a>
+            <button class="make-preview-toggle" type="button" aria-label="Показать оттенок: Hyundai" aria-pressed="false"><span aria-hidden="true"></span></button>
           </li>
-          <li>
-            <a class="make-card make-card--kia" href="colors/?make=kia">
+          <li class="make-preview make-preview--kia">
+            <a class="make-card" href="colors/?make=kia">
               <span class="make-card-image">
                 <img src="assets/car-kia.webp" alt="" width="448" height="236" loading="lazy">
+                <span class="paint-wave" aria-hidden="true"></span>
                 <span class="make-card-shade" aria-hidden="true">Sienna Brown S4N</span>
               </span>
               <span class="make-card-caption"><span>Kia</span><span class="make-card-arrow" aria-hidden="true">↗</span></span>
             </a>
+            <button class="make-preview-toggle" type="button" aria-label="Показать оттенок: Kia" aria-pressed="false"><span aria-hidden="true"></span></button>
           </li>
-          <li>
-            <a class="make-card make-card--toyota" href="colors/?make=toyota">
+          <li class="make-preview make-preview--toyota">
+            <a class="make-card" href="colors/?make=toyota">
               <span class="make-card-image">
                 <img src="assets/car-toyota.webp" alt="" width="448" height="236" loading="lazy">
+                <span class="paint-wave" aria-hidden="true"></span>
                 <span class="make-card-shade" aria-hidden="true">Magnetic Grey 1G3</span>
               </span>
               <span class="make-card-caption"><span>Toyota</span><span class="make-card-arrow" aria-hidden="true">↗</span></span>
             </a>
+            <button class="make-preview-toggle" type="button" aria-label="Показать оттенок: Toyota" aria-pressed="false"><span aria-hidden="true"></span></button>
           </li>
         </ul>
+        <p class="paint-preview-note">Экранная визуализация носит ознакомительный характер. Для оценки оттенка используйте физический выкрас.</p>
         <a class="catalog-all" href="colors/">Все марки и базовые оттенки <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -145,5 +158,6 @@
   <footer class="wrap section" id="contacts"><h2>Контакты</h2><a href="tel:+78001002593">8 800 100-25-93</a></footer>
   <script src="navigation.js?v=scroll-header" defer></script>
   <script src="about-motion.js" defer></script>
+  <script src="paint-preview.js" defer></script>
 </body>
 </html>
