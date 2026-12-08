@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 124" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="white" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#f5f6f6"/>
+    </linearGradient>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="#fbfbfc"/><stop offset=".58" stop-color="#f0f1f2"/><stop offset="1" stop-color="#e5e8ea"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#91b615"/><stop offset=".45" stop-color="#b5d82c"/><stop offset="1" stop-color="#d6ef6d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#db6508"/><stop offset=".56" stop-color="#fa8511"/><stop offset="1" stop-color="#ff9b2e"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0H364C333 0 313 23 295 53C273 91 254 124 222 124H0Z" fill="url(#white)"/>
+  <path d="M222 124C254 124 273 91 295 53C313 23 333 0 364 0H391C360 0 341 26 322 57C300 96 283 124 250 124Z" fill="url(#lime)"/>
+  <path d="M391 0H911C887 0 882 27 875 54C864 94 854 121 823 121H264C289 114 306 85 322 57C341 26 360 0 391 0Z" fill="url(#silver)"/>
+  <path d="M823 121C854 121 864 94 875 54C882 27 887 0 911 0H928C905 9 899 35 892 63C882 101 872 121 842 121Z" fill="url(#orange)"/>
+  <path d="M0 123.5H220M268 120.5H821" fill="none" stroke="#fff" stroke-opacity=".5"/>
+</svg>
