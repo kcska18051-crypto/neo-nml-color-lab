@@ -17,7 +17,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   position: absolute;
   inset: 0 0 auto;
   z-index: 2;
-  --header-shape: url("assets/header-geometry.svg");
+  --header-shape: url("assets/header-geometry.svg?v=ice-2");
 }
 .site-header::before {
   content: '';
@@ -39,15 +39,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   mask: var(--header-shape) center / 100% 100% no-repeat;
   -webkit-backdrop-filter: blur(23px) saturate(1.35);
   backdrop-filter: blur(23px) saturate(1.35);
-  background: linear-gradient(113deg, transparent 39%, #ffffff46 48%, #ffffffa6 50%, #ffffff2c 53%, transparent 62%) -100% 0 / 225% 100% no-repeat;
-  animation: header-glint 13s ease-in-out infinite;
+  background: #f2f7f94d;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask: var(--header-shape) center / 100% 100% no-repeat;
+  mask: var(--header-shape) center / 100% 100% no-repeat;
+  background: linear-gradient(111deg, transparent 38%, #ffffff45 47%, #ffffff80 50%, #ffffff24 54%, transparent 62%) 220% 0 / 225% 100% no-repeat;
+  animation: header-glint 12s ease-in-out infinite;
 }
 @keyframes header-glint {
-  0%, 59% { background-position: 220% 0; }
-  84%, 100% { background-position: -160% 0; }
+  0% { background-position: 190% 0; }
+  20%, 100% { background-position: -135% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-header::after { animation: none; background-position: 120% 0; }
+  .header::before { animation: none; background-position: 79% 0; }
 }
 .header {
   display: grid;
@@ -57,7 +67,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   min-height: clamp(5.1rem, 8.4vw, 7.2rem);
   padding-inline: 0 9.6%;
 }
-.brand { display: block; width: clamp(9rem, 15vw, 13.25rem); margin-left: max(1.15rem, 8.75%); }
+.header > * { z-index: 1; }
+.brand { position: relative; display: block; width: clamp(9rem, 15vw, 13.25rem); margin-left: max(1.15rem, 8.75%); }
 .brand img { display: block; width: 100%; height: auto; }
 .header nav {
   display: flex;
@@ -188,7 +199,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.75rem); }
 .section { padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); font-family: system-ui, sans-serif; }
 @media (max-width: 64rem) {
-  .site-header { --header-shape: url("assets/header-geometry-mobile.svg"); }
+  .site-header { --header-shape: url("assets/header-geometry-mobile.svg?v=ice-2"); }
   .header {
     display: flex;
     min-height: 4.25rem;
