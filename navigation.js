@@ -1,3 +1,4 @@
+const header = document.querySelector('.site-header');
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-navigation');
 
@@ -15,3 +16,12 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
+
+
+function updateHeaderHeight() {
+  header.classList.toggle('is-scrolled', window.scrollY > 56);
+}
+
+window.addEventListener('scroll', updateHeaderHeight, { passive: true });
+window.addEventListener('pageshow', updateHeaderHeight);
+updateHeaderHeight();
