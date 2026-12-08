@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Неоэнамель — Технология точного цвета</title>
-  <link rel="stylesheet" href="styles.css?v=20261208-catalog-grid">
+  <link rel="stylesheet" href="styles.css?v=20261208-product-lineup">
 </head>
 <body>
   <header class="site-header">
@@ -211,9 +211,33 @@
         </ul>
       </div>
     </section>
-    <section class="wrap section" id="products">
-      <h2>Продукция</h2>
-      <ul><li>Базовые эмали</li><li>Акриловый лак — скоро</li></ul>
+    <section class="product-lineup" id="products" aria-labelledby="products-title">
+      <div class="wrap product-lineup-layout">
+        <h2 id="products-title">Продукция</h2>
+        <div class="product-lineup-grid">
+          <article class="lineup-panel lineup-panel--enamel">
+            <div class="lineup-copy">
+              <h3>Базовые эмали</h3>
+              <p>Для локального ремонта и полной окраски кузова. После нанесения эмаль перекрывают лаком.</p>
+              <a class="lineup-link" href="#colors">Выбрать оттенок <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="lineup-render lineup-render--enamel">
+              <img src="assets/neo-base-canister.webp" alt="Канистра базовой эмали «Неоэнамель»" width="630" height="651" loading="lazy">
+              <img src="assets/neo-base-enamel.webp" alt="Банка базовой эмали «Неоэнамель»" width="920" height="920" loading="lazy">
+            </div>
+          </article>
+          <article class="lineup-panel lineup-panel--clear">
+            <div class="lineup-copy">
+              <h3>Акриловый лак</h3>
+              <span class="lineup-status">Скоро</span>
+              <p>Прозрачное финишное покрытие для базовой эмали.</p>
+            </div>
+            <div class="lineup-render lineup-render--clear">
+              <img src="assets/neo-clear-coat.webp" alt="Упаковка акрилового лака «Неоэнамель»" width="590" height="730" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
     <section class="wrap section" id="guide">
       <h2>Как красить</h2>

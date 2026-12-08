@@ -853,3 +853,115 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .marque:is(:hover,:focus-visible) { transform: none; }
   .marque:is(:hover,:focus-visible) .marque-foil::after { animation: none; }
 }
+
+.product-lineup {
+  background: radial-gradient(ellipse at 80% 8%, #e3e9ec, transparent 57%), #f7f9fa;
+  border-bottom: 1px solid #d3dce0;
+}
+.product-lineup-layout { padding-block: clamp(2.75rem, 6vw, 5.3rem); }
+.product-lineup h2 {
+  margin: 0 0 clamp(1.15rem, 2.5vw, 2rem);
+  font: 750 clamp(2.3rem, 5vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
+  letter-spacing: -.035em;
+  transform: skewX(-5deg);
+  transform-origin: left;
+}
+.product-lineup h2::after {
+  content: '';
+  display: block;
+  width: 5.1rem;
+  height: 3px;
+  margin-top: .72rem;
+  background: var(--brand-line);
+}
+.product-lineup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
+  gap: clamp(.75rem, 1.5vw, 1.3rem);
+}
+.lineup-panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  min-height: clamp(21rem, 36vw, 30rem);
+  padding: clamp(1.15rem, 2.4vw, 2.05rem);
+}
+.lineup-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.lineup-panel--enamel {
+  background: radial-gradient(ellipse at 72% 31%, #fff 6%, #e4eaed 53%, #c6d1d6);
+  border: 1px solid #cbd4d9;
+}
+.lineup-panel--enamel::before {
+  background: linear-gradient(159deg, transparent 51%, #fff6 51.2%, transparent 51.7%),
+              radial-gradient(ellipse at 69% 100%, #b0cb1f37, transparent 52%);
+}
+.lineup-panel--clear {
+  color: #f5f7f8;
+  background: radial-gradient(ellipse at 78% 30%, #46545b, #29343a 52%, #1b2429 89%);
+  border: 1px solid #455259;
+}
+.lineup-panel--clear::before {
+  background: linear-gradient(146deg, transparent 57%, #b8cbd02e 57.1%, transparent 57.7%),
+              radial-gradient(ellipse at 70% 97%, #c66e2638, transparent 49%);
+}
+.lineup-copy { position: relative; z-index: 1; }
+.lineup-copy h3 {
+  margin: 0 0 .45rem;
+  font: 750 clamp(1.6rem, 2.9vw, 2.65rem)/1.08 'Exo 2', system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+.lineup-copy p { max-width: 33ch; margin: .65rem 0 0; font-size: clamp(.9rem, 1.35vw, 1rem); line-height: 1.5; color: #3b474e; }
+.lineup-panel--clear p { color: #dde5e8; }
+.lineup-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .82rem;
+  color: #405800;
+  font-weight: 800;
+  text-underline-offset: .22em;
+}
+.lineup-status {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border: 1px solid #e3a76fa6;
+  color: #ffd6ae;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .025em;
+}
+.lineup-render {
+  position: relative;
+  align-self: end;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  min-width: 0;
+  margin: .75rem 0 -.2rem;
+}
+.lineup-render img {
+  display: block;
+  width: auto;
+  height: clamp(8.8rem, 20vw, 16.4rem);
+  max-width: 62%;
+  object-fit: contain;
+  filter: drop-shadow(.4rem .65rem .5rem #1d2a2c61);
+}
+.lineup-render--enamel img:first-child { transform: translateX(.7rem); }
+.lineup-render--enamel img:last-child { height: clamp(7.1rem, 15vw, 12.25rem); margin-left: -1.45rem; }
+.lineup-render--clear img { max-width: 78%; }
+@media (max-width: 42rem) {
+  .product-lineup-grid { grid-template-columns: 1fr; }
+  .lineup-panel { min-height: 0; }
+  .lineup-render { margin-top: .85rem; }
+  .lineup-render img { height: clamp(8.8rem, 39vw, 13rem); }
+  .lineup-render--enamel img:last-child { height: clamp(7rem, 29vw, 10rem); }
+}
