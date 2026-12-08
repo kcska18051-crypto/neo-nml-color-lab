@@ -31,7 +31,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 .site-header::after {
   background: linear-gradient(171deg, white 8%, #e9edef 92%);
-  clip-path: polygon(0 0, 99.1% 0, 96.45% 100%, 33% 100%, 34.6% 74%, 0 74%);
+  clip-path: polygon(0 0, 99.1% 0, 96.45% 100%, 32% 100%, 33% 94%, 0 94%);
 }
 .header {
   display: flex;
@@ -41,7 +41,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   min-height: 6.35rem;
   padding: 0 clamp(1rem, 4vw, 4rem) 0 0;
 }
-.brand { flex: 0 1 16.75rem; transform: translateY(-.55rem); }
+.brand { flex: 0 1 16.75rem; transform: translateY(-.12rem); }
 .brand img { display: block; width: 100%; height: auto; }
 .header nav { display: flex; align-items: center; gap: clamp(.7rem, 2.75vw, 2.75rem); }
 .header nav a { padding: .25rem 0; color: #272d35; font-size: .95rem; font-weight: 700; text-decoration: none; }
@@ -76,11 +76,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 .hero h1 {
   margin: 0;
-  font: 800 clamp(3.55rem, 7vw, 7.3rem)/.88 "Exo 2", system-ui, sans-serif;
-  letter-spacing: -.067em;
+  font: 750 clamp(2.4rem, 6.6vw, 6.75rem)/.96 "Exo 2", system-ui, sans-serif;
+  letter-spacing: -.022em;
   text-transform: uppercase;
 }
-.hero h1 span { display: block; width: max-content; max-width: 100%; transform: skewX(-9deg); transform-origin: left bottom; }
+.hero h1 span { display: block; width: max-content; max-width: 100%; transform: skewX(-6deg); transform-origin: left bottom; }
 .hero h1 span:nth-child(2) { color: #59616a; }
 .hero h1 span:last-child { color: #546d00; }
 .hero .hero-description { max-width: 26ch; margin: 1.4rem 0 1.7rem; font-size: clamp(1rem, 1.7vw, 1.25rem); font-weight: 600; }
@@ -174,7 +174,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .hero-image { object-position: 68% center; }
   .hero::after { background: linear-gradient(165deg,#f8faf9 12%,#f8faf9ee 36%,#f8faf915 62%,#f8faf900 89%); }
   .hero-kicker { margin-bottom: 1.1rem; font-size: .63rem; gap: .65rem; }
-  .hero h1 { font-size: clamp(2.65rem, 10.7vw, 5.1rem); }
+  .hero h1 { font-size: clamp(2.4rem, calc(1.45rem + 4vw), 3.65rem); }
   .hero .hero-description { max-width: 27ch; margin: 1rem 0 1.2rem; }
   .finish-detail { bottom: 1.35rem; right: 0; }
   .detail-sample { width: 2.4rem; }
