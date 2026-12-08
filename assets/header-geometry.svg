@@ -1,21 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 124" preserveAspectRatio="none">
   <defs>
     <linearGradient id="white" x2="0" y2="1">
-      <stop stop-color="#fff"/><stop offset="1" stop-color="#f5f6f6"/>
+      <stop stop-color="#fff" stop-opacity=".92"/><stop offset=".19" stop-color="#fff" stop-opacity=".76"/><stop offset=".72" stop-color="#f6fafc" stop-opacity=".64"/><stop offset="1" stop-color="#fff" stop-opacity=".88"/>
     </linearGradient>
     <linearGradient id="silver" x2="0" y2="1">
-      <stop stop-color="#fbfbfc"/><stop offset=".58" stop-color="#f0f1f2"/><stop offset="1" stop-color="#e5e8ea"/>
+      <stop stop-color="#fff" stop-opacity=".88"/><stop offset=".22" stop-color="#f5f9fc" stop-opacity=".68"/><stop offset=".73" stop-color="#e9f0f3" stop-opacity=".55"/><stop offset="1" stop-color="#f9fcfd" stop-opacity=".8"/>
     </linearGradient>
     <linearGradient id="lime" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#91b615"/><stop offset=".45" stop-color="#b5d82c"/><stop offset="1" stop-color="#d6ef6d"/>
+      <stop stop-color="#739306"/><stop offset=".27" stop-color="#c3e535"/><stop offset=".6" stop-color="#a5c719"/><stop offset=".86" stop-color="#e2f794"/><stop offset="1" stop-color="#f1faca"/>
     </linearGradient>
     <linearGradient id="orange" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#db6508"/><stop offset=".56" stop-color="#fa8511"/><stop offset="1" stop-color="#ff9b2e"/>
+      <stop stop-color="#a6450b"/><stop offset=".31" stop-color="#ec791c"/><stop offset=".66" stop-color="#ffb05c"/><stop offset=".83" stop-color="#eb7314"/><stop offset="1" stop-color="#ffe1b5"/>
     </linearGradient>
   </defs>
   <path d="M0 0H364C333 0 313 23 295 53C273 91 254 124 222 124H0Z" fill="url(#white)"/>
   <path d="M222 124C254 124 273 91 295 53C313 23 333 0 364 0H391C360 0 341 26 322 57C300 96 283 124 250 124Z" fill="url(#lime)"/>
   <path d="M391 0H911C887 0 882 27 875 54C864 94 854 121 823 121H264C289 114 306 85 322 57C341 26 360 0 391 0Z" fill="url(#silver)"/>
   <path d="M823 121C854 121 864 94 875 54C882 27 887 0 911 0H928C905 9 899 35 892 63C882 101 872 121 842 121Z" fill="url(#orange)"/>
-  <path d="M0 123.5H220M268 120.5H821" fill="none" stroke="#fff" stroke-opacity=".5"/>
+
+  <path d="M0 .45H911M0 123.5H220M268 120.5H821" fill="none" stroke="#fff" stroke-opacity=".69"/>
 </svg>
