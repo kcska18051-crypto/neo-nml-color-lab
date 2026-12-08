@@ -550,8 +550,8 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .about-product-stage {
   position: absolute;
-  right: 20%;
-  bottom: calc(15% - .75rem);
+  right: 17.6%;
+  bottom: calc(15% - 1.6rem);
   width: clamp(16rem, 29vw, 27rem);
   isolation: isolate;
 }
@@ -564,21 +564,21 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .about-product-stage::before {
   inset: 0;
   background: url("assets/neo-base-enamel.webp") center / contain no-repeat;
-  transform-origin: center 90.3%;
-  transform: scaleY(-.64);
-  mask-image: linear-gradient(transparent 53%, #0001 63%, #0006 76%, #000 90.3%, transparent 91%);
-  filter: blur(2.6px) saturate(.55);
-  opacity: .31;
+  transform-origin: center 89.95%;
+  transform: scaleY(-.58);
+  mask-image: linear-gradient(transparent 52%, #0001 62%, #0008 78%, #000 89.8%, transparent 90.5%);
+  filter: blur(1.65px) saturate(.63);
+  opacity: .42;
 }
 .about-product-stage::after {
   z-index: 1;
-  top: 86.5%;
-  left: 13%;
-  width: 73%;
+  top: 85.25%;
+  left: 9%;
+  width: 84%;
   height: 8%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, #14201eb0 5%, #17221d63 46%, transparent 74%);
-  filter: blur(3px);
+  background: radial-gradient(ellipse 44% 27% at 48% 53%, #171b17da, #28342a82 66%, transparent 100%),
+              radial-gradient(ellipse 49% 43% at 58% 60%, #303c3257, transparent 100%);
+  filter: blur(1.25px);
 }
 .about-product {
   display: block;
@@ -586,7 +586,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   z-index: 2;
   width: 100%;
   height: auto;
-  filter: drop-shadow(.3rem .33rem .48rem #25343540);
+  filter: drop-shadow(.15rem .14rem .38rem #25343535);
 }
 @media (prefers-reduced-motion: no-preference) {
   .about-brand.is-in-view .about-scenes img { animation: about-scene-arrive 930ms ease-out both; }
@@ -611,5 +611,5 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .about-stage { top: auto; height: clamp(21rem, 90vw, 34rem); }
   .about-scenes { mask-image: linear-gradient(180deg, transparent 6%, #0005 22%, #000 38%); }
   .about-scenes img { object-position: center 66%; transform-origin: 90% 71%; scale: 1.1; }
-  .about-product-stage { right: auto; left: 15%; bottom: 1.55rem; width: clamp(10rem, 53vw, 21rem); }
+  .about-product-stage { right: auto; left: 19%; bottom: 1.12rem; width: clamp(10rem, 53vw, 21rem); }
 }
