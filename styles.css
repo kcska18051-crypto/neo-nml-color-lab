@@ -19,7 +19,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   position: fixed;
   inset: 0 0 auto;
   z-index: 2;
-  --header-shape: url("assets/header-geometry.svg?v=quiet-gloss");
+  --header-shape: url("assets/header-geometry.svg?v=hybrid-gloss");
 }
 .site-header::before {
   content: '';
@@ -69,49 +69,32 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .header nav a {
   position: relative;
   padding-block: .55rem;
-  color: #272d35;
+  color: #fff;
   white-space: nowrap;
   font-size: clamp(.81rem, 1.17vw, .96rem);
   font-weight: 750;
   text-decoration: none;
 }
-.header nav a::before {
-  content: '';
-  position: absolute;
-  inset: .18rem -.48rem;
-  z-index: -1;
-  pointer-events: none;
-  border: 1px solid #fff8;
-  border-radius: .44rem;
-  background: linear-gradient(114deg, #f7fbfd00 36%, #fff7 50%, #f7fbfd00 65%) 135% 0 / 230% 100% no-repeat,
-              linear-gradient(160deg, #ffffff7a, #dce5e953);
-  box-shadow: inset 0 1px 0 #fff8, 0 1px 3px #37495320;
-  opacity: 0;
-  transition: opacity 190ms ease;
-}
-.header nav a:is(:hover, :focus-visible)::before { opacity: 1; animation: menu-gloss 570ms ease-out both; }
-@keyframes menu-gloss {
-  from { background-position: 135% 0, 0 0; }
-  to { background-position: -45% 0, 0 0; }
-}
 .header nav a::after {
   content: '';
   position: absolute;
-  bottom: .18rem;
-  left: 0;
-  right: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: #6b850c;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 170ms ease-out;
+  inset: auto 0 .18rem;
+  height: 3px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #e6f58d 0%, #b0cb1fab 38%, transparent 75%);
+  box-shadow: 0 2px 6px -1px #b0cb1f85;
+  opacity: 0;
+  transform: scaleX(.55);
+  transition: opacity 190ms ease, transform 260ms ease-out;
 }
-.header nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.header nav a:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
 .menu-toggle { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .header nav a::before, .header nav a::after { transition: none; }
-  .header nav a:is(:hover, :focus-visible)::before { animation: none; }
+  .header nav a::after { transition: none; }
 }
 .hero {
   position: relative;
@@ -325,7 +308,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .section { padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); font-family: system-ui, sans-serif; }
 @media (max-width: 64rem) {
   html { scroll-padding-top: 4.75rem; }
-  .site-header { --header-shape: url("assets/header-geometry-mobile.svg?v=quiet-gloss"); }
+  .site-header { --header-shape: url("assets/header-geometry-mobile.svg?v=hybrid-gloss"); }
   .header {
     display: flex;
     min-height: 3.5rem;
@@ -340,10 +323,10 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     align-items: center;
     min-height: 2.75rem;
     padding: .42rem .72rem;
-    border: 1px solid #20242b26;
+    border: 1px solid #ffffff36;
     border-radius: 999px;
-    background: #ffffff6b;
-    color: var(--ink);
+    background: #ffffff12;
+    color: #fff;
     font: 800 .87rem Manrope, system-ui, sans-serif;
     cursor: pointer;
   }
@@ -372,15 +355,15 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     max-width: 23rem;
     margin-left: auto;
     padding: .45rem .9rem;
-    border: 1px solid #ffffffd9;
+    border: 1px solid #ffffff27;
     border-radius: 1.05rem;
-    background: linear-gradient(150deg, #fffffff8, #edf2f4f5);
+    background: linear-gradient(150deg, #353f44, #242c30);
     backdrop-filter: blur(20px) saturate(1.35);
     -webkit-backdrop-filter: blur(20px) saturate(1.35);
-    box-shadow: 0 .6rem 1.3rem #1c251a38;
+    box-shadow: 0 .28rem .75rem #141a202b;
   }
   .header nav a { display: block; padding: .65rem .3rem; font-size: .94rem; }
-  .header nav a + a { border-top: 1px solid #24262816; }
+  .header nav a + a { border-top: 1px solid #ffffff20; }
   .menu-toggle[aria-expanded="true"] + nav { display: block; }
   .hero-layout { min-height: clamp(40rem, 91svh, 53rem); align-items: start; padding-block: 7.2rem 4rem; }
   .hero-image { object-position: 68% center; }
@@ -416,7 +399,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     border-radius: .45rem;
     background: transparent;
   }
-  .menu-toggle:hover { background: #fff7; }
+  .menu-toggle:hover { background: #ffffff1a; }
   .menu-label { display: none; }
   .menu-toggle .menu-glyph {
     width: 1.25rem;

@@ -2,13 +2,13 @@
   <defs>
     <linearGradient id="white" x2="0" y2="1">
       <stop offset="0" stop-color="#fff" stop-opacity=".99"/>
-      <stop offset=".68" stop-color="#fcfdfe" stop-opacity=".98"/>
-      <stop offset="1" stop-color="#f3f6f7" stop-opacity=".98"/>
+      <stop offset=".68" stop-color="#f8fafb" stop-opacity=".98"/>
+      <stop offset="1" stop-color="#e5eaed" stop-opacity=".98"/>
     </linearGradient>
-    <linearGradient id="silver" x2="0" y2="1">
-      <stop offset="0" stop-color="#fcfdfe" stop-opacity=".98"/>
-      <stop offset=".55" stop-color="#f8fafb" stop-opacity=".97"/>
-      <stop offset="1" stop-color="#edf1f3" stop-opacity=".97"/>
+    <linearGradient id="graphite" x1="0" y1="0" x2="0" y2="121" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#353f44"/>
+      <stop offset=".58" stop-color="#2b3439"/>
+      <stop offset="1" stop-color="#242c30"/>
     </linearGradient>
     <linearGradient id="lime" x1="0" y1="1" x2="1" y2="0">
       <stop offset="0" stop-color="#79960e" stop-opacity="1"/>
@@ -24,9 +24,8 @@
     </linearGradient>
   </defs>
   <path id="logo-surface" d="M0 0H364C333 0 313 23 295 53C273 91 254 124 222 124H0Z" fill="url(#white)"/>
-  <path id="lime-surface" d="M222 124C254 124 273 91 295 53C313 23 333 0 364 0H391C360 0 341 26 322 57C300 96 283 124 250 124Z" fill="url(#silver)"/>
-  <path id="navigation-surface" d="M391 0H911C887 0 882 27 875 54C864 94 854 121 823 121H264C289 114 306 85 322 57C341 26 360 0 391 0Z" fill="url(#silver)"/>
-  <path id="orange-surface" d="M823 121C854 121 864 94 875 54C882 27 887 0 911 0H928C905 9 899 35 892 63C882 101 872 121 842 121Z" fill="url(#silver)"/>
+  <path id="lime-surface" d="M222 124C254 124 273 91 295 53C313 23 333 0 364 0H391C360 0 341 26 322 57C300 96 283 124 250 124Z" fill="url(#orange)"/>
+  <path id="navigation-surface" d="M380 0H911C887 0 882 27 875 54C864 94 854 121 823 121H253C277 112 295 84 313 55C332 24 350 0 380 0Z" fill="url(#graphite)"/>
+  <path id="orange-surface" d="M823 121C854 121 864 94 875 54C882 27 887 0 911 0H928C905 9 899 35 892 63C882 101 872 121 842 121Z" fill="url(#graphite)"/>
   <path d="M222 124C254 124 273 91 295 53C313 23 333 0 364 0H379C348 0 328 24 309 55C287 94 269 124 237 124Z" fill="url(#lime)"/>
-  <path d="M831 121C860 121 872 94 880 58C889 24 895 3 918 0H928C905 9 899 35 892 63C882 101 872 121 842 121Z" fill="url(#orange)"/>
 </svg>
