@@ -781,19 +781,8 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   opacity: 0;
 }
 .marque-name { font: 800 clamp(.73rem, 1.4vw, 1rem)/1.2 Manrope, system-ui, sans-serif; text-align: center; }
-.marque-arrow {
-  position: absolute;
-  top: .48rem;
-  right: .64rem;
-  color: #c2dd36;
-  font: 800 .95rem/1 Manrope, sans-serif;
-  opacity: 0;
-  translate: -.22rem .18rem;
-  transition: opacity 220ms ease, translate 220ms ease;
-}
 .marque:is(:hover,:focus-visible) { transform: translateY(-2px); }
 .marque:is(:hover,:focus-visible)::after { opacity: 1; }
-.marque:is(:hover,:focus-visible) .marque-arrow { opacity: 1; translate: none; }
 .marque:is(:hover,:focus-visible) .marque-foil::after { animation: marque-sheen 660ms ease-out both; }
 @keyframes marque-sheen {
   0% { background-position: 130% center; opacity: 0; }
@@ -812,13 +801,9 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .marque-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .42rem; }
   .marque-grid li:last-child { grid-column: 2; }
   .marque { min-height: 4.5rem; gap: .28rem; }
-  .marque-arrow { top: .37rem; right: .42rem; font-size: .75rem; opacity: .72; translate: none; }
-}
-@media (hover: none) {
-  .marque-arrow { opacity: .72; translate: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marque, .marque::after, .marque-arrow { transition: none; }
+  .marque, .marque::after { transition: none; }
   .marque:is(:hover,:focus-visible) { transform: none; }
   .marque:is(:hover,:focus-visible) .marque-foil::after { animation: none; }
 }
