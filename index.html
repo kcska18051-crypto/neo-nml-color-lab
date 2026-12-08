@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Неоэнамель — Технология точного цвета</title>
-  <link rel="stylesheet" href="styles.css?v=20261208-scroll-header">
+  <link rel="stylesheet" href="styles.css?v=20261208-about-studio">
 </head>
 <body>
   <header class="site-header">
@@ -50,17 +50,20 @@
       </div>
     </section>
     <section class="about-brand" id="about" aria-labelledby="about-title">
+      <div class="about-stage">
+        <picture class="about-scenes">
+          <source media="(max-width: 48rem)" srcset="assets/about-color-studio-mobile.webp" width="768" height="1152">
+          <img src="assets/about-color-studio.webp" alt="" width="1536" height="1024" loading="lazy">
+        </picture>
+        <img class="about-product" src="assets/neo-base-enamel.webp" alt="Упаковка базовой эмали «Неоэнамель»" width="920" height="920" loading="lazy">
+      </div>
       <div class="wrap about-layout">
         <div class="about-copy">
           <p class="about-label">О «Неоэнамель»</p>
-          <h2 id="about-title">От эталона до выкраса</h2>
-          <p>«Неоэнамель» — бренд базовых автомобильных эмалей ООО «Прокрасим» для ремонтной окраски кузова.</p>
+          <h2 id="about-title"><span>От эталона</span> <span>до выкраса</span></h2>
+          <p class="about-lead">«Неоэнамель» — бренд базовых автомобильных эмалей ООО «Прокрасим» для ремонтной окраски кузова.</p>
           <p>При разработке оттенков мы работаем с эталоном цвета. Готовые выкрасы помогают оценить оттенок и увидеть, как проявляется металлик под светом.</p>
         </div>
-        <figure class="about-art">
-          <img src="assets/neo-base-enamel.webp" alt="Упаковка базовой эмали «Неоэнамель»" width="920" height="920" loading="lazy">
-          <figcaption>Базовая эмаль «Неоэнамель»</figcaption>
-        </figure>
       </div>
     </section>
     <section class="wrap section" id="colors"><h2>Цвета по маркам автомобилей</h2></section>
@@ -77,5 +80,6 @@
   </main>
   <footer class="wrap section" id="contacts"><h2>Контакты</h2><a href="tel:+78001002593">8 800 100-25-93</a></footer>
   <script src="navigation.js?v=scroll-header" defer></script>
+  <script src="about-motion.js" defer></script>
 </body>
 </html>
