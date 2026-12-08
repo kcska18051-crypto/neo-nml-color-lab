@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neo NML — Технология точного цвета</title>
-  <link rel="stylesheet" href="styles.css?v=20261208-short-header">
+  <link rel="stylesheet" href="styles.css?v=20261208-color-layers">
 </head>
 <body>
   <header class="site-header">
@@ -22,7 +22,7 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/neo-finish-polished.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <img class="hero-image" src="assets/neo-finish-color-lab.webp" alt="" width="1536" height="1024" fetchpriority="high">
       <div class="wrap hero-layout">
         <div class="hero-copy">
           <p class="hero-kicker">Automotive Color Lab</p>
@@ -31,8 +31,16 @@
           <a class="button" href="#colors">Выбрать марку авто <span aria-hidden="true">↘</span></a>
         </div>
         <figure class="finish-detail">
-          <span class="detail-sample" aria-hidden="true"></span>
-          <figcaption>Фактура<br>металлика</figcaption>
+          <img class="detail-sample" src="assets/neo-pigment-detail.webp" alt="" width="260" height="260">
+          <figcaption>Структура<br>эмали</figcaption>
+        </figure>
+        <figure class="coating">
+          <figcaption>Слои покрытия</figcaption>
+          <ol>
+            <li class="coat coat--clear"><span>Прозрачный лак</span></li>
+            <li class="coat coat--base"><span>Базовая эмаль Neo NML</span></li>
+            <li class="coat coat--surface"><span>Подготовленная поверхность</span></li>
+          </ol>
         </figure>
       </div>
     </section>
