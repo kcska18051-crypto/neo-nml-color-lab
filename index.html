@@ -17,11 +17,14 @@
     </nav>
   </header>
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <h1>Технология точного цвета</h1>
-        <p>Базовые эмали для ремонтной окраски автомобилей.</p>
-        <a class="button" href="#colors">Выбрать марку автомобиля</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title">Технология<br>точного цвета</h1>
+          <p>Базовые эмали для ремонтной окраски автомобиля. Выберите марку и посмотрите доступные оттенки.</p>
+          <a class="button" href="#colors">Выбрать марку авто <span aria-hidden="true">↗</span></a>
+        </div>
+        <img class="hero-image" src="assets/hero-metallic.webp" alt="" width="1448" height="1086" fetchpriority="high">
       </div>
     </section>
     <section class="wrap section" id="colors"><h2>Цвета по маркам автомобилей</h2></section>
