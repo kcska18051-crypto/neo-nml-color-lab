@@ -279,6 +279,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .coat--base::before { animation-delay: 65ms; }
 .coat--surface::before { animation-delay: 125ms; }
 @media (prefers-reduced-motion: no-preference) {
+  .hero-image {
+    transform-origin: 68% 60%;
+    animation: hero-image-approach 4.8s cubic-bezier(.18, .64, .28, 1) both;
+  }
   .hero-kicker, .hero h1 span, .hero-description, .hero .button,
   .finish-detail, .coating {
     animation: hero-arrive 620ms cubic-bezier(.2, .7, .25, 1) both;
@@ -293,6 +297,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .coat::before { animation-delay: 450ms; }
   .coat--base::before { animation-delay: 510ms; }
   .coat--surface::before { animation-delay: 565ms; }
+}
+@keyframes hero-image-approach {
+  from { transform: scale(1); }
+  to { transform: scale(1.026); }
 }
 @keyframes hero-arrive {
   from { opacity: .28; translate: 0 .55rem; }
