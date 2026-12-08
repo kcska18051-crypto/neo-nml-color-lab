@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neo NML — Технология точного цвета</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="concepts.js" defer></script>
 </head>
-<body>
+<body data-concept="sculptural">
   <header class="wrap header">
     <a href="./"><img src="assets/logo.svg" alt="Neo NML" width="196"></a>
     <nav aria-label="Основная навигация">
@@ -18,15 +19,29 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art">
+        <img src="assets/sculptural.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      </div>
       <div class="wrap hero-layout">
         <div class="hero-copy">
-          <h1 id="hero-title">Технология<br>точного цвета</h1>
+          <h1 id="hero-title"><span>Технология</span><span>точного цвета</span></h1>
           <p>Базовые автоэмали. Оттенки по маркам автомобилей.</p>
-          <a class="button" href="#colors">Выбрать марку авто <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#colors">Выбрать марку авто <span aria-hidden="true">↘</span></a>
         </div>
-        <img class="hero-image" src="assets/hero-metallic.webp" alt="" width="1448" height="1086" fetchpriority="high">
+        <fieldset class="swatches" hidden>
+          <legend>Цвет поверхности</legend>
+          <button type="button" data-finish="silver" aria-label="Серебристый" aria-pressed="true"></button>
+          <button type="button" data-finish="blue" aria-label="Холодный синий" aria-pressed="false"></button>
+          <button type="button" data-finish="copper" aria-label="Медный" aria-pressed="false"></button>
+          <small>Демонстрация цвета</small>
+        </fieldset>
       </div>
     </section>
+    <nav class="wrap concepts" aria-label="Варианты первого экрана">
+      <a href="?concept=sculptural" aria-current="page">Sculptural Color</a>
+      <a href="?concept=macro">Macro Color</a>
+      <a href="?concept=lab">Automotive Color Lab</a>
+    </nav>
     <section class="wrap section" id="colors"><h2>Цвета по маркам автомобилей</h2></section>
     <section class="wrap section" id="products">
       <h2>Продукция</h2>
