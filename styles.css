@@ -4,6 +4,7 @@
   color-scheme: light;
   --ink: #20242b;
   --lime: #b0cb1f;
+  --lime-heading: #6c8707;
   --orange: #ef7f1a;
   --line: #d0d2d4;
   --brand-line: linear-gradient(105deg,#727271 0 34%,var(--orange) 34% 84%,var(--lime) 84%);
@@ -166,7 +167,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 .hero h1 span { display: block; width: max-content; max-width: 100%; transform: skewX(-6deg); transform-origin: left bottom; }
 .hero h1 span:nth-child(2) { color: #59616a; }
-.hero h1 span:last-child { color: #6c8707; }
+.hero h1 span:last-child { color: var(--lime-heading); }
 .hero .hero-description { max-width: 26ch; margin: 1.4rem 0 1.7rem; font-size: clamp(1rem, 1.7vw, 1.25rem); font-weight: 600; }
 .button {
   display: inline-flex;
@@ -499,43 +500,25 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .about-layout {
   display: grid;
   align-content: center;
-  min-height: clamp(35rem, 53vw, 49rem);
-  padding-block: clamp(3.25rem, 6vw, 6rem);
+  min-height: clamp(31rem, 48vw, 45rem);
+  padding-block: clamp(2.75rem, 4.8vw, 4.8rem);
 }
 .about-copy { position: relative; z-index: 2; max-width: min(49%, 34rem); }
-.about-label {
-  display: flex;
-  align-items: center;
-  gap: .9rem;
-  margin: 0 0 1rem;
-  color: #414951;
-  font-size: .73rem;
-  font-weight: 800;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-}
-.about-label::after {
-  content: '';
-  width: 4.3rem;
-  height: .2rem;
-  transform: skewX(-28deg);
-  background: var(--brand-line);
-}
 .about-copy h2 {
   margin: 0 0 1.55rem;
   font: 770 clamp(2.55rem, 5.25vw, 5.35rem)/.96 "Exo 2", system-ui, sans-serif;
   letter-spacing: -.04em;
 }
 .about-copy h2 span { display: block; transform: skewX(-6deg); transform-origin: left bottom; }
-.about-copy h2 span:last-child { color: #637e08; }
-.about-copy p:not(.about-label) {
+.about-copy h2 span:last-child { color: var(--lime-heading); }
+.about-copy p {
   max-width: 41ch;
   margin: 0;
   color: #2e363d;
   font-size: clamp(.96rem, 1.35vw, 1.15rem);
   line-height: 1.55;
 }
-.about-copy p + p:not(.about-label) { margin-top: .95rem; }
+.about-copy p + p { margin-top: .95rem; }
 .about-copy .about-lead {
   position: relative;
   padding-left: 1rem;
@@ -581,11 +564,10 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .about-layout {
     display: block;
     min-height: 0;
-    padding-block: clamp(2.4rem, 9vw, 4rem) clamp(16.5rem, 73vw, 29rem);
+    padding-block: clamp(2rem, 7vw, 3.5rem) clamp(15.5rem, 69vw, 27rem);
   }
   .about-copy { max-width: 31rem; }
   .about-copy h2 { font-size: clamp(2.45rem, 9.4vw, 4.3rem); margin-bottom: 1rem; }
-  .about-label { margin-bottom: .7rem; }
   .about-stage { top: auto; height: clamp(21rem, 90vw, 34rem); }
   .about-scenes { mask-image: linear-gradient(180deg, transparent 6%, #0005 22%, #000 38%); }
   .about-scenes img { object-position: center 66%; }
