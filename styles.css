@@ -748,6 +748,6 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .make-card-caption { padding: .46rem .55rem .52rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .make-card-image img, .make-card-shade, .make-card-arrow { transition: none; }
+  .make-card-image img, .make-grid .make-card-shade, .make-card-arrow { transition: none; }
   .make-card:is(:hover, :focus-visible) img, .make-card:is(:hover, :focus-visible) .make-card-arrow { transform: none; }
 }
