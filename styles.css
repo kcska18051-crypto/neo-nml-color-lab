@@ -118,14 +118,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at 83% 77%, #ffc4782b, transparent 32%);
+  background: radial-gradient(ellipse at 78% 79%, #ffe0a24d, #ffae4624 19%, transparent 42%) no-repeat;
+  background-size: 136% 110%;
+  background-position: 20% 70%;
   mix-blend-mode: screen;
-  opacity: .25;
-  animation: body-reflection 10s ease-in-out infinite;
+  opacity: .24;
+  animation: body-reflection 9s ease-in-out infinite;
 }
 @keyframes body-reflection {
-  0%, 100% { opacity: .25; }
-  48% { opacity: .7; }
+  0%, 100% { opacity: .24; background-position: 20% 70%; }
+  56% { opacity: .72; background-position: 92% 45%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero::before { animation: none; }
@@ -276,6 +278,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .coat--base { --plate: linear-gradient(142deg, #ecf89c, #a5c21d 47%, #56680d 79%, #c4dc48); --edge: #677b0b; }
 .coat--base::before { animation-delay: 65ms; }
 .coat--surface::before { animation-delay: 125ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-kicker, .hero h1 span, .hero-description, .hero .button,
+  .finish-detail, .coating {
+    animation: hero-arrive 620ms cubic-bezier(.2, .7, .25, 1) both;
+  }
+  .hero h1 span:nth-child(1) { animation-delay: 55ms; }
+  .hero h1 span:nth-child(2) { animation-delay: 115ms; }
+  .hero h1 span:nth-child(3) { animation-delay: 175ms; }
+  .hero-description { animation-delay: 245ms; }
+  .hero .button { animation-delay: 305ms; }
+  .finish-detail { animation-delay: 380ms; }
+  .coating { animation-delay: 435ms; }
+  .coat::before { animation-delay: 450ms; }
+  .coat--base::before { animation-delay: 510ms; }
+  .coat--surface::before { animation-delay: 565ms; }
+}
+@keyframes hero-arrive {
+  from { opacity: .28; translate: 0 .55rem; }
+  to { opacity: 1; translate: 0 0; }
+}
 @keyframes coating-rise { from { opacity: 0; transform: translateY(5px) skewX(-42deg) rotate(-8deg); } }
 @media (prefers-reduced-motion: reduce) {
   .button, .button span { transition: none; }
@@ -398,7 +420,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     background: linear-gradient(180deg, #f8faf9f5 1rem, #f8faf9d4 7.5rem, #f8faf94f 15rem, transparent 23rem),
                 linear-gradient(0deg, #200e0a64, #30150d28 17%, transparent 34%);
   }
-  .hero::before { background-position: center; }
+  .hero::before { background-size: 145% 104%; }
   .hero-layout {
     display: block;
     width: 100%;
