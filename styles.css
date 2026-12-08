@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   grid-template-columns: 44.25% minmax(0, 1fr);
   align-items: center;
   width: 100%;
-  min-height: clamp(5.1rem, 8.4vw, 7.2rem);
+  min-height: clamp(4.1rem, 5.9vw, 5.4rem);
   padding-inline: 0 9.6%;
 }
 .header > * { z-index: 1; }
@@ -202,7 +202,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .site-header { --header-shape: url("assets/header-geometry-mobile.svg?v=ice-2"); }
   .header {
     display: flex;
-    min-height: 4.25rem;
+    min-height: 3.5rem;
     justify-content: space-between;
     padding-inline: 1rem 14%;
   }
