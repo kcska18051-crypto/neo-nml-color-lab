@@ -619,8 +619,9 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   position: relative;
   overflow: hidden;
   color: #f2f5f6;
-  background: radial-gradient(ellipse at 65% 8%, #374145 0%, transparent 55%),
-              linear-gradient(153deg, #292f32, #171d20 63%, #22292b);
+  background: radial-gradient(ellipse at 70% 9%, #3b464b 0%, transparent 56%),
+              radial-gradient(ellipse at 5% 95%, #303a3e 0%, transparent 55%),
+              linear-gradient(155deg, #272e31 0%, #181e21 59%, #20272b 100%);
   border-top: 1px solid #eef2f3;
   border-bottom: 1px solid #394246;
 }
@@ -641,7 +642,44 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   font: 750 clamp(2.2rem, 5.2vw, 4.7rem)/1 'Exo 2', system-ui, sans-serif;
   letter-spacing: -.035em;
 }
-.catalog-entry h2 { max-width: 24ch; font-size: clamp(2.1rem, 4.4vw, 4.2rem); transform: skewX(-5deg); transform-origin: left; }
+.catalog-entry-heading {
+  display: grid;
+  grid-template: "title action" auto "description action" auto / minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 1rem;
+  margin-bottom: 1.5rem;
+}
+.catalog-entry h2 {
+  grid-area: title;
+  max-width: 26ch;
+  font-size: clamp(1.95rem, 4vw, 3.8rem);
+  transform: skewX(-5deg);
+  transform-origin: left;
+}
+.catalog-entry-heading p { grid-area: description; margin: 0; }
+.catalog-entry-cta {
+  grid-area: action;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.7rem;
+  margin-top: .15rem;
+  padding: .5rem clamp(.65rem, 2vw, 1.2rem);
+  border: 1px solid #91a16c9b;
+  border-radius: .45rem;
+  background: linear-gradient(150deg, #d1e26522, #1c262310);
+  color: #deee94;
+  font-size: clamp(.76rem, 1.4vw, .94rem);
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.catalog-entry-cta:hover { background-color: #b2ca2626; }
+@media (max-width: 42rem) {
+  .catalog-entry-heading { grid-template-areas: "title title" "description action"; gap: .2rem .55rem; }
+  .catalog-entry-heading p { font-size: .84rem; }
+  .catalog-entry-cta { margin-top: 0; }
+}
 .catalog-entry h2::after {
   content: '';
   display: block;
@@ -650,7 +688,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   margin-top: .85rem;
   background: var(--brand-line);
 }
-.catalog-entry p { margin: 0 0 1.5rem; color: #c4ced3; }
+.catalog-entry p { color: #c4ced3; }
 .make-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
@@ -739,12 +777,14 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  clip-path: polygon(.66rem 0, 100% 0, 100% calc(100% - .66rem), calc(100% - .66rem) 100%, 0 100%, 0 .66rem);
+  border-radius: .65rem;
 }
 .marque::before {
-  background: radial-gradient(ellipse at 50% 20%, #e3f3ff12, transparent 74%),
-              linear-gradient(155deg, #f1f6fa0c, #00000022);
-  box-shadow: inset 0 1px 0 #f3fbff14;
+  border: 1px solid transparent;
+  background: radial-gradient(ellipse at 48% 13%, #515d64 0%, transparent 71%) padding-box,
+              linear-gradient(152deg, #394349, #2b3439 68%, #2d383e) padding-box,
+              linear-gradient(155deg, #b0bec373, #73848b35 48%, #a5b4bc64) border-box;
+  box-shadow: inset 0 1px 0 #f3fbff12, 0 .25rem .7rem #080d112e;
 }
 .marque::after {
   background: radial-gradient(ellipse at 52% 101%, #aacc2158, transparent 59%);
