@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neo NML — Технология точного цвета</title>
-  <link rel="stylesheet" href="styles.css?v=20261208-color-layers">
+  <link rel="stylesheet" href="styles.css?v=20261208-mobile-layout">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header">
       <a class="brand" href="./" aria-label="Neo NML — главная"><img src="assets/logo.svg" alt="Neo NML" width="268" height="43"></a>
-      <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Меню <span aria-hidden="true"></span></button>
+      <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Меню"><span class="menu-label" aria-hidden="true">Меню</span><span class="menu-glyph" aria-hidden="true"></span></button>
       <nav id="site-navigation" aria-label="Основная навигация">
         <a href="#colors">Цвета</a>
         <a href="#products">Продукция</a>
@@ -22,7 +22,10 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/neo-finish-color-lab.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <picture class="hero-picture">
+        <source media="(max-width: 42rem)" srcset="assets/neo-finish-mobile.webp" width="1024" height="1536">
+        <img class="hero-image" src="assets/neo-finish-color-lab.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      </picture>
       <div class="wrap hero-layout">
         <div class="hero-copy">
           <p class="hero-kicker">Automotive Color Lab</p>
@@ -30,18 +33,20 @@
           <p class="hero-description">Базовые автомобильные эмали для профессиональной окраски</p>
           <a class="button" href="#colors">Выбрать марку авто <span aria-hidden="true">↘</span></a>
         </div>
-        <figure class="finish-detail">
-          <img class="detail-sample" src="assets/neo-pigment-detail.webp" alt="" width="260" height="260">
-          <figcaption>Структура<br>эмали</figcaption>
-        </figure>
-        <figure class="coating">
-          <figcaption>Слои покрытия</figcaption>
-          <ol>
-            <li class="coat coat--clear"><span>Прозрачный лак</span></li>
-            <li class="coat coat--base"><span>Базовая эмаль Neo NML</span></li>
-            <li class="coat coat--surface"><span>Подготовленная поверхность</span></li>
-          </ol>
-        </figure>
+        <div class="hero-technology">
+          <figure class="finish-detail">
+            <img class="detail-sample" src="assets/neo-pigment-detail.webp" alt="" width="260" height="260">
+            <figcaption>Структура<br>эмали</figcaption>
+          </figure>
+          <figure class="coating">
+            <figcaption>Слои покрытия</figcaption>
+            <ol>
+              <li class="coat coat--clear"><span>Прозрачный лак</span></li>
+              <li class="coat coat--base"><span>Базовая эмаль Neo NML</span></li>
+              <li class="coat coat--surface"><span>Подготовленная поверхность</span></li>
+            </ol>
+          </figure>
+        </div>
       </div>
     </section>
     <section class="wrap section" id="colors"><h2>Цвета по маркам автомобилей</h2></section>
