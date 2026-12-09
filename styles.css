@@ -1167,24 +1167,51 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .purchase-card p, .dealer-card p { margin: 0 0 .95rem; }
 .purchase-card--online p { color: #e2e8eb; }
+.purchase-dealer-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .55rem;
+  width: 100%;
+}
+.purchase-pin { width: clamp(1.55rem, 3vw, 2.25rem); height: auto; color: #75838e; }
 .purchase-action {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   margin-top: auto;
-  padding: .55rem 1rem;
-  border: 1px solid #a9bf52;
-  border-radius: 9px;
-  background: #f6f8ed;
-  color: #394d05;
+  padding: .55rem 1.25rem;
+  clip-path: polygon(.65rem 0, 100% 0, calc(100% - .65rem) 100%, 0 100%);
+  background: linear-gradient(170deg, #d7ea72, var(--lime) 58%, #a3be19);
+  box-shadow: inset 0 1px 0 #f0f9c6, inset 0 -2px 0 #6880104d;
+  color: #233000;
   font-weight: 800;
   text-decoration: none;
 }
-.purchase-action:hover { background: #ebf1d0; }
-.purchase-marketplaces { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
-.purchase-marketplaces .purchase-action { margin-top: 0; }
-.purchase-card--online .purchase-action { background: var(--lime); color: #232d0a; }
-.purchase-card--online .purchase-action:hover { background: #c7dd51; }
+.purchase-action:hover { background: linear-gradient(170deg, #e0f08e, #bed632 58%, #aac61c); }
+.purchase-action:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #364909; }
+.purchase-marketplaces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.32rem, 1vw, .65rem);
+  width: 100%;
+  margin-top: auto;
+}
+.purchase-marketplace {
+  display: grid;
+  place-items: center;
+  min-height: clamp(3rem, 5.8vw, 4.5rem);
+  padding: .45rem clamp(.3rem, 1vw, .8rem);
+  border: 1px solid #dce2e6;
+  border-radius: 9px;
+  background: linear-gradient(115deg, transparent 36%, #d1dce890 49%, #fff 53%, transparent 65%) 100% 0 / 300% 100% no-repeat, #fcfdfe;
+}
+.purchase-marketplace img { display: block; width: 100%; max-width: 8rem; height: auto; }
+.purchase-marketplace:first-child img { width: 77%; max-width: 6rem; }
+.purchase-marketplace:is(:hover, :focus-visible) { background-position: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .purchase-marketplace { transition: background-position 400ms ease-out; }
+}
 .dealer-card h2 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
 .dealer-contact { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
 .dealer-contact a { overflow-wrap: anywhere; text-underline-offset: .2em; }
