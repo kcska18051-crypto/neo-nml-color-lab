@@ -883,34 +883,22 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   overflow: hidden;
+  border-radius: 14px;
   min-height: clamp(21rem, 36vw, 30rem);
   padding: clamp(1.15rem, 2.4vw, 2.05rem);
-}
-.lineup-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+  padding-bottom: clamp(1.65rem, 3.1vw, 2.75rem);
 }
 .lineup-panel--enamel {
-  background: radial-gradient(ellipse at 72% 31%, #fff 6%, #e4eaed 53%, #c6d1d6);
-  border: 1px solid #cbd4d9;
-}
-.lineup-panel--enamel::before {
-  background: linear-gradient(159deg, transparent 51%, #fff6 51.2%, transparent 51.7%),
-              radial-gradient(ellipse at 69% 100%, #b0cb1f37, transparent 52%);
+  background: radial-gradient(ellipse at 26% 4%, #fcfdfe, transparent 68%),
+              linear-gradient(151deg, #edf0f3 12%, #e0e4e9 59%, #cbd2da);
+  border: 1px solid #bfc7d0;
 }
 .lineup-panel--clear {
   color: #f5f7f8;
-  background: radial-gradient(ellipse at 78% 30%, #46545b, #29343a 52%, #1b2429 89%);
-  border: 1px solid #455259;
-}
-.lineup-panel--clear::before {
-  background: linear-gradient(146deg, transparent 57%, #b8cbd02e 57.1%, transparent 57.7%),
-              radial-gradient(ellipse at 70% 97%, #c66e2638, transparent 49%);
+  background: radial-gradient(ellipse at 72% 14%, #465058, #303940 58%, #232b31);
+  border: 1px solid #536068;
 }
 .lineup-copy { position: relative; z-index: 1; }
 .lineup-copy h3 {
@@ -923,16 +911,29 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .lineup-link {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  margin-top: .82rem;
-  color: #405800;
+  gap: .7rem;
+  min-height: 2.75rem;
+  margin-top: .95rem;
+  padding: .55rem 1.25rem;
+  clip-path: polygon(.65rem 0, 100% 0, calc(100% - .65rem) 100%, 0 100%);
+  background: linear-gradient(170deg, #d7ea72, #b0cb1f 58%, #a3be19);
+  box-shadow: inset 0 1px 0 #f0f9c6, inset 0 -2px 0 #6880104d;
+  color: #233000;
+  font-size: .92rem;
   font-weight: 800;
-  text-underline-offset: .22em;
+  text-decoration: none;
+}
+.lineup-link:hover { background: linear-gradient(170deg, #e0f08e, #bed632 58%, #aac61c); }
+.lineup-link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #364909;
 }
 .lineup-status {
   display: inline-block;
   padding: .15rem .55rem;
-  border: 1px solid #e3a76fa6;
+  border: 1px solid #eba96f66;
+  border-radius: .45rem;
+  background: #ef7f1a1f;
   color: #ffd6ae;
   font-size: .75rem;
   font-weight: 800;
@@ -948,20 +949,29 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   margin: .75rem 0 -.2rem;
 }
 .lineup-render img {
+  --pack-height: clamp(8.8rem, 20vw, 16.4rem);
+  --reflection-offset: -.06;
   display: block;
   width: auto;
-  height: clamp(8.8rem, 20vw, 16.4rem);
+  height: var(--pack-height);
   max-width: 62%;
   object-fit: contain;
-  filter: drop-shadow(.4rem .65rem .5rem #1d2a2c61);
+  filter: drop-shadow(.18rem .24rem .24rem #18222950);
+  -webkit-box-reflect: below calc(var(--pack-height) * var(--reflection-offset))
+    linear-gradient(transparent 81%, #0002 95%, #0004);
 }
 .lineup-render--enamel img:first-child { transform: translateX(.7rem); }
-.lineup-render--enamel img:last-child { height: clamp(7.1rem, 15vw, 12.25rem); margin-left: -1.45rem; }
-.lineup-render--clear img { max-width: 78%; }
+.lineup-render--enamel img:last-child {
+  --pack-height: clamp(7.1rem, 15vw, 12.25rem);
+  --reflection-offset: -.21;
+  margin-left: -1.45rem;
+  transform: translateY(calc(var(--pack-height) * .07));
+}
+.lineup-render--clear img { --reflection-offset: -.045; max-width: 78%; }
 @media (max-width: 42rem) {
   .product-lineup-grid { grid-template-columns: 1fr; }
   .lineup-panel { min-height: 0; }
-  .lineup-render { margin-top: .85rem; }
-  .lineup-render img { height: clamp(8.8rem, 39vw, 13rem); }
-  .lineup-render--enamel img:last-child { height: clamp(7rem, 29vw, 10rem); }
+  .lineup-render { margin-top: 1rem; }
+  .lineup-render img { --pack-height: clamp(8.8rem, 39vw, 13rem); }
+  .lineup-render--enamel img:last-child { --pack-height: clamp(7rem, 29vw, 10rem); }
 }
