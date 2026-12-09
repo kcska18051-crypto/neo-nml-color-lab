@@ -1255,8 +1255,6 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   background: var(--brand-line);
 }
 .partnership-copy p { max-width: 49ch; margin: 0; color: #e2e8eb; }
-.partnership-direct { display: grid; justify-items: start; gap: .5rem; margin-top: 1.25rem; }
-.partnership-direct a { overflow-wrap: anywhere; text-underline-offset: .24em; }
 .partnership-products {
   display: flex;
   align-items: flex-end;
@@ -1273,7 +1271,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .partnership-products img + img {
   height: clamp(5.65rem, 10.5vw, 9.4rem);
-  margin-inline-start: -.7rem;
+  margin-inline-start: clamp(-2.7rem, -3vw, -1.6rem);
   transform: translateY(5%);
 }
 .partnership-form {
