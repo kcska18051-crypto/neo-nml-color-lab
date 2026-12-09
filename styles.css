@@ -1218,3 +1218,41 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 @media (max-width: 42rem) {
   .purchase-options, .dealer-grid { grid-template-columns: 1fr; }
 }
+
+.partnership-section { background: linear-gradient(180deg, #edf1f3, #f8fafb); }
+.partnership-layout { padding-block: clamp(2.1rem, 5vw, 4.5rem); }
+.partnership-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.4rem, 4vw, 3.5rem);
+  padding: clamp(1.35rem, 4.5vw, 4rem);
+  border: 1px solid #536068;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 14% 0, #414d54, transparent 72%),
+              linear-gradient(155deg, #313c42, #232b31);
+  color: #f5f7f8;
+}
+.partnership-copy h2 {
+  margin: 0 0 1rem;
+  font: 750 clamp(1.75rem, 4.6vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
+  letter-spacing: -.035em;
+  transform: skewX(-5deg);
+  transform-origin: left;
+  overflow-wrap: anywhere;
+}
+.partnership-copy h2::after {
+  content: '';
+  display: block;
+  width: 5.1rem;
+  height: 3px;
+  margin-top: .72rem;
+  background: var(--brand-line);
+}
+.partnership-copy p { max-width: 49ch; margin: 0; color: #e2e8eb; }
+.partnership-contact { display: grid; justify-items: start; gap: .7rem; }
+.partnership-contact .purchase-action { margin-top: 0; }
+.partnership-phone { color: #f5f7f8; text-underline-offset: .24em; }
+@media (max-width: 42rem) {
+  .partnership-panel { grid-template-columns: 1fr; }
+}
