@@ -24,15 +24,12 @@ function updateDealers() {
 
   results.replaceChildren(...matches.map(card => card.cloneNode(true)));
   results.hidden = !matches.length;
-  markets.hidden = !selected;
+  markets.hidden = !selected || matches.length > 0;
   selectedLabel.hidden = !selected;
   selectedLabel.textContent = selected ? region.selectedOptions[0].textContent : '';
   status.textContent = !selected
     ? 'Выберите регион, чтобы увидеть доступные способы покупки.'
     : matches.length ? 'Контакты дилеров' : 'Дилера в выбранном регионе пока нет';
-  markets.querySelector('p').textContent = matches.length
-    ? 'Эмаль также можно купить на маркетплейсах.'
-    : 'Вы можете купить эмаль на маркетплейсах.';
 }
 
 updateDealers();
