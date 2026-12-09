@@ -1754,8 +1754,8 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .reviews-lead { margin: .85rem 0 1.65rem; color: #47545e; }
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.75rem, 1.4vw, 1.25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 1.8vw, 1.6rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1765,23 +1765,26 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   flex-direction: column;
   align-items: flex-start;
   padding: clamp(1.1rem, 2.2vw, 2rem);
-  border: 1px solid #cbd4d9;
-  border-radius: 1rem;
-  background: linear-gradient(145deg, #fff, #eef2f4);
+  border: 1px solid #fff;
+  box-shadow: 0 1px 2px #27323a12;
+  border-radius: clamp(1rem, 2vw, 1.65rem);
+  background: linear-gradient(145deg, #f5f7f8, #e2e7ea);
 }
 .review-card h2 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.28rem); }
-.review-card p { margin: .65rem 0 1.2rem; color: #394650; line-height: 1.55; }
+.review-card p { margin: 1rem 0 0; color: #394650; line-height: 1.55; }
 .review-card a {
-  margin-top: auto;
+  align-self: stretch;
+  margin-top: 1.25rem;
+  padding: .75rem 1rem;
+  border: 1px solid #cbd4d9;
+  border-radius: .75rem;
+  background: #ffffff66;
   color: #506500;
   font-size: .9rem;
   font-weight: 700;
   text-underline-offset: .2em;
 }
 .review-card a:is(:hover, :focus-visible) { color: #283700; }
-@media (max-width: 64rem) {
-  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 36rem) {
   .reviews-grid { grid-template-columns: 1fr; }
 }
