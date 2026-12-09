@@ -1122,3 +1122,70 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .paint-guide-document p { max-width: 64ch; margin: 0 0 .8rem; color: #344149; }
 @media (max-width: 64rem) { .paint-guide-page { padding-top: 3.5rem; } }
 @media (max-width: 42rem) { .paint-guide-page { padding-top: 3.1rem; } }
+
+.purchase-section {
+  background: linear-gradient(155deg, #fafbfc, #edf1f3);
+  border-bottom: 1px solid #d3dce0;
+}
+.purchase-layout { padding-block: clamp(2.75rem, 6vw, 5.3rem); }
+.purchase-title {
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  font: 750 clamp(2.3rem, 5vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
+  letter-spacing: -.035em;
+  transform: skewX(-5deg);
+  transform-origin: left;
+}
+.purchase-title::after {
+  content: '';
+  display: block;
+  width: 5.1rem;
+  height: 3px;
+  margin-top: .72rem;
+  background: var(--brand-line);
+}
+.purchase-options, .dealer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.5vw, 1.3rem);
+}
+.dealer-grid { list-style: none; margin: 0; padding: 0; }
+.purchase-card, .dealer-card {
+  padding: clamp(1.15rem, 2.5vw, 2rem);
+  border: 1px solid #c2ccd2;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fcfdfe, #e8edf0);
+}
+.purchase-card { display: flex; flex-direction: column; align-items: flex-start; }
+.purchase-card--online {
+  color: #f5f7f8;
+  border-color: #536068;
+  background: linear-gradient(145deg, #39444b, #262f35);
+}
+.purchase-card h3, .dealer-card h2 {
+  margin: 0 0 .55rem;
+  font: 750 clamp(1.35rem, 2.5vw, 2rem)/1.12 'Exo 2', system-ui, sans-serif;
+}
+.purchase-card p, .dealer-card p { margin: 0 0 .95rem; }
+.purchase-card--online p { color: #e2e8eb; }
+.purchase-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: .55rem 1rem;
+  border: 1px solid #a9bf52;
+  border-radius: 9px;
+  background: #f6f8ed;
+  color: #394d05;
+  font-weight: 800;
+  text-decoration: none;
+}
+.purchase-action:hover { background: #ebf1d0; }
+.purchase-card--online .purchase-action { background: var(--lime); color: #232d0a; }
+.purchase-card--online .purchase-action:hover { background: #c7dd51; }
+.dealer-card h2 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
+.dealer-contact { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.dealer-contact a { overflow-wrap: anywhere; text-underline-offset: .2em; }
+@media (max-width: 42rem) {
+  .purchase-options, .dealer-grid { grid-template-columns: 1fr; }
+}
