@@ -972,3 +972,90 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .lineup-render img { --pack-height: clamp(8.8rem, 39vw, 13rem); }
   .lineup-render--enamel img:last-child { --pack-height: clamp(7rem, 29vw, 10rem); }
 }
+
+.paint-guide {
+  background: linear-gradient(155deg, #f8fafb 8%, #edf1f3);
+  border-bottom: 1px solid #d3dce0;
+}
+.paint-guide-layout { padding-block: clamp(2.75rem, 6vw, 5.3rem); }
+.paint-guide-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 1.5rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.paint-guide h2 {
+  margin: 0;
+  font: 750 clamp(2.3rem, 5vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
+  letter-spacing: -.035em;
+  transform: skewX(-5deg);
+  transform-origin: left;
+}
+.paint-guide h2::after {
+  content: '';
+  display: block;
+  width: 5.1rem;
+  height: 3px;
+  margin-top: .72rem;
+  background: var(--brand-line);
+}
+.paint-guide-heading p { margin: .9rem 0 0; color: #3b474e; }
+.paint-guide-source {
+  display: inline-flex;
+  gap: .45rem;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #486006;
+  font-weight: 800;
+  text-underline-offset: .22em;
+}
+.paint-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.5vw, 1.3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paint-step;
+}
+.paint-step {
+  padding: clamp(1.15rem, 2.5vw, 2rem);
+  border: 1px solid #c2ccd2;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fcfdfe, #e8edf0);
+  counter-increment: paint-step;
+}
+.paint-step h3 {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin: 0 0 .7rem;
+  font: 750 clamp(1.25rem, 2.2vw, 1.7rem)/1.15 'Exo 2', system-ui, sans-serif;
+}
+.paint-step h3::before {
+  content: counter(paint-step, decimal-leading-zero);
+  color: #547008;
+  font-size: .79em;
+  font-variant-numeric: tabular-nums;
+}
+.paint-step p, .paint-guide-safety p { max-width: 63ch; margin: 0; }
+.paint-step p { color: #344149; }
+.paint-step p + p { margin-top: .6rem; }
+.paint-guide-safety {
+  margin-top: clamp(.75rem, 1.5vw, 1.3rem);
+  padding: 1.1rem clamp(1.15rem, 2.5vw, 2rem);
+  border: 1px solid #536068;
+  border-inline-start: 3px solid var(--orange);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #39444b, #262f35);
+  color: #f5f7f8;
+}
+.paint-guide-safety h3 { margin: 0 0 .35rem; font: 750 1.2rem/1.2 'Exo 2', system-ui, sans-serif; }
+.paint-guide-safety p { color: #e2e8eb; }
+@media (max-width: 42rem) {
+  .paint-steps { grid-template-columns: 1fr; }
+  .paint-guide-heading { display: grid; gap: .35rem; }
+  .paint-guide-source { justify-self: start; }
+}
