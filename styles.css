@@ -19,7 +19,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   position: fixed;
   inset: 0 0 auto;
   z-index: 2;
-  --header-shape: url("assets/header-geometry.svg?v=hybrid-gloss");
+  --header-shape: url("assets/header-geometry.svg?v=ice-2");
 }
 .site-header::before {
   content: '';
@@ -28,7 +28,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   z-index: -1;
   pointer-events: none;
   background: var(--header-shape) center / 100% 100% no-repeat;
-  filter: drop-shadow(0 .16rem .27rem #26364020);
+  filter: drop-shadow(0 .3rem .45rem #202c3526);
 }
 /* The glass uses the same silhouette as the four visible SVG layers. */
 .site-header::after {
@@ -41,7 +41,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   mask: var(--header-shape) center / 100% 100% no-repeat;
   -webkit-backdrop-filter: blur(23px) saturate(1.35);
   backdrop-filter: blur(23px) saturate(1.35);
-  background: #f7fafb3b;
+  background: #f2f7f94d;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask: var(--header-shape) center / 100% 100% no-repeat;
+  mask: var(--header-shape) center / 100% 100% no-repeat;
+  background: linear-gradient(111deg, transparent 38%, #ffffff45 47%, #ffffff80 50%, #ffffff24 54%, transparent 62%) 220% 0 / 225% 100% no-repeat;
+  animation: header-glint 12s ease-in-out infinite;
+}
+@keyframes header-glint {
+  0% { background-position: 190% 0; }
+  20%, 100% { background-position: -135% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header::before { animation: none; background-position: 79% 0; }
 }
 .header {
   display: grid;
@@ -69,7 +87,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .header nav a {
   position: relative;
   padding-block: .55rem;
-  color: #fff;
+  color: #272d35;
   white-space: nowrap;
   font-size: clamp(.81rem, 1.17vw, .96rem);
   font-weight: 750;
@@ -78,20 +96,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .header nav a::after {
   content: '';
   position: absolute;
-  inset: auto 0 .18rem;
-  height: 3px;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, #e6f58d 0%, #b0cb1fab 38%, transparent 75%);
-  box-shadow: 0 2px 6px -1px #b0cb1f85;
-  opacity: 0;
-  transform: scaleX(.55);
-  transition: opacity 190ms ease, transform 260ms ease-out;
+  bottom: .18rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #6b850c;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 170ms ease-out;
 }
-.header nav a:is(:hover, :focus-visible)::after {
-  opacity: 1;
-  transform: scaleX(1);
-}
+.header nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 .menu-toggle { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .header nav a::after { transition: none; }
@@ -308,7 +323,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .section { padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); font-family: system-ui, sans-serif; }
 @media (max-width: 64rem) {
   html { scroll-padding-top: 4.75rem; }
-  .site-header { --header-shape: url("assets/header-geometry-mobile.svg?v=hybrid-gloss"); }
+  .site-header { --header-shape: url("assets/header-geometry-mobile.svg?v=ice-2"); }
   .header {
     display: flex;
     min-height: 3.5rem;
@@ -323,10 +338,10 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     align-items: center;
     min-height: 2.75rem;
     padding: .42rem .72rem;
-    border: 1px solid #ffffff36;
+    border: 1px solid #20242b26;
     border-radius: 999px;
-    background: #ffffff12;
-    color: #fff;
+    background: #ffffff6b;
+    color: var(--ink);
     font: 800 .87rem Manrope, system-ui, sans-serif;
     cursor: pointer;
   }
@@ -355,15 +370,15 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     max-width: 23rem;
     margin-left: auto;
     padding: .45rem .9rem;
-    border: 1px solid #ffffff27;
+    border: 1px solid #ffffffd9;
     border-radius: 1.05rem;
-    background: linear-gradient(150deg, #353f44, #242c30);
+    background: linear-gradient(155deg, #fffffff2, #eef1f2df);
     backdrop-filter: blur(20px) saturate(1.35);
     -webkit-backdrop-filter: blur(20px) saturate(1.35);
-    box-shadow: 0 .28rem .75rem #141a202b;
+    box-shadow: 0 .6rem 1.3rem #1c251a38;
   }
   .header nav a { display: block; padding: .65rem .3rem; font-size: .94rem; }
-  .header nav a + a { border-top: 1px solid #ffffff20; }
+  .header nav a + a { border-top: 1px solid #24262816; }
   .menu-toggle[aria-expanded="true"] + nav { display: block; }
   .hero-layout { min-height: clamp(40rem, 91svh, 53rem); align-items: start; padding-block: 7.2rem 4rem; }
   .hero-image { object-position: 68% center; }
@@ -399,7 +414,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     border-radius: .45rem;
     background: transparent;
   }
-  .menu-toggle:hover { background: #ffffff1a; }
+  .menu-toggle:hover { background: #fff7; }
   .menu-label { display: none; }
   .menu-toggle .menu-glyph {
     width: 1.25rem;

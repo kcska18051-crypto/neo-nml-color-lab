@@ -1,31 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 68" preserveAspectRatio="none">
   <defs>
     <linearGradient id="white" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".99"/>
-      <stop offset=".68" stop-color="#f8fafb" stop-opacity=".98"/>
-      <stop offset="1" stop-color="#e5eaed" stop-opacity=".98"/>
+      <stop stop-color="#fff" stop-opacity=".92"/><stop offset=".19" stop-color="#fff" stop-opacity=".76"/><stop offset=".72" stop-color="#f6fafc" stop-opacity=".64"/><stop offset="1" stop-color="#fff" stop-opacity=".88"/>
     </linearGradient>
-    <linearGradient id="graphite" x1="0" y1="0" x2="0" y2="66" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#353f44"/>
-      <stop offset=".58" stop-color="#2b3439"/>
-      <stop offset="1" stop-color="#242c30"/>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".88"/><stop offset=".22" stop-color="#f5f9fc" stop-opacity=".68"/><stop offset=".73" stop-color="#e9f0f3" stop-opacity=".55"/><stop offset="1" stop-color="#f9fcfd" stop-opacity=".8"/>
     </linearGradient>
     <linearGradient id="lime" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#79960e" stop-opacity="1"/>
-      <stop offset=".44" stop-color="#b3cc24" stop-opacity="1"/>
-      <stop offset=".68" stop-color="#d3e16a" stop-opacity="1"/>
-      <stop offset="1" stop-color="#e1e9a1" stop-opacity="1"/>
+      <stop stop-color="#739306"/><stop offset=".27" stop-color="#c3e535"/><stop offset=".6" stop-color="#a5c719"/><stop offset=".86" stop-color="#e2f794"/><stop offset="1" stop-color="#f1faca"/>
     </linearGradient>
     <linearGradient id="orange" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#c46622" stop-opacity="1"/>
-      <stop offset=".5" stop-color="#ee913f" stop-opacity="1"/>
-      <stop offset=".8" stop-color="#f4aa65" stop-opacity="1"/>
-      <stop offset="1" stop-color="#f8c394" stop-opacity="1"/>
+      <stop stop-color="#a6450b"/><stop offset=".31" stop-color="#ec791c"/><stop offset=".66" stop-color="#ffb05c"/><stop offset=".83" stop-color="#eb7314"/><stop offset="1" stop-color="#ffe1b5"/>
     </linearGradient>
   </defs>
-  <path id="logo-surface" d="M0 0H235C218 0 208 13 196 33C184 55 173 68 151 68H0Z" fill="url(#white)"/>
-  <path id="lime-surface" d="M151 68C173 68 184 55 196 33C208 13 218 0 235 0H251C232 0 223 15 212 35C200 56 187 68 170 68Z" fill="url(#orange)"/>
-  <path id="navigation-surface" d="M246 0H380C364 0 360 15 355 33C350 55 343 66 326 66H172C187 61 199 51 207 34C219 14 228 0 246 0Z" fill="url(#graphite)"/>
-  <path id="orange-surface" d="M326 66C343 66 350 55 355 33C360 15 364 0 380 0H390C376 6 373 20 369 38C364 57 357 66 340 66Z" fill="url(#graphite)"/>
-  <path d="M151 68C173 68 184 55 196 33C208 13 218 0 235 0H244C225 0 216 14 204 34C192 56 181 68 161 68Z" fill="url(#lime)"/>
+  <path d="M0 0H235C218 0 208 13 196 33C184 55 173 68 151 68H0Z" fill="url(#white)"/>
+  <path d="M151 68C173 68 184 55 196 33C208 13 218 0 235 0H251C232 0 223 15 212 35C200 56 187 68 170 68Z" fill="url(#lime)"/>
+  <path d="M251 0H380C364 0 360 15 355 33C350 55 343 66 326 66H181C193 61 203 51 212 35C223 15 232 0 251 0Z" fill="url(#silver)"/>
+  <path d="M326 66C343 66 350 55 355 33C360 15 364 0 380 0H390C376 6 373 20 369 38C364 57 357 66 340 66Z" fill="url(#orange)"/>
+  <path d="M0 .45H380M0 67.5H151M181 65.5H326" fill="none" stroke="#fff" stroke-opacity=".68"/>
 </svg>
