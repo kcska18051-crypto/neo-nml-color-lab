@@ -1588,7 +1588,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   object-position: 70% 55%;
   clip-path: polygon(3% 0, 100% 0, 100% 100%, 0 100%);
 }
-.brand-manufacturer-visual figcaption, .brand-palette-visual figcaption {
+.brand-palette-visual figcaption {
   margin-top: .55rem;
   color: #45535c;
   font-size: .82rem;
@@ -1694,7 +1694,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .brand-packaging-visual { min-height: clamp(13rem, 54vw, 20rem); margin-inline: 0; }
   .brand-packaging-visual img { width: min(111%, 32rem); inset: -4% auto auto 0; }
   .brand-palette-visual { margin: 0; }
-  .brand-manufacturer-visual figcaption, .brand-palette-visual figcaption { padding-inline-end: 0; text-align: start; }
+  .brand-palette-visual figcaption { padding-inline-end: 0; text-align: start; }
 }
 @media (max-width: 31rem) {
   .brand-specifications dl { grid-template-columns: 1fr; }
