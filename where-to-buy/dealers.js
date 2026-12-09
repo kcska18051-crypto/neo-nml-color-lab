@@ -9,15 +9,12 @@ const marketGrid = document.querySelector('.dealer-market-grid');
 
 for (const source of document.querySelectorAll('.dealers-market-links a')) {
   const logo = source.querySelector('img').cloneNode(true);
-  const name = document.createElement('strong');
   const action = document.createElement('span');
   const card = document.createElement('a');
   card.href = source.href;
   card.className = 'dealer-market-card';
-  name.textContent = logo.alt;
-  logo.alt = '';
   action.textContent = 'Перейти в магазин';
-  card.append(logo, name, action);
+  card.append(logo, action);
   marketGrid.append(card);
 }
 

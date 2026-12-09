@@ -1871,7 +1871,6 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .dealers-directory, .dealers-market { scroll-margin-top: 5rem; }
 .dealers-directory {
-  border-radius: 1.5rem 1.5rem 0 0;
   background: radial-gradient(ellipse at 70% 0%, #3a474e, transparent 72%),
     linear-gradient(145deg, #2c373e, #20292e);
   color: #f5f8f9;
@@ -1979,7 +1978,6 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 @media (max-width: 30rem) {
   .dealer-market-grid { grid-template-columns: 1fr; }
   .dealer-market-card { grid-template-columns: 6rem minmax(0, 1fr); align-items: center; }
-  .dealer-market-card img { grid-row: span 2; }
 }
 .dealers-support { background: #e3eaed; }
 .dealers-support-layout {
