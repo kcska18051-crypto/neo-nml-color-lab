@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Неоэнамель — Технология точного цвета</title>
-  <link rel="stylesheet" href="styles.css?v=20261209-partnership">
+  <link rel="stylesheet" href="styles.css?v=20261209-partnership-form">
 </head>
 <body>
   <header class="site-header">
@@ -337,12 +337,26 @@
         <div class="partnership-panel">
           <div class="partnership-copy">
             <h2 id="partners-title">Сотрудничество</h2>
-            <p>Хотите добавить базовые автоэмали «Неоэнамель» в свой ассортимент? Свяжитесь с производителем, чтобы обсудить поставки и условия для вашего бизнеса.</p>
+            <p>Расскажите о вашей компании, чтобы обсудить поставки базовых автоэмалей «Неоэнамель».</p>
+            <div class="partnership-direct">
+              <a href="tel:+78001002593">8 800 100-25-93</a>
+              <a id="partnership-email" href="mailto:fullprokraska@yandex.ru">fullprokraska@yandex.ru</a>
+            </div>
           </div>
-          <div class="partnership-contact">
-            <a class="purchase-action" href="tel:+78001002593">Обсудить сотрудничество</a>
-            <a class="partnership-phone" href="tel:+78001002593">8 800 100-25-93</a>
-          </div>
+          <form class="partnership-form" id="partnership-form" aria-labelledby="partnership-form-title" hidden>
+            <h3 id="partnership-form-title">Заявка на сотрудничество</h3>
+            <div class="partnership-fields">
+              <label>Имя <input name="name" autocomplete="name" maxlength="80" required></label>
+              <label>Компания <input name="company" autocomplete="organization" maxlength="100" required></label>
+              <label>Электронная почта <input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+              <label>Телефон <span>(необязательно)</span> <input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+              <label class="partnership-message">Комментарий <span>(необязательно)</span>
+                <textarea name="message" rows="3" maxlength="400"></textarea>
+              </label>
+            </div>
+            <button class="purchase-action" type="submit" aria-describedby="partnership-note">Открыть письмо</button>
+            <p class="partnership-note" id="partnership-note">Откроется черновик заявки в вашей почтовой программе.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -351,5 +365,6 @@
   <script src="navigation.js?v=scroll-header" defer></script>
   <script src="about-motion.js" defer></script>
   <script src="paint-guide-motion.js" defer></script>
+  <script src="partnership-form.js" defer></script>
 </body>
 </html>
