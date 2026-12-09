@@ -1700,3 +1700,100 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 @media (max-width: 31rem) {
   .brand-specifications dl { grid-template-columns: 1fr; }
 }
+
+/* About navigation */
+.site-subnav { position: relative; }
+.site-subnav summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding-block: .55rem;
+  color: #272d35;
+  font-size: clamp(.81rem, 1.17vw, .96rem);
+  font-weight: 750;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+.site-subnav summary::-webkit-details-marker { display: none; }
+.site-subnav summary::after {
+  content: '';
+  width: .35rem;
+  height: .35rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.site-subnav[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.site-subnav summary:is(:hover, :focus-visible, .is-current),
+.site-subnav[open] summary { color: #557000; }
+.site-subnav-links {
+  position: absolute;
+  inset: 100% auto auto -.65rem;
+  min-width: 10rem;
+  padding: .3rem .65rem;
+  border: 1px solid #d6dde0;
+  border-radius: .7rem;
+  background: linear-gradient(150deg, #fff, #edf1f3);
+  box-shadow: 0 .55rem 1.2rem #1c251a24;
+}
+.site-subnav-links a { display: block; }
+@media (max-width: 64rem) {
+  .site-subnav { border-bottom: 1px solid #24262816; }
+  .site-subnav summary { padding: .65rem .3rem; font-size: .94rem; }
+  .site-subnav-links {
+    position: static;
+    margin: 0 0 .4rem;
+    padding: 0 .8rem;
+    box-shadow: none;
+  }
+}
+
+.reviews-page { background: linear-gradient(150deg, #f8f9fa, #e9eef0); }
+.reviews-layout { padding-block: clamp(2rem, 5vw, 4.5rem) var(--section-space); }
+.reviews-lead { margin: .85rem 0 1.65rem; color: #47545e; }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.4vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.1rem, 2.2vw, 2rem);
+  border: 1px solid #cbd4d9;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #fff, #eef2f4);
+}
+.review-card h2 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.28rem); }
+.review-card p { margin: .65rem 0 1.2rem; color: #394650; line-height: 1.55; }
+.review-card a {
+  margin-top: auto;
+  color: #506500;
+  font-size: .9rem;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+.review-card a:is(:hover, :focus-visible) { color: #283700; }
+@media (max-width: 64rem) {
+  .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 36rem) {
+  .reviews-grid { grid-template-columns: 1fr; }
+}
+
+.catalog-header-nav .site-subnav-links { inset-inline: auto 0; z-index: 2; }
+.catalog-header-nav .site-subnav-links a {
+  padding-block: .45rem;
+  color: #272d35;
+  text-decoration: none;
+}
+.catalog-header-nav .site-subnav-links a:is(:hover, :focus-visible) { color: #557000; }
+@media (max-width: 64rem) {
+  .catalog-header-nav .site-subnav { border-bottom: 0; }
+  .catalog-header-nav .site-subnav-links { position: absolute; }
+}
