@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Неоэнамель — Технология точного цвета</title>
-  <link rel="stylesheet" href="styles.css?v=20261209-partnership-form">
+  <link rel="stylesheet" href="styles.css?v=20261209-partnership-graphite">
 </head>
 <body>
   <header class="site-header">
@@ -336,14 +336,18 @@
       <div class="wrap partnership-layout">
         <div class="partnership-panel">
           <div class="partnership-copy">
-            <h2 id="partners-title">Сотрудничество</h2>
+            <h2 id="partners-title">Станьте нашим партнёром</h2>
             <p>Расскажите о вашей компании, чтобы обсудить поставки базовых автоэмалей «Неоэнамель».</p>
             <div class="partnership-direct">
               <a href="tel:+78001002593">8 800 100-25-93</a>
-              <a id="partnership-email" href="mailto:fullprokraska@yandex.ru">fullprokraska@yandex.ru</a>
+              <a href="mailto:fullprokraska@yandex.ru">fullprokraska@yandex.ru</a>
+            </div>
+            <div class="partnership-products">
+              <img src="assets/neo-base-canister.webp" alt="Канистра базовой эмали «Неоэнамель»" width="630" height="651" loading="lazy">
+              <img src="assets/neo-base-enamel.webp" alt="Банка базовой эмали «Неоэнамель»" width="920" height="920" loading="lazy">
             </div>
           </div>
-          <form class="partnership-form" id="partnership-form" aria-labelledby="partnership-form-title" hidden>
+          <form class="partnership-form" id="partnership-form" method="post" aria-labelledby="partnership-form-title">
             <h3 id="partnership-form-title">Заявка на сотрудничество</h3>
             <div class="partnership-fields">
               <label>Имя <input name="name" autocomplete="name" maxlength="80" required></label>
@@ -354,8 +358,12 @@
                 <textarea name="message" rows="3" maxlength="400"></textarea>
               </label>
             </div>
-            <button class="purchase-action" type="submit" aria-describedby="partnership-note">Открыть письмо</button>
-            <p class="partnership-note" id="partnership-note">Откроется черновик заявки в вашей почтовой программе.</p>
+            <label class="partnership-consent">
+              <input type="checkbox" name="consent" required>
+              <span>Я даю согласие на обработку персональных данных для рассмотрения заявки.</span>
+            </label>
+            <button class="purchase-action" type="submit" aria-describedby="partnership-note" disabled>Отправить заявку</button>
+            <p class="partnership-note" id="partnership-note">Онлайн-отправка пока недоступна. Для связи используйте телефон или почту.</p>
           </form>
         </div>
       </div>
@@ -365,6 +373,5 @@
   <script src="navigation.js?v=scroll-header" defer></script>
   <script src="about-motion.js" defer></script>
   <script src="paint-guide-motion.js" defer></script>
-  <script src="partnership-form.js" defer></script>
 </body>
 </html>
