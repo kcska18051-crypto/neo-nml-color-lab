@@ -950,24 +950,21 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .lineup-render img {
   --pack-height: clamp(8.8rem, 20vw, 16.4rem);
-  --reflection-offset: -.06;
   display: block;
   width: auto;
   height: var(--pack-height);
   max-width: 62%;
   object-fit: contain;
-  filter: drop-shadow(.18rem .24rem .24rem #18222950);
-  -webkit-box-reflect: below calc(var(--pack-height) * var(--reflection-offset))
-    linear-gradient(transparent 81%, #0002 95%, #0004);
+  filter: drop-shadow(0 .13rem .09rem #171e2866)
+          drop-shadow(.12rem .3rem .34rem #171e2838);
 }
 .lineup-render--enamel img:first-child { transform: translateX(.7rem); }
 .lineup-render--enamel img:last-child {
   --pack-height: clamp(7.1rem, 15vw, 12.25rem);
-  --reflection-offset: -.21;
   margin-left: -1.45rem;
   transform: translateY(calc(var(--pack-height) * .07));
 }
-.lineup-render--clear img { --reflection-offset: -.045; max-width: 78%; }
+.lineup-render--clear img { max-width: 78%; }
 @media (max-width: 42rem) {
   .product-lineup-grid { grid-template-columns: 1fr; }
   .lineup-panel { min-height: 0; }
