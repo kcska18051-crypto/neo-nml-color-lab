@@ -1040,7 +1040,8 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   border-bottom: 1px solid #ccd5da;
 }
 .paint-step-meta span {
-  color: #5b7510;
+  color: var(--lime);
+  -webkit-text-stroke: .55px #5d7212;
   font: 800 clamp(1.85rem, 3.4vw, 2.65rem)/1 'Exo 2', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   transform: skewX(-9deg);
@@ -1048,8 +1049,9 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .paint-step-meta svg {
   width: clamp(1.6rem, 2.7vw, 2rem);
   height: auto;
-  color: #53626d;
+  color: #39454d;
 }
+.paint-icon-accent { stroke: var(--lime); stroke-width: 2; }
 .paint-step h3 {
   margin: 0 0 .65rem;
   font: 750 clamp(1.25rem, 2.2vw, 1.7rem)/1.15 'Exo 2', system-ui, sans-serif;
