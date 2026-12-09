@@ -43,6 +43,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   backdrop-filter: blur(23px) saturate(1.35);
   background: #f2f7f94d;
 }
+.site-header.is-scrolled::after {
+  -webkit-backdrop-filter: blur(28px) saturate(1.18);
+  backdrop-filter: blur(28px) saturate(1.18);
+  background: #f2f7f980;
+}
 .header::before {
   content: '';
   position: absolute;
