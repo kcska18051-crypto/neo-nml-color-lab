@@ -4,8 +4,9 @@ const cards = document.querySelector('#dealer-cards').content;
 const results = document.querySelector('.dealer-result .dealer-grid');
 const selectedLabel = document.querySelector('.dealer-selected');
 const status = document.querySelector('#dealer-status');
-const markets = document.querySelector('.dealer-market-options');
-const marketGrid = document.querySelector('.dealer-market-grid');
+const marketTemplate = document.querySelector('#dealer-market-options');
+const markets = marketTemplate.content.firstElementChild.cloneNode(true);
+const marketGrid = markets.querySelector('.dealer-market-grid');
 
 for (const source of document.querySelectorAll('.dealers-market-links a')) {
   const logo = source.querySelector('img').cloneNode(true);
@@ -24,7 +25,11 @@ function updateDealers() {
 
   results.replaceChildren(...matches.map(card => card.cloneNode(true)));
   results.hidden = !matches.length;
-  markets.hidden = !selected || matches.length > 0;
+  if (selected && matches.length === 0) {
+    marketTemplate.after(markets);
+  } else {
+    markets.remove();
+  }
   selectedLabel.hidden = !selected;
   selectedLabel.textContent = selected ? region.selectedOptions[0].textContent : '';
   status.textContent = !selected

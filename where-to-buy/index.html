@@ -152,10 +152,12 @@
             <p class="dealer-selected" hidden></p>
             <h3 class="dealer-status" id="dealer-status" role="status">Выберите регион, чтобы увидеть доступные способы покупки.</h3>
             <ul class="dealer-grid" role="list" hidden></ul>
-            <div class="dealer-market-options" hidden>
-              <p>Вы можете купить эмаль на маркетплейсах.</p>
-              <div class="dealer-market-grid"></div>
-            </div>
+            <template id="dealer-market-options">
+              <div class="dealer-market-options">
+                <p>Вы можете купить эмаль на маркетплейсах.</p>
+                <div class="dealer-market-grid"></div>
+              </div>
+            </template>
           <template id="dealer-cards">
               <li class="dealer-card" data-region="30">
                 <h3>Астраханская область</h3>
@@ -326,6 +328,6 @@
     </div>
   </footer>
   <script src="../navigation.js?v=20261209-reviews" defer></script>
-  <script src="dealers.js?v=dealer-contacts-only" defer></script>
+  <script src="dealers.js?v=dealer-fallback-only" defer></script>
 </body>
 </html>
