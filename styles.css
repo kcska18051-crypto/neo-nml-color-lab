@@ -986,14 +986,14 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   gap: .9rem 1.5rem;
   margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
-.paint-guide h2 {
+.paint-guide-heading :is(h1, h2) {
   margin: 0;
   font: 750 clamp(2.3rem, 5vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
   letter-spacing: -.035em;
   transform: skewX(-5deg);
   transform-origin: left;
 }
-.paint-guide h2::after {
+.paint-guide-heading :is(h1, h2)::after {
   content: '';
   display: block;
   width: 5.1rem;
@@ -1054,7 +1054,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   color: #39454d;
 }
 .paint-icon-accent { stroke: var(--lime); stroke-width: 2; }
-.paint-step h3 {
+.paint-step :is(h2, h3) {
   margin: 0 0 .65rem;
   font: 750 clamp(1.25rem, 2.2vw, 1.7rem)/1.15 'Exo 2', system-ui, sans-serif;
 }
@@ -1071,7 +1071,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   background: linear-gradient(145deg, #39444b, #262f35);
   color: #f5f7f8;
 }
-.paint-guide-safety h3 {
+.paint-guide-safety :is(h2, h3) {
   display: flex;
   align-items: center;
   gap: .55rem;
@@ -1095,3 +1095,29 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   from { opacity: .65; transform: translateY(9px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.paint-guide-page { padding-top: clamp(4.1rem, 5.9vw, 5.4rem); }
+.paint-guide-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1rem;
+  color: #465660;
+  font-size: .9rem;
+}
+.paint-guide-breadcrumb a { text-underline-offset: .2em; }
+.paint-guide-safety p + p { margin-top: .6rem; }
+.paint-guide-document {
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.15rem, 2.5vw, 2rem);
+  border: 1px solid #c2ccd2;
+  border-radius: 14px;
+  background: #f8fafb;
+}
+.paint-guide-document h2 {
+  margin: 0 0 .55rem;
+  font: 750 clamp(1.25rem, 2.2vw, 1.7rem)/1.15 'Exo 2', system-ui, sans-serif;
+}
+.paint-guide-document p { max-width: 64ch; margin: 0 0 .8rem; color: #344149; }
+@media (max-width: 64rem) { .paint-guide-page { padding-top: 3.5rem; } }
+@media (max-width: 42rem) { .paint-guide-page { padding-top: 3.1rem; } }
