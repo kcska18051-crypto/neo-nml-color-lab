@@ -20,6 +20,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   inset: 0 0 auto;
   z-index: 2;
   --header-shape: url("assets/header-geometry.svg?v=ice-2");
+  --header-backdrop-clip: polygon(0 0, 100% 0, 98.72% 5.90%, 97.78% 14.52%, 97.10% 25.26%, 96.58% 37.55%, 96.12% 50.81%, 95.46% 67.44%, 94.69% 80.51%, 93.72% 89.94%, 92.43% 95.66%, 90.73% 97.58%, 27% 97.58%, 24% 100%, 0 100%);
 }
 .site-header::before {
   content: '';
@@ -44,9 +45,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   background: #f2f7f94d;
 }
 .site-header.is-scrolled::after {
-  -webkit-backdrop-filter: blur(28px) saturate(1.18);
-  backdrop-filter: blur(28px) saturate(1.18);
-  background: #f2f7f980;
+  /* Clip the blurred backdrop without blending it with a translucent SVG mask. */
+  -webkit-mask: none;
+  mask: none;
+  clip-path: var(--header-backdrop-clip);
+  -webkit-backdrop-filter: blur(12px) saturate(1.12);
+  backdrop-filter: blur(12px) saturate(1.12);
+  background: #f2f7f96b;
 }
 .header::before {
   content: '';
@@ -328,7 +333,10 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .section { padding-block: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); font-family: system-ui, sans-serif; }
 @media (max-width: 64rem) {
   html { scroll-padding-top: 4.75rem; }
-  .site-header { --header-shape: url("assets/header-geometry-mobile.svg?v=ice-2"); }
+  .site-header {
+    --header-shape: url("assets/header-geometry-mobile.svg?v=ice-2");
+    --header-backdrop-clip: polygon(0 0, 100% 0, 98.16% 6.66%, 96.85% 15.86%, 95.92% 27.32%, 95.22% 40.75%, 94.62% 55.88%, 93.77% 70.89%, 92.70% 82.45%, 91.31% 90.61%, 89.50% 95.46%, 87.18% 97.06%, 44% 97.06%, 39% 100%, 0 100%);
+  }
   .header {
     display: flex;
     min-height: 3.5rem;
