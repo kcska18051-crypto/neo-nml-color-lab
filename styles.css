@@ -978,7 +978,14 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   border-bottom: 1px solid #d3dce0;
 }
 .paint-guide-layout { padding-block: clamp(2.75rem, 6vw, 5.3rem); }
-.paint-guide-heading { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.paint-guide-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .9rem 1.5rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
 .paint-guide h2 {
   margin: 0;
   font: 750 clamp(2.3rem, 5vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
@@ -995,11 +1002,6 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   background: var(--brand-line);
 }
 .paint-guide-heading p { margin: .9rem 0 0; color: #3b474e; }
-.paint-guide-docs {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: clamp(.75rem, 1.5vw, 1.3rem);
-}
 .paint-guide-source {
   display: inline-flex;
   gap: .55rem;
@@ -1080,7 +1082,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .paint-guide-safety p { color: #e2e8eb; }
 @media (max-width: 42rem) {
   .paint-steps { grid-template-columns: 1fr; }
-  .paint-guide-docs { justify-content: flex-start; }
+  .paint-guide-heading { flex-direction: column; align-items: flex-start; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
