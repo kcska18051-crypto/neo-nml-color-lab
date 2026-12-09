@@ -14,11 +14,11 @@ function updateDealers() {
   }
 
   const missing = Boolean(selected && !match);
-  results.hidden = missing;
+  results.hidden = !match;
   fallback.hidden = !missing;
   status.textContent = missing
     ? 'В списке производителя пока нет дилера для выбранного региона.'
-    : match ? 'Дилер в выбранном регионе' : 'Регионы с дилерами: ' + cards.length;
+    : match ? 'Дилер в выбранном регионе' : 'Выберите регион, чтобы увидеть контакты дилера.';
 }
 
 filter.hidden = false;
