@@ -148,12 +148,12 @@
           </select>
         </div>
         <div class="dealer-result">
-        <p class="dealer-status" id="dealer-status" role="status"></p>
+        <p class="dealer-status" id="dealer-status" role="status">Выберите регион, чтобы увидеть контакты дилера.</p>
         <div class="dealer-fallback" hidden>
           <a href="#marketplaces">Перейти к маркетплейсам</a>
-          <a href="tel:+78001002593">Позвонить производителю</a>
         </div>
-        <ul class="dealer-grid" role="list">
+        <ul class="dealer-grid" role="list" hidden></ul>
+        <template id="dealer-cards">
             <li class="dealer-card" data-region="30">
               <h3>Астраханская область</h3>
               <p>ООО &quot;БЭЙС АВТО&quot;</p>
@@ -274,7 +274,8 @@
               <p>ИП Хаджахмедов Р.Р.</p>
               <div class="dealer-contact"><a href="tel:+79635905553">8 (963) 590-55-53</a> <a href="mailto:Rashid-lkm@mail.ru">Rashid-lkm@mail.ru</a></div>
             </li>
-        </ul>
+        </template>
+        <noscript><p>Включите JavaScript для поиска дилера или <a href="#marketplaces">перейдите к маркетплейсам</a>.</p></noscript>
         </div>
       </div>
     </section>
@@ -321,6 +322,6 @@
     </div>
   </footer>
   <script src="../navigation.js?v=20261209-reviews" defer></script>
-  <script src="dealers.js?v=purchase-layout" defer></script>
+  <script src="dealers.js?v=region-only" defer></script>
 </body>
 </html>
