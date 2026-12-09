@@ -7,6 +7,18 @@
   --lime-heading: #6c8707;
   --orange: #ef7f1a;
   --line: #d0d2d4;
+  --title-section: 750 clamp(2.1rem, 4.65vw, 4.25rem)/1.04 'Exo 2', system-ui, sans-serif;
+  --title-card: 750 clamp(1.25rem, 2.3vw, 1.85rem)/1.15 'Exo 2', system-ui, sans-serif;
+  --text-body: clamp(.94rem, 1.2vw, 1rem);
+  --section-space: clamp(2.4rem, 5.3vw, 4.65rem);
+  --surface-gap: clamp(.75rem, 1.5vw, 1.3rem);
+  --surface-padding: clamp(1.15rem, 2.5vw, 2rem);
+  --surface-radius: 14px;
+  --control-radius: 9px;
+  --control-height: 2.75rem;
+  --control-motion: 170ms ease-out;
+  --action-fill: linear-gradient(170deg, #d7ea72, var(--lime) 58%, #a3be19);
+  --action-hover: linear-gradient(170deg, #e0f08e, #bed632 58%, #aac61c);
   --brand-line: linear-gradient(105deg,#727271 0 34%,var(--orange) 34% 84%,var(--lime) 84%);
 }
 * { box-sizing: border-box; }
@@ -114,7 +126,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   background: var(--link-underline-color, #6b850c);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 170ms ease-out;
+  transition: transform var(--control-motion);
 }
 :is(.header nav, .site-footer) a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 .menu-toggle { display: none; }
@@ -157,7 +169,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   background: linear-gradient(90deg,#f7f9fa 0%,#f7f9fae8 26%,#f7f9fa56 46%,#f7f9fa00 65%);
 }
 .hero-layout { position: relative; display: grid; align-items: center; min-height: clamp(41rem, 89svh, 59rem); padding-block: 9.5rem 5rem; }
-.hero-copy { max-width: 38rem; }
+.hero-copy { max-width: clamp(38rem, 42vw, 44rem); }
 .hero-kicker::after { content: ''; display: block; width: clamp(2.8rem, 6vw, 6rem); height: .24rem; transform: skewX(-28deg); background: var(--brand-line); }
 .hero-kicker {
   display: flex;
@@ -349,7 +361,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     display: inline-flex;
     gap: .55rem;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: var(--control-height);
     padding: .42rem .72rem;
     border: 1px solid #20242b26;
     border-radius: 999px;
@@ -421,7 +433,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     place-items: center;
     flex: 0 0 2.75rem;
     width: 2.75rem;
-    min-height: 2.75rem;
+    min-height: var(--control-height);
     padding: 0;
     border: 0;
     border-radius: .45rem;
@@ -648,8 +660,8 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
               repeating-linear-gradient(172deg, #a1c1c317 0, transparent 1px 5px);
   mask-image: linear-gradient(#000, #0004 58%, transparent);
 }
-.catalog-entry-layout { position: relative; padding-block: clamp(2.5rem, 5vw, 4.7rem) clamp(2.15rem, 4vw, 3.65rem); }
-.catalog-entry h2, .catalog-main h1 {
+.catalog-entry-layout { position: relative; padding-block: var(--section-space); }
+.catalog-main h1 {
   max-width: 20ch;
   margin: 0 0 .85rem;
   font: 750 clamp(2.2rem, 5.2vw, 4.7rem)/1 'Exo 2', system-ui, sans-serif;
@@ -665,39 +677,41 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .catalog-entry h2 {
   grid-area: title;
   max-width: 26ch;
-  font-size: clamp(1.95rem, 4vw, 3.8rem);
+  margin: 0 0 .85rem;
+  font: var(--title-section);
+  letter-spacing: -.035em;
   transform: skewX(-5deg);
   transform-origin: left;
 }
-.catalog-entry-heading p { grid-area: description; margin: 0; }
+.catalog-entry-heading p { grid-area: description; margin: 0; font-size: var(--text-body); }
 .catalog-entry-cta {
   grid-area: action;
   align-self: end;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  min-height: 2.7rem;
+  min-height: var(--control-height);
   padding: .5rem clamp(.65rem, 2vw, 1.2rem);
   border: 1px solid #91a16c9b;
-  border-radius: .45rem;
+  border-radius: var(--control-radius);
   background: linear-gradient(150deg, #d1e26522, #1c262310);
   color: #deee94;
-  font-size: clamp(.76rem, 1.4vw, .94rem);
+  font-size: .9rem;
   font-weight: 800;
   white-space: nowrap;
   text-decoration: none;
 }
 .catalog-entry-cta:hover { background-color: #b2ca2626; }
 @media (max-width: 42rem) {
-  .catalog-entry-heading { grid-template-areas: "title title" "description action"; gap: .2rem .55rem; }
+  .catalog-entry-heading { grid-template-areas: "title title" "description action"; gap: .2rem .65rem; }
   .catalog-entry-heading p { font-size: .84rem; }
 }
 .catalog-entry h2::after {
   content: '';
   display: block;
-  width: clamp(4rem, 9vw, 7.7rem);
+  width: 5.1rem;
   height: 3px;
-  margin-top: .85rem;
+  margin-top: .72rem;
   background: var(--brand-line);
 }
 .catalog-entry p { color: #c4ced3; }
@@ -871,10 +885,10 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   background: radial-gradient(ellipse at 80% 8%, #e3e9ec, transparent 57%), #f7f9fa;
   border-bottom: 1px solid #d3dce0;
 }
-.product-lineup-layout { padding-block: clamp(2.75rem, 6vw, 5.3rem); }
+.product-lineup-layout { padding-block: var(--section-space); }
 .product-lineup h2 {
   margin: 0 0 clamp(1.15rem, 2.5vw, 2rem);
-  font: 750 clamp(2.3rem, 5vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
+  font: var(--title-section);
   letter-spacing: -.035em;
   transform: skewX(-5deg);
   transform-origin: left;
@@ -890,7 +904,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .product-lineup-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
-  gap: clamp(.75rem, 1.5vw, 1.3rem);
+  gap: var(--surface-gap);
 }
 .lineup-panel {
   position: relative;
@@ -898,9 +912,9 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   display: grid;
   grid-template-rows: auto 1fr;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   min-height: clamp(21rem, 36vw, 30rem);
-  padding: clamp(1.15rem, 2.4vw, 2.05rem);
+  padding: var(--surface-padding);
   padding-bottom: clamp(1.65rem, 3.1vw, 2.75rem);
 }
 .lineup-panel--enamel {
@@ -916,28 +930,28 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .lineup-copy { position: relative; z-index: 1; }
 .lineup-copy h3 {
   margin: 0 0 .45rem;
-  font: 750 clamp(1.6rem, 2.9vw, 2.65rem)/1.08 'Exo 2', system-ui, sans-serif;
+  font: var(--title-card);
   letter-spacing: -.025em;
 }
-.lineup-copy p { max-width: 33ch; margin: .65rem 0 0; font-size: clamp(.9rem, 1.35vw, 1rem); line-height: 1.5; color: #3b474e; }
+.lineup-copy p { max-width: 33ch; margin: .65rem 0 0; font-size: var(--text-body); line-height: 1.5; color: #3b474e; }
 .lineup-panel--clear p { color: #dde5e8; }
-.lineup-link {
+.lineup-link { margin-top: .95rem; }
+:is(.lineup-link, .purchase-action) {
   display: inline-flex;
   align-items: center;
   gap: .7rem;
-  min-height: 2.75rem;
-  margin-top: .95rem;
+  min-height: var(--control-height);
   padding: .55rem 1.25rem;
   clip-path: polygon(.65rem 0, 100% 0, calc(100% - .65rem) 100%, 0 100%);
-  background: linear-gradient(170deg, #d7ea72, #b0cb1f 58%, #a3be19);
+  background: var(--action-fill);
   box-shadow: inset 0 1px 0 #f0f9c6, inset 0 -2px 0 #6880104d;
   color: #233000;
-  font-size: .92rem;
+  font-size: .94rem;
   font-weight: 800;
   text-decoration: none;
 }
-.lineup-link:hover { background: linear-gradient(170deg, #e0f08e, #bed632 58%, #aac61c); }
-.lineup-link:focus-visible {
+:is(.lineup-link, .purchase-action):hover:not(:disabled) { background: var(--action-hover); }
+:is(.lineup-link, .purchase-action):focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 2px #364909;
 }
@@ -990,7 +1004,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   background: linear-gradient(155deg, #f8fafb 8%, #edf1f3);
   border-bottom: 1px solid #d3dce0;
 }
-.paint-guide-layout { padding-block: clamp(2.75rem, 6vw, 5.3rem); }
+.paint-guide-layout { padding-block: var(--section-space); }
 .paint-guide-heading {
   display: flex;
   flex-wrap: wrap;
@@ -1001,7 +1015,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .paint-guide-heading :is(h1, h2) {
   margin: 0;
-  font: 750 clamp(2.3rem, 5vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
+  font: var(--title-section);
   letter-spacing: -.035em;
   transform: skewX(-5deg);
   transform-origin: left;
@@ -1014,15 +1028,15 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   margin-top: .72rem;
   background: var(--brand-line);
 }
-.paint-guide-heading p { margin: .9rem 0 0; color: #3b474e; }
+.paint-guide-heading p { margin: .9rem 0 0; color: #3b474e; font-size: var(--text-body); }
 .paint-guide-source {
   display: inline-flex;
   gap: .55rem;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: var(--control-height);
   padding: .55rem .85rem;
   border: 1px solid #b9c58f;
-  border-radius: 9px;
+  border-radius: var(--control-radius);
   background: #f6f8ed;
   color: #465b09;
   font-size: .9rem;
@@ -1030,19 +1044,24 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   text-decoration: none;
 }
 .paint-guide-source:hover { background: #edf2d6; border-color: #91a545; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.catalog-entry-cta, .paint-guide-source) {
+    transition: background-color var(--control-motion), border-color var(--control-motion);
+  }
+}
 .paint-guide-source svg, .paint-guide-safety svg { flex: 0 0 1.2rem; width: 1.2rem; height: 1.2rem; }
 .paint-steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.75rem, 1.5vw, 1.3rem);
+  gap: var(--surface-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .paint-step {
-  padding: clamp(1.15rem, 2.5vw, 2rem);
+  padding: var(--surface-padding);
   border: 1px solid #c2ccd2;
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   background: linear-gradient(145deg, #fcfdfe 10%, #f5f7f8 58%, #e9eef1);
   box-shadow: inset 0 1px 0 #fff;
 }
@@ -1070,18 +1089,19 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .paint-icon-accent { stroke: var(--lime); stroke-width: 2; }
 .paint-step :is(h2, h3) {
   margin: 0 0 .65rem;
-  font: 750 clamp(1.25rem, 2.2vw, 1.7rem)/1.15 'Exo 2', system-ui, sans-serif;
+  font: var(--title-card);
 }
 .paint-step strong { color: #232e36; font-weight: 800; }
 .paint-step p, .paint-guide-safety p { max-width: 63ch; margin: 0; }
 .paint-step p { color: #344149; }
+:is(.paint-step, .paint-guide-safety, .purchase-card, .callback-copy) p { font-size: var(--text-body); }
 .paint-step p + p { margin-top: .6rem; }
 .paint-guide-safety {
   margin-top: clamp(.75rem, 1.5vw, 1.3rem);
   padding: 1.1rem clamp(1.15rem, 2.5vw, 2rem);
   border: 1px solid #536068;
   border-inline-start: 3px solid var(--orange);
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   background: linear-gradient(145deg, #39444b, #262f35);
   color: #f5f7f8;
 }
@@ -1123,27 +1143,27 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .paint-guide-safety p + p { margin-top: .6rem; }
 .paint-guide-document {
   margin-top: clamp(1.25rem, 3vw, 2rem);
-  padding: clamp(1.15rem, 2.5vw, 2rem);
+  padding: var(--surface-padding);
   border: 1px solid #c2ccd2;
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   background: #f8fafb;
 }
 .paint-guide-document h2 {
   margin: 0 0 .55rem;
-  font: 750 clamp(1.25rem, 2.2vw, 1.7rem)/1.15 'Exo 2', system-ui, sans-serif;
+  font: var(--title-card);
 }
 .paint-guide-document p { max-width: 64ch; margin: 0 0 .8rem; color: #344149; }
 @media (max-width: 64rem) { .paint-guide-page { padding-top: 3.5rem; } }
 @media (max-width: 42rem) { .paint-guide-page { padding-top: 3.1rem; } }
 
 .purchase-section {
-  background: linear-gradient(155deg, #fafbfc, #edf1f3);
+  background: linear-gradient(155deg, #f7f9fa, #edf1f3);
   border-bottom: 1px solid #d3dce0;
 }
-.purchase-layout { padding-block: clamp(2.75rem, 6vw, 5.3rem); }
+.purchase-layout { padding-block: var(--section-space); }
 .purchase-title {
   margin: 0 0 clamp(1.25rem, 3vw, 2rem);
-  font: 750 clamp(2.3rem, 5vw, 4.25rem)/1 'Exo 2', system-ui, sans-serif;
+  font: var(--title-section);
   letter-spacing: -.035em;
   transform: skewX(-5deg);
   transform-origin: left;
@@ -1159,13 +1179,13 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .purchase-options, .dealer-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(.75rem, 1.5vw, 1.3rem);
+  gap: var(--surface-gap);
 }
 .dealer-grid { list-style: none; margin: 0; padding: 0; }
 .purchase-card, .dealer-card {
-  padding: clamp(1.15rem, 2.5vw, 2rem);
+  padding: var(--surface-padding);
   border: 1px solid #c2ccd2;
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   background: linear-gradient(145deg, #fcfdfe, #e8edf0);
 }
 .purchase-card { display: flex; flex-direction: column; align-items: flex-start; }
@@ -1176,7 +1196,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .purchase-card h3, .dealer-card h2 {
   margin: 0 0 .55rem;
-  font: 750 clamp(1.35rem, 2.5vw, 2rem)/1.12 'Exo 2', system-ui, sans-serif;
+  font: var(--title-card);
 }
 .purchase-card p, .dealer-card p { margin: 0 0 .95rem; }
 .purchase-card--online p { color: #e2e8eb; }
@@ -1188,21 +1208,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   width: 100%;
 }
 .purchase-pin { width: clamp(1.55rem, 3vw, 2.25rem); height: auto; color: #75838e; }
-.purchase-action {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: auto;
-  padding: .55rem 1.25rem;
-  clip-path: polygon(.65rem 0, 100% 0, calc(100% - .65rem) 100%, 0 100%);
-  background: linear-gradient(170deg, #d7ea72, var(--lime) 58%, #a3be19);
-  box-shadow: inset 0 1px 0 #f0f9c6, inset 0 -2px 0 #6880104d;
-  color: #233000;
-  font-weight: 800;
-  text-decoration: none;
-}
-.purchase-action:hover { background: linear-gradient(170deg, #e0f08e, #bed632 58%, #aac61c); }
-.purchase-action:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #364909; }
+.purchase-action { margin-top: auto; }
 .purchase-marketplaces {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1237,7 +1243,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   background: radial-gradient(ellipse at 18% 10%, #fff, transparent 55%),
               linear-gradient(148deg, #f0f4f6 12%, #e8edf0 67%, #f8fafb);
 }
-.partnership-layout { padding-block: clamp(2.1rem, 5vw, 4.5rem); }
+.partnership-layout { padding-block: var(--section-space); }
 .partnership-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1245,23 +1251,29 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   gap: clamp(1.4rem, 5vw, 5rem);
   padding: clamp(1.35rem, 4.5vw, 4rem);
   border: 1px solid #c2ccd2;
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   background: radial-gradient(ellipse at 16% 0, #fff, transparent 70%),
               linear-gradient(145deg, #f2f5f6, #dfe7eb);
 }
 .partnership-panel--preview {
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(1.35rem, 4vw, 3.25rem);
   padding: 0;
   border: 0;
   border-radius: 0;
   background: none;
 }
-.partnership-panel--preview .partnership-copy h2 { max-width: 12ch; text-wrap: wrap; }
+.partnership-panel--preview .partnership-copy h2 {
+  max-width: 19ch;
+  font: var(--title-section);
+  text-wrap: wrap;
+}
 .partnership-panel--preview .partnership-copy h2 span { display: block; }
 .partnership-panel--preview .partnership-products { margin-top: clamp(1.2rem, 2.4vw, 2rem); }
-.partnership-panel--preview .partnership-products img { height: clamp(9rem, 20vw, 17rem); }
-.partnership-panel--preview .partnership-products img + img { height: clamp(7rem, 15vw, 12.75rem); }
-.partnership-panel--preview .partnership-offer { padding-block-start: .2rem; }
+.partnership-panel--preview .partnership-products img { height: clamp(8.25rem, 17vw, 14rem); }
+.partnership-panel--preview .partnership-products img + img { height: clamp(6.4rem, 13vw, 10.6rem); }
+.partnership-panel--preview .partnership-offer { max-width: 33rem; }
 .partnership-copy :is(h1, h2) {
   margin: 0 0 1rem;
   font: 750 clamp(1.75rem, 4.15vw, 4rem)/1 'Exo 2', system-ui, sans-serif;
@@ -1321,8 +1333,9 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.6rem, 5vw, 4.75rem);
   align-items: start;
-  padding-block: clamp(2.4rem, 6vw, 5rem);
+  padding-block: var(--section-space);
 }
+.callback-copy h2 { font: var(--title-section); }
 .callback-copy p { max-width: 44ch; margin: 0 0 .85rem; color: #e2e8eb; }
 .callback-contacts { display: grid; gap: .85rem; margin: 1.4rem 0 0; }
 .callback-contacts dt { color: #d0dce1; font-size: .85rem; }
@@ -1335,24 +1348,24 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   min-width: 0;
   padding: clamp(1.15rem, 3vw, 2.2rem);
   border: 1px solid #9caab277;
-  border-radius: 14px;
+  border-radius: var(--surface-radius);
   background: linear-gradient(155deg, #46545bd9, #232d35e6);
   box-shadow: inset 0 1px 0 #e5eef222;
 }
 .partnership-form h3 {
   margin: 0 0 1rem;
-  font: 750 clamp(1.25rem, 2.65vw, 2.2rem)/1.15 'Exo 2', system-ui, sans-serif;
+  font: var(--title-card);
 }
 .partnership-fields { display: grid; gap: .85rem; }
 .partnership-fields label { display: block; font-size: .88rem; font-weight: 750; }
 .partnership-fields input {
   display: block;
   width: 100%;
-  min-height: 2.75rem;
+  min-height: var(--control-height);
   margin-top: .35rem;
   padding: .5rem .65rem;
   border: 1px solid #9caab2;
-  border-radius: 7px;
+  border-radius: var(--control-radius);
   background: #1b23294d;
   color: #f5f7f8;
   font: inherit;
@@ -1392,6 +1405,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .partnership-form .purchase-action:disabled { opacity: .72; cursor: not-allowed; }
 @media (max-width: 45rem) {
   .partnership-panel, .callback-layout { grid-template-columns: 1fr; }
+  .partnership-panel--preview .partnership-products { margin-top: 1rem; }
   .callback-section {
     background-image: linear-gradient(180deg, #20282df0, #20282dc9 35%, #20282ded 62%, #222b30),
                       linear-gradient(90deg, transparent, #20282d80),
