@@ -78,9 +78,10 @@ function bindPaletteScroll(nav) {
 
 function showShades(make) {
   title.textContent = make.name;
-  const description = document.querySelector('#catalog-description');
-  description.textContent = 'Палитра базовых автоэмалей «Неоэнамель». Оттенков в каталоге: ' + make.shades.length + '.';
-  description.hidden = false;
+  document.querySelector('#catalog-description').hidden = false;
+  const count = document.querySelector('#catalog-count');
+  count.textContent = 'Оттенков в каталоге: ' + make.shades.length + '.';
+  count.hidden = false;
 
   const brandCard = makes.querySelector(`.marque[href="?make=${CSS.escape(make.id)}"]`);
   if (brandCard) {

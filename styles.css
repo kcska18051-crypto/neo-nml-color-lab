@@ -2095,6 +2095,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   letter-spacing: -.035em;
 }
 .palette-intro p { margin: 0; max-width: 45ch; }
+#catalog-count { margin-top: .25rem; white-space: nowrap; }
 .palette-intro .paint-guide-breadcrumb { color: #c4ced3; }
 .palette-brand-emblem {
   flex: 0 1 clamp(5rem, 23vw, 20rem);
