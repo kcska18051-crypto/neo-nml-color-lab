@@ -2018,3 +2018,24 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 @media (max-width: 42rem) {
   .dealer-search-layout { grid-template-columns: 1fr; }
 }
+
+.paint-guide-page .paint-guide-safety {
+  padding-block: clamp(1.25rem, 2.5vw, 2rem);
+}
+.paint-guide-page .paint-guide-safety h2 {
+  margin-bottom: .9rem;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+}
+.paint-safety-copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem clamp(1rem, 3vw, 2.5rem);
+}
+.paint-guide-safety .paint-safety-copy p {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.55;
+}
+@media (max-width: 48rem) {
+  .paint-safety-copy { grid-template-columns: 1fr; }
+}
