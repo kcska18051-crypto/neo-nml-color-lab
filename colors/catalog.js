@@ -12,6 +12,70 @@ function element(tag, text, className) {
   return node;
 }
 
+const groupSwatches = new Map([
+  ['Серые', '#778087'], ['Чёрные', '#24292d'], ['Красные', '#a72c39'],
+  ['Зелёные', '#52703d'], ['Синие', '#345486'], ['Серебристые', '#bec7ce'],
+  ['Голубые', '#74a6bc'], ['Коричневые', '#795447'], ['Белые', '#edf0f1'],
+]);
+
+function createPaletteJumps(groups) {
+  const nav = element('nav', '', 'palette-jumps');
+  nav.setAttribute('aria-label', 'Цветовые группы LADA');
+  for (const [index, group] of groups.entries()) {
+    const link = element('a', group);
+    link.href = '#palette-group-' + (index + 1);
+    const swatch = element('span', '', 'palette-group-swatch');
+    swatch.style.setProperty('--group-swatch', groupSwatches.get(group) ?? '#778087');
+    swatch.setAttribute('aria-hidden', 'true');
+    link.prepend(swatch);
+    nav.append(link);
+  }
+  return nav;
+}
+
+function bindPaletteScroll(nav) {
+  const header = document.querySelector('.site-header');
+  const entries = [...nav.querySelectorAll('a')].map(link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1)),
+  }));
+  let active;
+  let frame;
+
+  function update() {
+    frame = undefined;
+    const headerHeight = header.getBoundingClientRect().height;
+    const navHeight = nav.getBoundingClientRect().height;
+    shades.style.setProperty('--palette-sticky-top', headerHeight + 'px');
+    shades.style.setProperty('--palette-jumps-height', navHeight + 'px');
+
+    const line = Math.max(headerHeight + navHeight, nav.getBoundingClientRect().bottom) + 18;
+    const current = entries.findLast(({ section }) => section.getBoundingClientRect().top <= line) || entries[0];
+    if (current === active) return;
+
+    active?.link.removeAttribute('aria-current');
+    current.link.setAttribute('aria-current', 'location');
+    active = current;
+
+    const track = nav.getBoundingClientRect();
+    const item = current.link.getBoundingClientRect();
+    if (item.left < track.left || item.right > track.right) {
+      nav.scrollLeft += item.left - track.left - (track.width - item.width) / 2;
+    }
+  }
+
+  function schedule() {
+    if (frame === undefined) frame = requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('hashchange', schedule);
+  const observer = new ResizeObserver(schedule);
+  observer.observe(header);
+  observer.observe(nav);
+  update();
+}
+
 function showShades(make) {
   title.textContent = make.name;
   const description = document.querySelector('#catalog-description');
@@ -35,24 +99,8 @@ function showShades(make) {
     groups.get(group).push(shade);
   }
 
-  if (make.id === 'lada') {
-    const jumps = element('nav', '', 'palette-jumps');
-    jumps.setAttribute('aria-label', 'Цветовые группы LADA');
-    for (const [index, group] of [...groups.keys()].entries()) {
-      const link = element('a', group);
-      link.href = '#palette-group-' + (index + 1);
-      jumps.append(link);
-    }
-    const markGroup = () => {
-      for (const link of jumps.querySelectorAll('a')) {
-        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    };
-    window.addEventListener('hashchange', markGroup);
-    markGroup();
-    content.append(jumps);
-  }
+  const jumps = make.id === 'lada' ? createPaletteJumps([...groups.keys()]) : null;
+  if (jumps) content.append(jumps);
 
   for (const [index, [group, shades]] of [...groups.entries()].entries()) {
     const section = element('section', '', 'shade-group');
@@ -83,6 +131,8 @@ function showShades(make) {
     section.append(list);
     content.append(section);
   }
+  if (jumps) bindPaletteScroll(jumps);
+
 }
 
 async function loadCatalog() {
@@ -101,7 +151,7 @@ async function loadCatalog() {
     status.hidden = true;
     showShades(make);
     if (location.hash) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     }
   } catch {
     status.textContent = 'Ассортимент не загрузился. Обновите страницу.';
