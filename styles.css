@@ -2417,3 +2417,18 @@ html:has(.palette-jumps) { scroll-padding-top: 0; }
 @media (max-width: 42rem) {
   .shade-product-overview, .shade-product-steps, .shade-product-components { grid-template-columns: 1fr; }
 }
+
+.shade-product-photo figcaption span:not([hidden]) { display: block; }
+.shade-product-photo #product-full-image {
+  width: fit-content;
+  padding: .3rem .6rem;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: #526a0b;
+  font-weight: 750;
+  text-underline-offset: .2em;
+}
+.shade-product-photo #product-full-image:is(:hover, :focus-visible) { color: #334308; }
+
+.shade-product-photo #product-full-image[hidden] { display: none; }

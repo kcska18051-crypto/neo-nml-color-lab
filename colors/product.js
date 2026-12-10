@@ -29,7 +29,11 @@ function showVariant(variant, shade) {
   const image = byId('product-image');
   image.src = '../assets/' + filename;
   image.alt = (packagingOnly ? 'Упаковка базовой эмали «Неоэнамель»' : shade.name) + ', ' + variant.size;
-  byId('product-image-link').href = image.src;
+  const fullImage = byId('product-full-image');
+  fullImage.hidden = !variant.fullImage;
+  if (variant.fullImage) fullImage.href = '../assets/' + variant.fullImage;
+  else fullImage.removeAttribute('href');
+  byId('product-image-link').href = variant.fullImage ? fullImage.href : image.src;
   byId('product-image-caption').hidden = !packagingOnly;
 
   for (const { link, storefront } of stores) {
@@ -78,7 +82,7 @@ function showProduct(make, shade) {
 
 async function loadProduct() {
   try {
-    const response = await fetch('assortment.json?v=shade-variants');
+    const response = await fetch('assortment.json?v=full-image');
     if (!response.ok) throw new Error('Catalog unavailable');
     const catalog = await response.json();
     const make = catalog.find(item => item.id === params.get('make'));
