@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Оттенок эмали — Неоэнамель</title>
-  <link rel="stylesheet" href="../styles.css?v=20261210-slide-trim">
-  <script src="product.js?v=slide-trim" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261210-product-flow">
+  <script src="product.js?v=product-flow" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -49,24 +49,30 @@
             <p class="shade-product-label">Базовая автоэмаль «Неоэнамель»</p>
             <h1 id="product-title"></h1>
             <p class="shade-product-lead">Однокомпонентная базовая эмаль для локального ремонта и полной окраски кузова.</p>
-            <fieldset class="shade-product-sizes" id="product-sizes"><legend>Фасовка</legend></fieldset>
-            <dl class="shade-product-identity">
-              <div id="product-code-line" hidden><dt>Код оттенка</dt><dd id="product-code"></dd></div>
-              <div><dt>Артикул</dt><dd id="product-sku"></dd></div>
-            </dl>
+            <div class="shade-product-selection">
+              <div class="shade-product-selection-heading">
+                <strong>Выбранный оттенок</strong>
+                <a id="product-palette-link" href="./">Выбрать другой цвет</a>
+              </div>
+              <fieldset class="shade-product-sizes" id="product-sizes"><legend>Фасовка</legend></fieldset>
+              <dl class="shade-product-identity">
+                <div id="product-code-line" hidden><dt>Код оттенка</dt><dd id="product-code"></dd></div>
+                <div><dt>Артикул</dt><dd id="product-sku"></dd></div>
+              </dl>
+            </div>
             <section class="shade-product-buy" id="purchase" aria-labelledby="product-buy-title">
-              <h2 id="product-buy-title">Где купить</h2>
+              <h2 id="product-buy-title">Купить этот оттенок</h2>
               <div class="shade-product-stores">
                 <a data-shop="ozon" href="https://www.ozon.ru/seller/neoenamele-glosaniko/brand/neoenamele-101873839/"><img src="../assets/marketplaces/ozon.svg" alt="Ozon" width="485" height="106"><span>Открыть витрину</span></a>
                 <a data-shop="wildberries" href="https://www.wildberries.ru/seller/250030123?sort=popular&amp;page=1&amp;fbrand=312209558"><img src="../assets/marketplaces/wildberries.svg" alt="Wildberries" width="1001" height="155"><span>Открыть витрину</span></a>
                 <a data-shop="yandex" href="https://market.yandex.ru/business--neoenamele-glosaniko/216469173?glfilter=7893318%3A73884561"><img src="../assets/marketplaces/yandex-market.svg" alt="Яндекс Маркет" width="190" height="32"><span>Открыть витрину</span></a>
               </div>
-              <a class="shade-product-text-link" href="../where-to-buy/#dealers">Найти дилера</a>
+              <a class="shade-product-text-link" href="#dealers">Купить у дилера</a>
             </section>
           </div>
         </div>
         <nav class="shade-product-jumps" aria-label="Разделы товара">
-          <a href="#description">О продукте</a><a href="#specs">Характеристики</a><a href="#application">Применение</a><a href="#components">Компоненты</a><a href="#documents">Документация</a>
+          <a href="#description">О продукте</a><a href="#specs">Характеристики</a><a href="#application">Применение</a><a href="#components">Компоненты</a><a href="#documents">Документация</a><a href="#dealers">Дилеры</a>
         </nav>
         <section class="shade-product-section shade-product-overview" id="description">
           <div>
@@ -114,6 +120,13 @@
             <p>Подготовка, параметры нанесения, хранение и безопасность.</p>
           </div>
           <a class="paint-guide-source" href="../assets/neoenamel-pds.pdf">Техническое описание базовой эмали (PDF)</a>
+        </section>
+        <section class="shade-product-section shade-product-dealers" id="dealers">
+          <div>
+            <h2>Дилеры в вашем регионе</h2>
+            <p>Выберите регион, чтобы увидеть контакты дилера.</p>
+          </div>
+          <a class="purchase-action" href="../where-to-buy/#dealers">Найти дилера</a>
         </section>
       </article>
     </div>

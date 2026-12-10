@@ -49,7 +49,9 @@ function showProduct(make, shade) {
   const name = code ? shade.name.replace(' ' + code[0], '') : shade.name;
   const groups = [...new Set(make.shades.map(item => item.group))];
   const anchor = make.id === 'lada' ? '#palette-group-' + (groups.indexOf(shade.group) + 1) : '';
-  addCrumb(make.name, './?make=' + encodeURIComponent(make.id) + anchor);
+  const palette = './?make=' + encodeURIComponent(make.id) + anchor;
+  addCrumb(make.name, palette);
+  byId('product-palette-link').href = palette;
   addCrumb(shade.name);
 
   byId('product-title').textContent = name;

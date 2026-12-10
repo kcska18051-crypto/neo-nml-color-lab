@@ -2446,3 +2446,48 @@ html:has(.palette-jumps) { scroll-padding-top: 0; }
 @media (max-width: 48rem) {
   .shade-product-photo img.product-slide { width: min(100%, 22rem); }
 }
+
+.shade-product-selection {
+  margin-top: 1.15rem;
+  padding: clamp(.85rem, 2vw, 1.3rem);
+  border: 1px solid #c5d1d7;
+  border-radius: .85rem;
+  background: linear-gradient(145deg, #fff, #e9eff1);
+}
+.shade-product-selection-heading, .shade-product-dealers {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+}
+.shade-product-selection-heading a { color: #4c650b; text-underline-offset: .2em; }
+.shade-product-selection .shade-product-sizes { margin-block: .75rem; }
+.shade-product .shade-product-jumps {
+  position: sticky;
+  top: 4rem;
+  z-index: 2;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-inline: .8rem;
+  border: 1px solid #c5d1d7;
+  border-radius: .65rem;
+  background: #f4f7f8;
+}
+.shade-product-jumps a { white-space: nowrap; }
+.shade-product-section[id] { scroll-margin-top: 3.4rem; }
+.shade-product-dealers {
+  margin-top: 1.25rem;
+  padding: 1rem clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid #4a5a63;
+  border-radius: .85rem;
+  background: linear-gradient(145deg, #34434b, #232e35);
+  color: #f5f8fa;
+}
+@media (max-width: 64rem) {
+  .shade-product .shade-product-jumps { top: 2.95rem; }
+}
+@media (max-width: 42rem) {
+  .shade-product .shade-product-jumps { top: 2.75rem; }
+}
