@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Оттенок эмали — Неоэнамель</title>
-  <link rel="stylesheet" href="../styles.css?v=20261210-shade-product">
+  <link rel="stylesheet" href="../styles.css?v=20261210-shade-description">
   <script src="product.js?v=20261210" defer></script>
 </head>
 <body id="top">
@@ -45,7 +45,7 @@
           <div class="shade-product-copy">
             <p class="shade-product-label">Базовая автоэмаль «Неоэнамель»</p>
             <h1 id="product-title"></h1>
-            <p>Для локального ремонта и полной окраски кузова. После нанесения базовую эмаль перекрывают лаком.</p>
+            <p class="shade-product-lead">Однокомпонентная базовая эмаль для локального ремонта и полной окраски кузова.</p>
             <fieldset class="shade-product-sizes" id="product-sizes"><legend>Фасовка</legend></fieldset>
             <dl class="shade-product-identity">
               <div id="product-code-line" hidden><dt>Код оттенка</dt><dd id="product-code"></dd></div>
@@ -63,8 +63,19 @@
           </div>
         </div>
         <nav class="shade-product-jumps" aria-label="Разделы товара">
-          <a href="#specs">Характеристики</a><a href="#application">Применение</a><a href="#documents">Документация</a>
+          <a href="#description">О продукте</a><a href="#specs">Характеристики</a><a href="#application">Применение</a><a href="#components">Компоненты</a><a href="#documents">Документация</a>
         </nav>
+        <section class="shade-product-section shade-product-overview" id="description">
+          <div>
+            <h2>О продукте</h2>
+            <p>Базовая эмаль «Неоэнамель» формирует цвет покрытия на подготовленных металлических и пластиковых деталях кузова. Поверх базы наносят прозрачный двухкомпонентный акриловый лак.</p>
+          </div>
+          <ul class="shade-product-points">
+            <li><strong>Назначение</strong><span>Локальный ремонт и полная окраска кузова</span></li>
+            <li><strong>Система покрытия</strong><span>Базовая эмаль и прозрачный акриловый лак</span></li>
+            <li><strong>Проверка цвета</strong><span>Перед окраской сравните пробный выкрас с эталоном</span></li>
+          </ul>
+        </section>
         <section class="shade-product-section" id="specs">
           <h2>Характеристики</h2>
           <dl class="shade-product-specs">
@@ -72,15 +83,33 @@
             <div><dt>Фасовка</dt><dd id="product-weight"></dd></div>
             <div id="product-ean-line" hidden><dt>Штрихкод</dt><dd id="product-ean"></dd></div>
             <div><dt>Производитель</dt><dd>ООО «Прокрасим»</dd></div>
+            <div><dt>Тип материала</dt><dd>Однокомпонентная базовая эмаль</dd></div>
+            <div><dt>Исходная вязкость</dt><dd>55–65 с при 20 °C, ВЗ-4 / DIN 4</dd></div>
+            <div><dt>Расход по техописанию</dt><dd>До 6 м²/кг</dd></div>
+            <div><dt>Срок хранения</dt><dd>36 месяцев в закрытой заводской таре</dd></div>
           </dl>
         </section>
         <section class="shade-product-section" id="application">
           <h2>Применение</h2>
-          <p>Подготовьте поверхность, доведите эмаль до рабочей вязкости, нанесите базовый слой и перекройте лаком после выдержки.</p>
-          <a class="shade-product-text-link" href="../how-to-paint/">Инструкция по окраске</a>
+          <ol class="shade-product-steps">
+            <li><strong>Подготовьте поверхность</strong><span>Отшлифуйте, очистите и обезжирьте детали.</span></li>
+            <li><strong>Приготовьте смесь</strong><span>Перемешайте эмаль и добавьте разбавитель для базовых эмалей до рабочей вязкости.</span></li>
+            <li><strong>Нанесите эмаль и лак</strong><span>Нанесите базу с межслойной выдержкой, затем перекройте прозрачным лаком.</span></li>
+          </ol>
+          <a class="shade-product-text-link" href="../how-to-paint/">Полная инструкция по окраске</a>
         </section>
-        <section class="shade-product-section" id="documents">
-          <h2>Техническая документация</h2>
+        <section class="shade-product-section" id="components">
+          <h2>Компоненты системы</h2>
+          <ul class="shade-product-points shade-product-components">
+            <li><strong>Разбавитель</strong><span>Универсальный «Неоэнамель» или специализированный для базовых эмалей.</span></li>
+            <li><strong>Прозрачный акриловый лак</strong><span>Двухкомпонентное финишное покрытие, которое наносят поверх базы.</span></li>
+          </ul>
+        </section>
+        <section class="shade-product-section shade-product-document" id="documents">
+          <div>
+            <h2>Техническая документация</h2>
+            <p>Подготовка, параметры нанесения, хранение и безопасность.</p>
+          </div>
           <a class="paint-guide-source" href="../assets/neoenamel-pds.pdf">Техническое описание базовой эмали (PDF)</a>
         </section>
       </article>

@@ -2375,3 +2375,45 @@ html:has(.palette-jumps) { scroll-padding-top: 0; }
   .shade-product-grid { grid-template-columns: 1fr; }
   .shade-product-photo img { height: min(26rem, 90vw); }
 }
+
+.shade-product-lead { max-width: 40ch; color: #485963; }
+.shade-product-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 1rem clamp(1rem, 4vw, 3rem);
+}
+.shade-product-overview p { max-width: 50ch; line-height: 1.6; }
+.shade-product-points, .shade-product-steps {
+  display: grid;
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shade-product-points li, .shade-product-steps li {
+  display: grid;
+  gap: .35rem;
+  padding: .85rem 1rem;
+  border: 1px solid #c4cfd5;
+  border-radius: .75rem;
+  background: linear-gradient(150deg, #fff, #eff3f5);
+}
+.shade-product-points li span, .shade-product-steps li span { color: #465760; }
+.shade-product-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+}
+.shade-product-specs > div { padding: .6rem 0; border-bottom: 1px solid #cbd6da; }
+.shade-product-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shade-product-components { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shade-product-document {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .85rem 1.5rem;
+}
+@media (max-width: 42rem) {
+  .shade-product-overview, .shade-product-steps, .shade-product-components { grid-template-columns: 1fr; }
+}
