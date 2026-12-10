@@ -1129,7 +1129,15 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   to { opacity: 1; transform: translateY(0); }
 }
 
-.paint-guide-page { padding-top: clamp(4.1rem, 5.9vw, 5.4rem); }
+.paint-guide-page {
+  --inner-header-space: clamp(4.1rem, 5.9vw, 5.4rem);
+  padding-top: var(--inner-header-space);
+}
+.paint-guide-page > :is(.brand-intro, #catalog-makes, .product-lineup, .enamel-intro, .paint-guide, .partnership-section),
+.colors-page .palette-intro {
+  margin-block-start: calc(-1 * var(--inner-header-space));
+  padding-block-start: var(--inner-header-space);
+}
 .paint-guide-breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -1152,8 +1160,8 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   font: var(--title-card);
 }
 .paint-guide-document p { max-width: 64ch; margin: 0 0 .8rem; color: #344149; }
-@media (max-width: 64rem) { .paint-guide-page { padding-top: 3.5rem; } }
-@media (max-width: 42rem) { .paint-guide-page { padding-top: 3.1rem; } }
+@media (max-width: 64rem) { .paint-guide-page { --inner-header-space: 3.5rem; } }
+@media (max-width: 42rem) { .paint-guide-page { --inner-header-space: 3.1rem; } }
 
 .purchase-section {
   background: linear-gradient(155deg, #f7f9fa, #edf1f3);
