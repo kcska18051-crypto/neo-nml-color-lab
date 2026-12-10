@@ -2075,3 +2075,53 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .catalog-makes-heading p { margin: 0; font-size: var(--text-body); }
 #catalog-makes .paint-guide-breadcrumb { color: #c4ced3; }
+
+.palette-intro-layout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.palette-intro h1 {
+  margin: 0 0 .75rem;
+  font: var(--title-section);
+  letter-spacing: -.035em;
+}
+.palette-intro p { margin: 0; max-width: 45ch; }
+.palette-intro .paint-guide-breadcrumb { color: #c4ced3; }
+.palette-brand-badge {
+  flex: 0 0 auto;
+  padding: clamp(.75rem, 2.5vw, 1.6rem);
+  border: 1px solid #ffffff38;
+  border-radius: .8rem;
+  background: radial-gradient(ellipse at 50% 15%, #49575e, #283236 75%);
+}
+.palette-brand-badge .marque-foil { display: block; width: clamp(3rem, 12vw, 9rem); }
+.palette-heading { margin: 0 0 1.2rem; font: var(--title-section); }
+.shade-group h3 { margin: 0 0 .8rem; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .65rem;
+  border: 0;
+}
+.palette-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 5rem;
+  padding: .8rem 1rem;
+  border: 1px solid #cbd4d9;
+  border-radius: .75rem;
+  background: linear-gradient(145deg, #fff, #edf1f3);
+  overflow-wrap: anywhere;
+}
+.palette-back { display: inline-block; margin-top: 1.25rem; color: #526b00; }
+@media (max-width: 24rem) {
+  .palette-intro-layout { gap: .6rem; }
+  .palette-brand-badge { padding: .55rem; }
+}

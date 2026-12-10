@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Цвета по маркам — Неоэнамель</title>
-  <link rel="stylesheet" href="../styles.css?v=20261210-color-makes">
-  <script src="catalog.js?v=color-makes" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261210-brand-palettes">
+  <script src="catalog.js?v=brand-palettes" defer></script>
 </head>
 <body id="top">
   <header class="catalog-header">
@@ -170,11 +170,24 @@
         </ul>
       </div>
     </section>
-    <section class="wrap catalog-main" id="catalog-shades" aria-labelledby="catalog-title" hidden>
-      <a id="catalog-back" href="./">← Все марки</a>
-      <h1 id="catalog-title">Оттенки</h1>
-      <p id="catalog-status" role="status">Загружаем ассортимент…</p>
-      <div id="catalog-content"></div>
+    <section id="catalog-shades" aria-labelledby="catalog-title" hidden>
+      <div class="catalog-entry palette-intro">
+        <div class="wrap palette-intro-layout">
+          <div class="palette-intro-copy">
+            <nav class="paint-guide-breadcrumb" aria-label="Путь к странице">
+              <a href="../">Главная</a><span aria-hidden="true">/</span><a href="./">Цвета</a>
+            </nav>
+            <h1 id="catalog-title">Палитра оттенков</h1>
+            <p id="catalog-description" hidden></p>
+          </div>
+          <div class="palette-brand-badge" hidden></div>
+        </div>
+      </div>
+      <div class="wrap catalog-main">
+        <p id="catalog-status" role="status">Загружаем ассортимент…</p>
+        <div id="catalog-content"></div>
+        <a id="catalog-back" class="palette-back" href="./">Все марки автомобилей</a>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

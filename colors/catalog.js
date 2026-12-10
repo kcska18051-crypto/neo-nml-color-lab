@@ -14,6 +14,18 @@ function element(tag, text, className) {
 
 function showShades(make) {
   title.textContent = make.name;
+  const description = document.querySelector('#catalog-description');
+  description.textContent = 'Палитра базовых автоэмалей «Неоэнамель». Оттенков в каталоге: ' + make.shades.length + '.';
+  description.hidden = false;
+
+  const brandCard = makes.querySelector(`.marque[href="?make=${CSS.escape(make.id)}"]`);
+  if (brandCard) {
+    const badge = document.querySelector('.palette-brand-badge');
+    badge.append(brandCard.querySelector('.marque-foil').cloneNode(true));
+    badge.hidden = false;
+  }
+
+  content.append(element('h2', 'Оттенки эмали', 'palette-heading'));
   document.title = make.name + ' — оттенки «Неоэнамель»';
 
   const groups = new Map();
@@ -25,11 +37,11 @@ function showShades(make) {
 
   for (const [group, shades] of groups) {
     const section = element('section', '', 'shade-group');
-    if (group) section.append(element('h2', group));
-    const list = element('ul', '', 'shade-list');
+    if (group) section.append(element('h3', group));
+    const list = element('ul', '', 'shade-list palette-grid');
     for (const shade of shades) {
       const row = element('li');
-      row.append(element('span', shade.name), element('small', shade.sizes.join(' / ')));
+      row.append(element('strong', shade.name), element('small', shade.sizes.join(' · ')));
       list.append(row);
     }
     section.append(list);
