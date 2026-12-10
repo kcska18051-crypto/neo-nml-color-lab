@@ -78,6 +78,12 @@ function bindPaletteScroll(nav) {
 
 function showShades(make) {
   title.textContent = make.name;
+  const breadcrumb = document.querySelector('#catalog-brand-breadcrumb');
+  const separator = element('span', '/');
+  separator.setAttribute('aria-hidden', 'true');
+  const current = element('span', make.name);
+  current.setAttribute('aria-current', 'page');
+  breadcrumb.append(separator, current);
   document.querySelector('#catalog-description').hidden = false;
   const count = document.querySelector('#catalog-count');
   count.textContent = 'Оттенков в каталоге: ' + make.shades.length + '.';
