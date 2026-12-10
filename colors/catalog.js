@@ -1,5 +1,7 @@
 const title = document.querySelector('#catalog-title');
 const status = document.querySelector('#catalog-status');
+const makes = document.querySelector('#catalog-makes');
+const shades = document.querySelector('#catalog-shades');
 const content = document.querySelector('#catalog-content');
 const makeId = new URLSearchParams(location.search).get('make');
 
@@ -10,22 +12,9 @@ function element(tag, text, className) {
   return node;
 }
 
-function showMakes(catalog) {
-  const list = element('ul', '', 'make-grid');
-  for (const make of catalog) {
-    const link = element('a', make.name);
-    link.href = '?make=' + encodeURIComponent(make.id);
-    const row = element('li');
-    row.append(link);
-    list.append(row);
-  }
-  content.append(list);
-}
-
 function showShades(make) {
   title.textContent = make.name;
   document.title = make.name + ' — оттенки «Неоэнамель»';
-  document.querySelector('#catalog-back').hidden = false;
 
   const groups = new Map();
   for (const shade of make.shades) {
@@ -49,17 +38,23 @@ function showShades(make) {
 }
 
 async function loadCatalog() {
+  makes.hidden = true;
+  shades.hidden = false;
   try {
     const response = await fetch('assortment.json');
     if (!response.ok) throw new Error('Catalog data unavailable');
     const catalog = await response.json();
     const make = catalog.find(entry => entry.id === makeId);
+    if (!make) {
+      shades.hidden = true;
+      makes.hidden = false;
+      return;
+    }
     status.hidden = true;
-    if (make) showShades(make);
-    else showMakes(catalog);
+    showShades(make);
   } catch {
     status.textContent = 'Ассортимент не загрузился. Обновите страницу.';
   }
 }
 
-loadCatalog();
+if (makeId) loadCatalog();

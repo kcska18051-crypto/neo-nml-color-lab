@@ -2056,3 +2056,22 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   padding-top: .9rem;
   border-top: 1px solid #ffffff30;
 }
+
+.catalog-makes-heading { margin-bottom: 1.5rem; }
+.catalog-makes-heading h1 {
+  margin: 0 0 .85rem;
+  font: var(--title-section);
+  letter-spacing: -.035em;
+  transform: skewX(-5deg);
+  transform-origin: left;
+}
+.catalog-makes-heading h1::after {
+  content: '';
+  display: block;
+  width: 5.1rem;
+  height: 3px;
+  margin-top: .72rem;
+  background: var(--brand-line);
+}
+.catalog-makes-heading p { margin: 0; font-size: var(--text-body); }
+#catalog-makes .paint-guide-breadcrumb { color: #c4ced3; }
