@@ -35,13 +35,46 @@ function showShades(make) {
     groups.get(group).push(shade);
   }
 
-  for (const [group, shades] of groups) {
+  if (make.id === 'lada') {
+    const jumps = element('nav', '', 'palette-jumps');
+    jumps.setAttribute('aria-label', 'Цветовые группы LADA');
+    for (const [index, group] of [...groups.keys()].entries()) {
+      const link = element('a', group);
+      link.href = '#palette-group-' + (index + 1);
+      jumps.append(link);
+    }
+    const markGroup = () => {
+      for (const link of jumps.querySelectorAll('a')) {
+        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    window.addEventListener('hashchange', markGroup);
+    markGroup();
+    content.append(jumps);
+  }
+
+  for (const [index, [group, shades]] of [...groups.entries()].entries()) {
     const section = element('section', '', 'shade-group');
-    if (group) section.append(element('h3', group));
+    if (group) {
+      section.id = 'palette-group-' + (index + 1);
+      section.append(element('h3', group));
+    }
     const list = element('ul', '', 'shade-list palette-grid');
     for (const shade of shades) {
       const row = element('li');
-      row.append(element('strong', shade.name), element('small', shade.sizes.join(' · ')));
+      const pack = shade.sizes.includes('0,9 кг') ? 'neo-base-enamel.webp' : 'neo-base-canister.webp';
+      const photo = element('img', '', shade.image ? 'palette-image' : 'palette-image palette-image--pack');
+      photo.src = '../assets/' + (shade.image || pack);
+      photo.alt = !shade.image || shade.imagePackagingOnly ? 'Упаковка базовой эмали «Неоэнамель»' : '';
+      photo.width = 600;
+      photo.height = 800;
+      photo.loading = 'lazy';
+      photo.decoding = 'async';
+      const copy = element('div', '', 'palette-card-copy');
+      copy.append(element('strong', shade.name), element('small', shade.sizes.join(' · ')));
+      if (!shade.image || shade.imagePackagingOnly) copy.append(element('small', 'Фото упаковки'));
+      row.append(photo, copy);
       list.append(row);
     }
     section.append(list);
@@ -64,6 +97,9 @@ async function loadCatalog() {
     }
     status.hidden = true;
     showShades(make);
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
   } catch {
     status.textContent = 'Ассортимент не загрузился. Обновите страницу.';
   }
