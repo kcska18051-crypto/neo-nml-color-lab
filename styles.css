@@ -2652,3 +2652,36 @@ html:has(.shade-product) {
 @media (max-width: 22rem) {
   .products-body .site-footer-nav { grid-template-columns: minmax(0, 1fr); }
 }
+
+.enamel-intro { background: radial-gradient(ellipse at 75% 40%, #fff, #e8eef0 65%, #dce5e9); }
+.enamel-intro-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.3rem, 4vw, 3rem);
+  padding-block: clamp(1.6rem, 5vw, 4rem);
+}
+.enamel-intro p { max-width: 40ch; color: #465760; }
+.enamel-actions { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; }
+.enamel-intro .enamel-actions { margin-top: 1.2rem; }
+.lineup-copy .enamel-actions { margin-top: .95rem; }
+.lineup-copy .enamel-actions .lineup-link { margin-top: 0; }
+.lineup-detail-link { color: #526a0b; font-weight: 750; text-underline-offset: .2em; }
+.enamel-packs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: .65rem;
+}
+.enamel-packs img {
+  max-width: 53%;
+  height: clamp(9rem, 23vw, 20rem);
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 .35rem .35rem #26343c40);
+}
+.enamel-packs img:last-child { height: clamp(6.5rem, 17vw, 14rem); max-width: 43%; }
+.enamel-content { padding-block: 0 var(--section-space); }
+@media (max-width: 42rem) {
+  .enamel-intro-layout { grid-template-columns: 1fr; }
+}
