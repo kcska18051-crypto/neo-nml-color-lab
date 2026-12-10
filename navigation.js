@@ -41,3 +41,48 @@ function updateHeaderHeight() {
 window.addEventListener('scroll', updateHeaderHeight, { passive: true });
 window.addEventListener('pageshow', updateHeaderHeight);
 updateHeaderHeight();
+
+function showBrowserDataNotice(documentsUrl) {
+  const storageKey = 'neo-browser-data-notice-dismissed';
+  try {
+    if (localStorage.getItem(storageKey) === '1') return;
+  } catch {
+    // Browsers can block local storage.
+  }
+
+  const notice = document.createElement('section');
+  notice.className = 'browser-data-notice';
+  notice.setAttribute('aria-label', 'Уведомление о данных браузера');
+  notice.innerHTML = `
+    <p>Сайт запоминает, что вы закрыли это уведомление.
+      <a href="${documentsUrl}#cookies">Подробнее о данных браузера</a>.
+      <a href="${documentsUrl}#privacy">Политика конфиденциальности</a>
+    </p>
+    <button type="button">Понятно</button>
+  `;
+  document.querySelector('.site-footer').before(notice);
+
+  const callback = document.querySelector('.callback-section #callback');
+  function keepFormClear() {
+    if (!callback) return;
+    const form = callback.getBoundingClientRect();
+    notice.classList.toggle('browser-data-notice-inline',
+      form.top < innerHeight && form.bottom > innerHeight - notice.offsetHeight - 24);
+  }
+  window.addEventListener('scroll', keepFormClear, { passive: true });
+  window.addEventListener('resize', keepFormClear);
+  keepFormClear();
+
+  notice.querySelector('button').addEventListener('click', () => {
+    try {
+      localStorage.setItem(storageKey, '1');
+    } catch {
+      // Dismiss for the current page even if the preference cannot be saved.
+    }
+    window.removeEventListener('scroll', keepFormClear);
+    window.removeEventListener('resize', keepFormClear);
+    notice.remove();
+  });
+}
+
+showBrowserDataNotice(new URL('documents/', document.currentScript.src).href);
