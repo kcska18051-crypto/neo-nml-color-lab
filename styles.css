@@ -2027,15 +2027,26 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   font-size: clamp(1.35rem, 2.1vw, 1.75rem);
 }
 .paint-safety-copy {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem clamp(1rem, 3vw, 2.5rem);
-}
-.paint-guide-safety .paint-safety-copy p {
-  margin: 0;
+  max-width: 78ch;
   font-size: clamp(1rem, 1.25vw, 1.12rem);
   line-height: 1.55;
+  color: #e2e8eb;
 }
-@media (max-width: 48rem) {
-  .paint-safety-copy { grid-template-columns: 1fr; }
+.paint-guide-safety .paint-safety-group h3 {
+  display: block;
+  margin: 0 0 .45rem;
+  font-size: 1.05em;
+}
+.paint-guide-safety .paint-safety-group p {
+  max-width: none;
+  margin: 0;
+  font-size: inherit;
+}
+.paint-safety-group ul { margin: 0; padding-inline-start: 1.25em; }
+.paint-safety-group li + li { margin-top: .3rem; }
+.paint-safety-group li::marker { color: #ff9d47; }
+.paint-safety-group + .paint-safety-group {
+  margin-top: .9rem;
+  padding-top: .9rem;
+  border-top: 1px solid #ffffff30;
 }
