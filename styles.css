@@ -2076,6 +2076,11 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .catalog-makes-heading p { margin: 0; font-size: var(--text-body); }
 #catalog-makes .paint-guide-breadcrumb { color: #c4ced3; }
 
+.palette-intro {
+  background: linear-gradient(100deg, #141c21f5 5%, #182127e8 30%, #18212739 75%),
+    #263138 url('assets/brand-hero-metallic.webp') 66% 51% / cover no-repeat;
+}
+.palette-intro::before { content: none; }
 .palette-intro-layout {
   position: relative;
   display: flex;
@@ -2091,14 +2096,17 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .palette-intro p { margin: 0; max-width: 45ch; }
 .palette-intro .paint-guide-breadcrumb { color: #c4ced3; }
-.palette-brand-badge {
-  flex: 0 0 auto;
-  padding: clamp(.75rem, 2.5vw, 1.6rem);
-  border: 1px solid #ffffff38;
-  border-radius: .8rem;
-  background: radial-gradient(ellipse at 50% 15%, #49575e, #283236 75%);
+.palette-brand-emblem {
+  flex: 0 1 clamp(5rem, 23vw, 20rem);
+  min-width: 0;
 }
-.palette-brand-badge .marque-foil { display: block; width: clamp(3rem, 12vw, 9rem); }
+.palette-brand-emblem .marque-foil {
+  display: block;
+  width: 100%;
+  height: clamp(3.5rem, 11vw, 9rem);
+  filter: drop-shadow(0 .2rem .45rem #111a20a0);
+}
+.palette-brand-emblem .marque-foil img { max-width: 100%; max-height: 100%; }
 .palette-heading { margin: 0 0 1.2rem; font: var(--title-section); }
 .shade-group h3 { margin: 0 0 .8rem; font-size: clamp(1.15rem, 2vw, 1.5rem); }
 .palette-grid {
@@ -2123,12 +2131,13 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .palette-back { display: inline-block; margin-top: 1.25rem; color: #526b00; }
 @media (max-width: 24rem) {
   .palette-intro-layout { gap: .6rem; }
-  .palette-brand-badge { padding: .55rem; }
 }
 
+.colors-page { --palette-sticky-top: 4rem; }
+@media (max-width: 64rem) { .colors-page { --palette-sticky-top: 3rem; } }
 .palette-jumps {
   position: sticky;
-  top: 0;
+  top: var(--palette-sticky-top);
   z-index: 2;
   display: flex;
   gap: .4rem;
@@ -2151,7 +2160,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   background: #e1ecb4;
   color: #354500;
 }
-.shade-group[id] { scroll-margin-top: 5.5rem; }
+.shade-group[id] { scroll-margin-top: calc(var(--palette-sticky-top) + 4.25rem); }
 .shade-group:target h3 { color: #516900; }
 .palette-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
@@ -2177,3 +2186,33 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   .palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .palette-card-copy { padding: .65rem; }
 }
+
+
+.header nav a[aria-current="true"]::after { transform: scaleX(1); }
+.palette-grid li {
+  position: relative;
+  isolation: isolate;
+}
+.palette-grid li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, transparent 30%, #ffffff28 50%, transparent 70%) 110% 0 / 240% 100%;
+  opacity: 0;
+}
+.palette-grid li:hover { border-color: #879b4f; }
+.palette-grid li:hover::after { opacity: 1; background-position: -10% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .palette-grid li::after { transition: opacity .25s ease, background-position .55s ease; }
+}
+.palette-card-code {
+  width: fit-content;
+  padding: .16rem .45rem;
+  border-radius: .35rem;
+  background: #e6edcc;
+  color: #465b0c;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.palette-card-sizes { color: #465157; font-weight: 650; }

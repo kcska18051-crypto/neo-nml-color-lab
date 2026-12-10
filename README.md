@@ -14,3 +14,9 @@
 - [Ozon](https://www.ozon.ru/seller/neoenamele-glosaniko/brand/neoenamele-101873839/)
 - [Wildberries](https://www.wildberries.ru/seller/250030123?sort=popular&page=1&fbrand=312209558)
 - [Яндекс Маркет](https://market.yandex.ru/business--neoenamele-glosaniko/216469173?glfilter=7893318%3A73884561)
+
+## Перенос палитр на Tilda
+
+Используем штатный каталог. Марку и цветовую группу LADA задаём разделами, код и фасовки — свойствами или вариантами товара. Первое исходное изображение выводим в плитке целиком, дополнительные исходники оставляем в галерее товара. При добавлении товара достаточно загрузить готовые фотографии и заполнить эти поля. Для списка оттенков используем переходы к разделам.
+
+[Каталог товаров Tilda](https://help-ru.tilda.cc/online-store/catalog) · [Варианты и свойства товара](https://help-ru.tilda.cc/online-store/parameters)

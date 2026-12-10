@@ -20,7 +20,7 @@ function showShades(make) {
 
   const brandCard = makes.querySelector(`.marque[href="?make=${CSS.escape(make.id)}"]`);
   if (brandCard) {
-    const badge = document.querySelector('.palette-brand-badge');
+    const badge = document.querySelector('.palette-brand-emblem');
     badge.append(brandCard.querySelector('.marque-foil').cloneNode(true));
     badge.hidden = false;
   }
@@ -72,7 +72,10 @@ function showShades(make) {
       photo.loading = 'lazy';
       photo.decoding = 'async';
       const copy = element('div', '', 'palette-card-copy');
-      copy.append(element('strong', shade.name), element('small', shade.sizes.join(' · ')));
+      const code = shade.name.match(/\(([A-Z0-9]+)\)/i);
+      if (code) copy.append(element('span', code[1], 'palette-card-code'));
+      const name = code ? shade.name.replace(' ' + code[0], '') : shade.name;
+      copy.append(element('strong', name), element('small', shade.sizes.join(' · '), 'palette-card-sizes'));
       if (!shade.image || shade.imagePackagingOnly) copy.append(element('small', 'Фото упаковки'));
       row.append(photo, copy);
       list.append(row);

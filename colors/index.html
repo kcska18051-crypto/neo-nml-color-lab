@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Цвета по маркам — Неоэнамель</title>
-  <link rel="stylesheet" href="../styles.css?v=20261210-palette-cards">
-  <script src="catalog.js?v=palette-cards" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261210-metallic-palettes">
+  <script src="catalog.js?v=metallic-palettes" defer></script>
 </head>
 <body id="top">
-  <header class="catalog-header">
-    <div class="wrap">
-      <a href="../" aria-label="«Неоэнамель» — главная"><img src="../assets/logo.svg" alt="Неоэнамель" width="196" height="31"></a>
-      <nav class="catalog-header-nav" aria-label="Основная навигация">
+  <header class="site-header">
+    <div class="wrap header">
+      <a class="brand" href="../" aria-label="«Неоэнамель» — главная"><img src="../assets/logo.svg" alt="Неоэнамель" width="268" height="43"></a>
+      <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Меню"><span class="menu-label" aria-hidden="true">Меню</span><span class="menu-glyph" aria-hidden="true"></span></button>
+      <nav id="site-navigation" aria-label="Основная навигация">
         <details class="site-subnav">
           <summary>О нас</summary>
           <div class="site-subnav-links">
@@ -19,12 +20,16 @@
             <a href="../reviews/">Отзывы</a>
           </div>
         </details>
-        <a href="../#colors">На главную</a>
+        <a href="./" aria-current="true">Цвета</a>
+        <a href="../#products">Продукция</a>
+        <a href="../#guide">Как красить</a>
+        <a href="../#purchase">Где купить</a>
+        <a href="../#partners">Сотрудничество</a>
         <a href="../contacts/">Контакты</a>
       </nav>
     </div>
   </header>
-  <main>
+  <main class="paint-guide-page colors-page">
     <section class="catalog-entry" id="catalog-makes" aria-labelledby="catalog-makes-title">
       <div class="wrap catalog-entry-layout">
         <nav class="paint-guide-breadcrumb" aria-label="Путь к странице">
@@ -180,7 +185,7 @@
             <h1 id="catalog-title">Палитра оттенков</h1>
             <p id="catalog-description" hidden></p>
           </div>
-          <div class="palette-brand-badge" hidden></div>
+          <div class="palette-brand-emblem" hidden></div>
         </div>
       </div>
       <div class="wrap catalog-main">
