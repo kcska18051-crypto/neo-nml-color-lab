@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 32" preserveAspectRatio="none">
   <defs>
+    <path id="neo-flow-shape" d="M0 27H490C611 27 640 25 715 17C792 9 832 5 945 5H1440V32H0Z"/>
     <linearGradient id="surface" x2="0" y2="1">
       <stop stop-color="#fff" stop-opacity=".8"/>
       <stop offset=".72" stop-color="#f8f9fa"/>
@@ -13,6 +14,6 @@
       <stop offset=".9" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <path d="M0 27H490C611 27 640 25 715 17C792 9 832 5 945 5H1440V32H0Z" fill="url(#surface)"/>
+  <use href="#neo-flow-shape" fill="url(#surface)"/>
   <path d="M0 27H490C611 27 640 25 715 17C792 9 832 5 945 5H1440" stroke="url(#edge)" fill="none" stroke-width="1.1"/>
 </svg>
