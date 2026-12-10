@@ -2608,7 +2608,7 @@ html:has(.shade-product) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: clamp(1.25rem, 4vw, 3.5rem);
-  padding-block: var(--section-space);
+  padding-block: var(--section-space) clamp(.85rem, 2vw, 1.6rem);
 }
 .products-thinner-image { margin: 0; }
 .products-thinner-image img { display: block; width: min(100%, 22rem); height: auto; margin: auto; }
@@ -2633,6 +2633,12 @@ html:has(.shade-product) {
 .products-thinner-purchase:has(input[value="1"]:checked) [data-size="1"],
 .products-thinner-purchase:has(input[value="2"]:checked) [data-size="2"],
 .products-thinner-purchase:has(input[value="3"]:checked) [data-size="3"] { display: grid; }
+.products-thinner-stores .products-thinner-selected {
+  grid-column: 1 / -1;
+  margin: 0 0 .25rem;
+  color: #d9ed83;
+  font-weight: 750;
+}
 .products-thinner-stores a {
   display: grid;
   min-height: 2.55rem;
@@ -2644,7 +2650,7 @@ html:has(.shade-product) {
 }
 .products-thinner-stores img { width: min(100%, 6.5rem); height: 1.2rem; object-fit: contain; }
 .products-thinner-stores a:is(:hover, :focus-visible) { border-color: #869f1d; background: #f4f8e4; }
-.products-guide { background: #f5f7f8; padding-block: clamp(1rem, 2.5vw, 2rem); }
+.products-guide { background: #f5f7f8; padding-block: clamp(.55rem, 1vw, .9rem) clamp(1rem, 2.5vw, 2rem); }
 .products-guide-layout {
   display: flex;
   align-items: center;
