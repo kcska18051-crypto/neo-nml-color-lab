@@ -2671,38 +2671,66 @@ html:has(.shade-product) {
 .lineup-copy .enamel-actions .lineup-link { margin-top: 0; }
 .lineup-detail-link { color: #526a0b; font-weight: 750; text-underline-offset: .2em; }
 .enamel-packs {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  padding-bottom: .55rem;
+}
+.enamel-packs::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 9% 2rem 22%;
+  height: clamp(.65rem, 2vw, 1.3rem);
+  border-radius: 50%;
+  background: #26343e37;
+  filter: blur(.62rem);
+  transform: translateX(8%) skewX(-22deg);
 }
 .enamel-packs figure {
   position: relative;
-  isolation: isolate;
-  width: 52%;
+  width: min(55%, 20rem);
   margin: 0;
   text-align: center;
+  --pack-base: 42%;
+  --pack-padding: 2.4%;
+  --pack-shadow-width: 53%;
 }
-.enamel-packs figure:last-child { width: 40%; margin-inline-start: -8%; }
-.enamel-packs figure::before {
+.enamel-packs figure:last-child {
+  z-index: 1;
+  width: min(42%, 15rem);
+  margin-inline-start: -14%;
+  transform: translateY(.45rem);
+  --pack-base: 49.5%;
+  --pack-padding: 9.7%;
+  --pack-shadow-width: 49%;
+}
+.enamel-pack-render { display: flow-root; position: relative; isolation: isolate; }
+.enamel-pack-render::before {
   content: '';
   position: absolute;
-  inset: auto 9% 2.1rem;
-  height: .8rem;
-  border-radius: 50%;
-  background: #24313958;
-  filter: blur(.4rem);
   z-index: -1;
+  left: var(--pack-base);
+  bottom: 0;
+  width: var(--pack-shadow-width);
+  height: clamp(.22rem, .8vw, .48rem);
+  border-radius: 50%;
+  background: #24313b80;
+  filter: blur(.19rem);
+  transform: translate(-50%, 42%);
 }
 .enamel-packs img {
   display: block;
   width: 100%;
-  height: clamp(10rem, 23vw, 20rem);
-  object-fit: contain;
-  object-position: bottom;
+  height: auto;
+  margin-bottom: calc(-1 * var(--pack-padding));
 }
-.enamel-packs figure:last-child img { height: clamp(7rem, 17vw, 14rem); }
 .enamel-packs figcaption {
-  margin-top: .65rem;
+  position: relative;
+  left: calc(var(--pack-base) - 50%);
+  margin-top: .7rem;
   color: #43545d;
   font-size: .9rem;
   font-weight: 750;
