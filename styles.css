@@ -2742,3 +2742,29 @@ html:has(.shade-product) {
 @media (max-width: 42rem) {
   .enamel-intro-layout { grid-template-columns: 1fr; }
 }
+
+.review-group { margin-top: 1.5rem; }
+.review-group + .review-group { margin-top: clamp(1.8rem, 4vw, 3rem); }
+.review-group h2 { margin: 0 0 .85rem; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
+.review-card-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .75rem; width: 100%; }
+.review-card-heading h3 { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
+.review-rating { color: #577008; font-size: .95rem; letter-spacing: .1em; }
+.review-card .review-date { margin-top: .3rem; color: #52636d; font-size: .875rem; }
+.review-details { width: 100%; margin-top: auto; }
+.review-details p { margin: .8rem 0; font-size: .875rem; }
+.review-details p a { display: inline; padding: 0; border: 0; border-radius: 0; background: none; }
+.review-card .review-screenshot {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+  text-decoration: none;
+}
+.review-screenshot img {
+  width: 3.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  border-radius: .3rem;
+  background: #fff;
+}
+.review-card .review-screenshot:is(:hover, :focus-visible) { border-color: #829a28; }
