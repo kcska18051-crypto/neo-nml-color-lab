@@ -119,7 +119,7 @@ function showShades(make) {
     for (const shade of shades) {
       const row = element('li');
       const pack = shade.sizes.includes('0,9 кг') ? 'neo-base-enamel.webp' : 'neo-base-canister.webp';
-      const photo = element('img', '', shade.image ? 'palette-image' : 'palette-image palette-image--pack');
+      const photo = element('img', '', shade.image ? 'palette-image product-slide' : 'palette-image palette-image--pack');
       photo.src = '../assets/' + (shade.image || pack);
       photo.alt = !shade.image || shade.imagePackagingOnly ? 'Упаковка базовой эмали «Неоэнамель»' : '';
       photo.width = 600;

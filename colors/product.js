@@ -27,6 +27,7 @@ function showVariant(variant, shade) {
   const packagingOnly = !variant.image || variant.imagePackagingOnly;
   const filename = variant.image || (variant.size === '0,9 кг' ? 'neo-base-enamel.webp' : 'neo-base-canister.webp');
   const image = byId('product-image');
+  image.classList.toggle('product-slide', Boolean(variant.image));
   image.src = '../assets/' + filename;
   image.alt = (packagingOnly ? 'Упаковка базовой эмали «Неоэнамель»' : shade.name) + ', ' + variant.size;
   const fullImage = byId('product-full-image');

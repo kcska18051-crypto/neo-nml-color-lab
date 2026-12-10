@@ -2432,3 +2432,17 @@ html:has(.palette-jumps) { scroll-padding-top: 0; }
 .shade-product-photo #product-full-image:is(:hover, :focus-visible) { color: #334308; }
 
 .shade-product-photo #product-full-image[hidden] { display: none; }
+
+.palette-image.product-slide,
+.shade-product-photo img.product-slide {
+  aspect-ratio: 6 / 7;
+  object-fit: cover;
+  object-position: center top;
+}
+.shade-product-photo img.product-slide {
+  width: min(100%, clamp(15rem, 29vw, 24rem));
+  height: auto;
+}
+@media (max-width: 48rem) {
+  .shade-product-photo img.product-slide { width: min(100%, 22rem); }
+}
