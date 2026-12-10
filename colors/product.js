@@ -44,6 +44,47 @@ function showVariant(variant, shade) {
   }
 }
 
+function bindProductNavigation() {
+  const main = document.querySelector('.shade-product');
+  const header = document.querySelector('.site-header');
+  const nav = document.querySelector('.shade-product-jumps');
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map(link => byId(link.hash.slice(1)));
+  let active;
+  let frame;
+
+  function update() {
+    frame = undefined;
+    const top = header.getBoundingClientRect().height;
+    const navBox = nav.getBoundingClientRect();
+    main.style.setProperty('--product-nav-top', top + 'px');
+    main.style.setProperty('--product-nav-height', navBox.height + 'px');
+
+    const line = Math.max(top + navBox.height, navBox.bottom) + 44;
+    const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
+    const current = links[Math.max(index, 0)];
+    if (active === current) return;
+    active?.removeAttribute('aria-current');
+    current.setAttribute('aria-current', 'location');
+    active = current;
+    const item = current.getBoundingClientRect();
+    if (item.left < navBox.left || item.right > navBox.right) {
+      nav.scrollLeft += item.left - navBox.left - (navBox.width - item.width) / 2;
+    }
+  }
+
+  function schedule() {
+    if (frame === undefined) frame = requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  const observer = new ResizeObserver(schedule);
+  observer.observe(header);
+  observer.observe(nav);
+  update();
+  if (location.hash) byId(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+}
+
 function showProduct(make, shade) {
   const code = shade.name.match(/\(([A-Z0-9]+)\)/i);
   const name = code ? shade.name.replace(' ' + code[0], '') : shade.name;
@@ -81,6 +122,7 @@ function showProduct(make, shade) {
   showVariant(selected, shade);
   status.hidden = true;
   byId('shade-product-content').hidden = false;
+  bindProductNavigation();
 }
 
 async function loadProduct() {

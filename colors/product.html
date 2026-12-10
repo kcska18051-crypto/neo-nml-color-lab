@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Оттенок эмали — Неоэнамель</title>
-  <link rel="stylesheet" href="../styles.css?v=20261210-product-flow">
-  <script src="product.js?v=product-flow" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261210-product-detail">
+  <script src="product.js?v=product-detail" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -72,7 +72,7 @@
           </div>
         </div>
         <nav class="shade-product-jumps" aria-label="Разделы товара">
-          <a href="#description">О продукте</a><a href="#specs">Характеристики</a><a href="#application">Применение</a><a href="#components">Компоненты</a><a href="#documents">Документация</a><a href="#dealers">Дилеры</a>
+          <a href="#description"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg><span>О продукте</span></a><a href="#specs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16 M4 14h16 M10 5v14"/></svg><span>Характеристики</span></a><a href="#application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 12 2-2m-2 5h2m1 3-2 2m4-7V9h4V6h5v3h2v4h-5l2 6h-4l-2-6z"/></svg><span>Применение</span></a><a href="#components"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg><span>Компоненты</span></a><a href="#documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M12 10v7m-3-3 3 3 3-3"/></svg><span>Документация</span></a><a href="#dealers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2"/></svg><span>Дилеры</span></a>
         </nav>
         <section class="shade-product-section shade-product-overview" id="description">
           <div>
@@ -86,24 +86,26 @@
           </ul>
         </section>
         <section class="shade-product-section" id="specs">
-          <h2>Характеристики</h2>
-          <dl class="shade-product-specs">
-            <div><dt>Марка автомобиля</dt><dd id="product-make"></dd></div>
-            <div><dt>Фасовка</dt><dd id="product-weight"></dd></div>
-            <div id="product-ean-line" hidden><dt>Штрихкод</dt><dd id="product-ean"></dd></div>
-            <div><dt>Производитель</dt><dd>ООО «Прокрасим»</dd></div>
-            <div><dt>Тип материала</dt><dd>Однокомпонентная базовая эмаль</dd></div>
-            <div><dt>Исходная вязкость</dt><dd>55–65 с при 20 °C, ВЗ-4 / DIN 4</dd></div>
-            <div><dt>Расход по техописанию</dt><dd>До 6 м²/кг</dd></div>
-            <div><dt>Срок хранения</dt><dd>36 месяцев в закрытой заводской таре</dd></div>
-          </dl>
+          <h2 id="product-specs-title">Характеристики</h2>
+          <table class="shade-product-specs" aria-labelledby="product-specs-title">
+            <tbody>
+              <tr><th scope="row">Марка автомобиля</th><td id="product-make"></td></tr>
+              <tr><th scope="row">Фасовка</th><td id="product-weight"></td></tr>
+              <tr id="product-ean-line" hidden><th scope="row">Штрихкод</th><td id="product-ean"></td></tr>
+              <tr><th scope="row">Производитель</th><td>ООО «Прокрасим»</td></tr>
+              <tr><th scope="row">Тип материала</th><td>Однокомпонентная базовая эмаль</td></tr>
+              <tr><th scope="row">Исходная вязкость</th><td>55–65 с при 20 °C, ВЗ-4 / DIN 4</td></tr>
+              <tr><th scope="row">Расход по техописанию</th><td>До 6 м²/кг</td></tr>
+              <tr><th scope="row">Срок хранения</th><td>36 месяцев в закрытой заводской таре</td></tr>
+            </tbody>
+          </table>
         </section>
         <section class="shade-product-section" id="application">
           <h2>Применение</h2>
           <ol class="shade-product-steps">
-            <li><strong>Подготовьте поверхность</strong><span>Отшлифуйте, очистите и обезжирьте детали.</span></li>
-            <li><strong>Приготовьте смесь</strong><span>Перемешайте эмаль и добавьте разбавитель для базовых эмалей до рабочей вязкости.</span></li>
-            <li><strong>Нанесите эмаль и лак</strong><span>Нанесите базу с межслойной выдержкой, затем перекройте прозрачным лаком.</span></li>
+            <li><span class="shade-step-number" aria-hidden="true">01</span><strong>Подготовьте поверхность</strong><span>Отшлифуйте, очистите и обезжирьте детали.</span></li>
+            <li><span class="shade-step-number" aria-hidden="true">02</span><strong>Приготовьте смесь</strong><span>Перемешайте эмаль и добавьте разбавитель для базовых эмалей до рабочей вязкости.</span></li>
+            <li><span class="shade-step-number" aria-hidden="true">03</span><strong>Нанесите эмаль и лак</strong><span>Нанесите базу с межслойной выдержкой, затем перекройте прозрачным лаком.</span></li>
           </ol>
           <a class="shade-product-text-link" href="../how-to-paint/">Полная инструкция по окраске</a>
         </section>
