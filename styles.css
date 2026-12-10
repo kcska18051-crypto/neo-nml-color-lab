@@ -2579,3 +2579,65 @@ html:has(.shade-product) {
 @media (prefers-reduced-motion: no-preference) {
   html:has(.shade-product) { scroll-behavior: smooth; }
 }
+
+.products-page .product-lineup-layout { padding-top: clamp(1.65rem, 4vw, 3.1rem); }
+.products-intro { margin: .8rem 0 1.4rem; color: #465760; }
+.products-thinner { background: linear-gradient(145deg, #e4ebef, #f6f8f9); }
+.products-thinner-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  padding-block: var(--section-space);
+}
+.products-thinner-image { margin: 0; }
+.products-thinner-image img { display: block; width: min(100%, 24rem); height: auto; margin: auto; }
+.products-thinner h2, .products-guide h2 { margin: 0; font: var(--title-section); }
+.products-thinner p, .products-guide p { margin: .65rem 0 0; color: #465760; }
+.products-thinner-sizes {
+  display: grid;
+  gap: .6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.products-thinner-sizes li {
+  display: grid;
+  grid-template-columns: minmax(4rem, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: .6rem;
+  padding: .65rem .85rem;
+  border: 1px solid #cad5db;
+  border-radius: .8rem;
+  background: linear-gradient(145deg, #fff, #eef2f4);
+}
+.products-thinner-sizes h3 { margin: 0; font-size: 1rem; }
+.products-thinner-stores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.products-thinner-stores a {
+  display: grid;
+  min-height: 2.55rem;
+  place-items: center;
+  padding: .3rem;
+  border: 1px solid #c4d0d5;
+  border-radius: .45rem;
+  background: #fff;
+}
+.products-thinner-stores img { width: min(100%, 6.5rem); height: 1.2rem; object-fit: contain; }
+.products-thinner-stores a:is(:hover, :focus-visible) { border-color: #869f1d; background: #f4f8e4; }
+.products-guide { background: #f5f7f8; }
+.products-guide-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  padding-block: clamp(1.4rem, 3vw, 2.6rem);
+}
+@media (max-width: 44rem) {
+  .products-thinner-layout { grid-template-columns: 1fr; }
+  .products-thinner-image { order: 1; }
+  .products-thinner-image img { width: min(62%, 15rem); }
+}
+@media (max-width: 22rem) {
+  .products-body .site-footer-nav { grid-template-columns: minmax(0, 1fr); }
+}
