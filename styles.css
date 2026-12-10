@@ -1079,8 +1079,9 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   font-variant-numeric: tabular-nums;
   transform: skewX(-9deg);
 }
+.paint-guide { --paint-icon-size: clamp(1.6rem, 2.7vw, 2rem); }
 .paint-step-meta svg {
-  width: clamp(1.6rem, 2.7vw, 2rem);
+  width: var(--paint-icon-size);
   height: auto;
   color: #39454d;
 }
@@ -2021,6 +2022,11 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 
 .paint-guide-page .paint-guide-safety {
   padding-block: clamp(1.25rem, 2.5vw, 2rem);
+}
+.paint-guide-page .paint-guide-safety svg {
+  flex-basis: var(--paint-icon-size);
+  width: var(--paint-icon-size);
+  height: var(--paint-icon-size);
 }
 .paint-guide-page .paint-guide-safety h2 {
   margin-bottom: .9rem;
