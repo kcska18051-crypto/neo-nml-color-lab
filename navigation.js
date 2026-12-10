@@ -42,7 +42,7 @@ window.addEventListener('scroll', updateHeaderHeight, { passive: true });
 window.addEventListener('pageshow', updateHeaderHeight);
 updateHeaderHeight();
 
-function showBrowserDataNotice(documentsUrl) {
+function showBrowserDataNotice(privacyUrl) {
   const storageKey = 'neo-browser-data-notice-dismissed';
   try {
     if (localStorage.getItem(storageKey) === '1') return;
@@ -55,8 +55,8 @@ function showBrowserDataNotice(documentsUrl) {
   notice.setAttribute('aria-label', 'Уведомление о данных браузера');
   notice.innerHTML = `
     <p>Сайт запоминает, что вы закрыли это уведомление.
-      <a href="${documentsUrl}#cookies">Подробнее о данных браузера</a>.
-      <a href="${documentsUrl}#privacy">Политика конфиденциальности</a>
+      <a href="${privacyUrl}#cookies">Подробнее о данных браузера</a>.
+      <a href="${privacyUrl}">Политика конфиденциальности</a>
     </p>
     <button type="button">Понятно</button>
   `;
@@ -85,4 +85,4 @@ function showBrowserDataNotice(documentsUrl) {
   });
 }
 
-showBrowserDataNotice(new URL('documents/', document.currentScript.src).href);
+showBrowserDataNotice(new URL('privacy/', document.currentScript.src).href);

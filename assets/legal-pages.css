@@ -1,0 +1,9 @@
+.legal-page :is(h1, h2, .paint-guide-breadcrumb) {
+  overflow-wrap: anywhere;
+}
+.legal-page .paint-guide-breadcrumb {
+  flex-wrap: wrap;
+}
+.legal-page .legal-document h2:not(:first-child) {
+  margin-top: 1.4rem;
+}
