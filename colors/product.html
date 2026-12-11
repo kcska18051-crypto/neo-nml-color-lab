@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Оттенок эмали — Неоэнамель</title>
-  <link rel="stylesheet" href="../styles.css?v=browser-data-public">
-  <script src="product.js?v=product-detail" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=handoff-polish">
+  <script src="product.js?v=handoff-audit" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -48,7 +48,7 @@
           <div class="shade-product-copy">
             <p class="shade-product-label">Базовая автоэмаль «Неоэнамель»</p>
             <h1 id="product-title"></h1>
-            <p class="shade-product-lead">Однокомпонентная базовая эмаль для локального ремонта и полной окраски кузова.</p>
+            <p class="shade-product-lead">Базовая эмаль для локального ремонта и полной окраски кузова.</p>
             <div class="shade-product-selection">
               <div class="shade-product-selection-heading">
                 <strong>Выбранный оттенок</strong>
@@ -62,10 +62,15 @@
             </div>
             <section class="shade-product-buy" id="purchase" aria-labelledby="product-buy-title">
               <h2 id="product-buy-title">Купить этот оттенок</h2>
-              <div class="shade-product-stores">
+              <div class="shade-product-stores" id="product-direct-stores">
                 <a data-shop="ozon" href="https://www.ozon.ru/seller/neoenamele-glosaniko/brand/neoenamele-101873839/"><img src="../assets/marketplaces/ozon.svg" alt="Ozon" width="485" height="106"><span>Открыть витрину</span></a>
                 <a data-shop="wildberries" href="https://www.wildberries.ru/seller/250030123?sort=popular&amp;page=1&amp;fbrand=312209558"><img src="../assets/marketplaces/wildberries.svg" alt="Wildberries" width="1001" height="155"><span>Открыть витрину</span></a>
                 <a data-shop="yandex" href="https://market.yandex.ru/business--neoenamele-glosaniko/216469173?glfilter=7893318%3A73884561"><img src="../assets/marketplaces/yandex-market.svg" alt="Яндекс Маркет" width="190" height="32"><span>Открыть витрину</span></a>
+              </div>
+              <p class="shade-product-store-note" id="product-no-direct" role="status" hidden>Для выбранной фасовки нет прямых ссылок на товар.</p>
+              <div class="shade-product-store-fallback" id="product-store-fallback" hidden>
+                <p id="product-store-note">Витрины «Неоэнамели»</p>
+                <div class="shade-product-stores" id="product-fallback-stores"></div>
               </div>
               <a class="shade-product-text-link" href="#dealers">Купить у дилера</a>
             </section>
@@ -93,7 +98,7 @@
               <tr><th scope="row">Фасовка</th><td id="product-weight"></td></tr>
               <tr id="product-ean-line" hidden><th scope="row">Штрихкод</th><td id="product-ean"></td></tr>
               <tr><th scope="row">Производитель</th><td>ООО «Прокрасим»</td></tr>
-              <tr><th scope="row">Тип материала</th><td>Однокомпонентная базовая эмаль</td></tr>
+              <tr><th scope="row">Тип материала</th><td>Базовая автоэмаль (компонент А)</td></tr>
               <tr><th scope="row">Исходная вязкость</th><td>55–65 с при 20 °C, ВЗ-4 / DIN 4</td></tr>
               <tr><th scope="row">Расход по техописанию</th><td>До 6 м²/кг</td></tr>
               <tr><th scope="row">Срок хранения</th><td>36 месяцев в закрытой заводской таре</td></tr>
@@ -122,6 +127,7 @@
             <p>Подготовка, параметры нанесения, хранение и безопасность.</p>
           </div>
           <a class="paint-guide-source" href="../assets/neoenamel-pds.pdf">Техническое описание (TDS)</a>
+          <p><a href="../assets/neoenamel-sgr-base-enamel.pdf">СГР на систему «Базовая эмаль + универсальный разбавитель» (PDF)</a></p>
         </section>
         <section class="shade-product-section shade-product-dealers" id="dealers">
           <div>
@@ -145,7 +151,7 @@
         <div><span>Телефон</span><a href="tel:+78001002593">8 800 100-25-93</a></div>
         <div><span>Для дилеров</span><a href="tel:+79201091234">8 920 109-12-34</a></div>
         <div><span>Электронная почта</span><a href="mailto:fullprokraska@yandex.ru">fullprokraska@yandex.ru</a></div>
-        <div><span>Мессенджеры</span><div class="site-footer-messengers"><span aria-disabled="true">MAX</span><span aria-disabled="true">Telegram</span></div></div>
+        <div><span>Мессенджеры</span><a href="tel:+79301091234">+7 (930) 109-12-34</a><div class="site-footer-messengers"><span>MAX по номеру</span><a href="https://t.me/+79301091234">Telegram</a></div></div>
       </div>
       <nav class="site-footer-nav" aria-label="Навигация в подвале">
         <div><h2>Продукция</h2><a href="../products/">Каталог продукции</a><a href="../colors/">Цвета по маркам</a></div>

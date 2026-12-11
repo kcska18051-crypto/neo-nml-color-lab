@@ -397,7 +397,7 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
     padding: .45rem .9rem;
     border: 1px solid #ffffffd9;
     border-radius: 1.05rem;
-    background: linear-gradient(155deg, #fffffff2, #eef1f2df);
+    background: linear-gradient(155deg, #fff, #eef1f2fc);
     backdrop-filter: blur(20px) saturate(1.35);
     -webkit-backdrop-filter: blur(20px) saturate(1.35);
     box-shadow: 0 .6rem 1.3rem #1c251a38;
@@ -1466,21 +1466,20 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 .site-footer-contacts span { color: #cdd7db; font-size: .8rem; }
 .site-footer-messengers { display: flex; flex-wrap: wrap; gap: .5rem; }
-.site-footer-messengers span {
+.site-footer-messengers span,
+.site-footer-messengers a {
   padding: .2rem .55rem;
   border: 1px solid #d7e2e43b;
   border-radius: 7px;
 }
-@media (hover: hover) {
-  .site-footer-messengers span:hover {
-    color: var(--lime);
-    border-color: var(--lime);
-    background: #b0cb1f12;
-    box-shadow: 0 0 .45rem #b0cb1f26;
-  }
+.site-footer-messengers a:is(:hover, :focus-visible) {
+  color: var(--lime);
+  border-color: var(--lime);
+  background: #b0cb1f12;
+  box-shadow: 0 0 .45rem #b0cb1f26;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .site-footer-messengers span {
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer-messengers a {
     transition: color 170ms ease-out, border-color 170ms ease-out,
                 background-color 170ms ease-out, box-shadow 170ms ease-out;
   }
@@ -2252,8 +2251,8 @@ html:has(.palette-jumps) { scroll-padding-top: 0; }
   background: linear-gradient(118deg, transparent 30%, #ffffff28 50%, transparent 70%) 110% 0 / 240% 100%;
   opacity: 0;
 }
-.palette-grid li:hover { border-color: #879b4f; }
-.palette-grid li:hover::after { opacity: 1; background-position: -10% 0; }
+.palette-grid li:is(:hover, :focus-within) { border-color: #879b4f; }
+.palette-grid li:is(:hover, :focus-within)::after { opacity: 1; background-position: -10% 0; }
 @media (prefers-reduced-motion: no-preference) {
   .palette-grid li::after { transition: opacity .25s ease, background-position .55s ease; }
 }
@@ -2534,6 +2533,7 @@ html:has(.shade-product) {
 .shade-product-photo img.product-slide { width: min(100%, 32rem); }
 .shade-product-photo figcaption { margin-top: .75rem; }
 .shade-product-copy { padding-block: .35rem; }
+.shade-product-compact-heading .shade-product-identity { margin: .65rem 0 0; }
 .shade-product-label { letter-spacing: .025em; }
 .shade-product-selection .shade-product-identity {
   padding-top: .8rem;
@@ -2797,6 +2797,24 @@ html:has(.shade-product) {
   .enamel-intro-layout { grid-template-columns: 1fr; }
 }
 
+.shade-product-buy [hidden] { display: none; }
+.shade-product-store-note, .shade-product-store-fallback p { margin: 0 0 .55rem; }
+.shade-product-store-fallback {
+  padding-top: .75rem;
+  margin-top: .75rem;
+  border-top: 1px solid #bbcbd34a;
+  color: #e3eaed;
+}
+.shade-product-store-fallback .shade-product-stores a {
+  border-color: #b6c7cf66;
+  background: #eef3f5;
+  color: #42535c;
+}
+.shade-product-store-fallback .shade-product-stores a:is(:hover, :focus-visible) {
+  border-color: #a7c120;
+  background: #f5f9dd;
+}
+
 .review-group { margin-top: 1.5rem; }
 .review-group + .review-group { margin-top: clamp(1.8rem, 4vw, 3rem); }
 .review-group h2 { margin: 0 0 .85rem; font-size: clamp(1.3rem, 2.6vw, 1.8rem); }
@@ -2823,15 +2841,11 @@ html:has(.shade-product) {
 }
 .review-card .review-screenshot:is(:hover, :focus-visible) { border-color: #829a28; }
 
-.neo-flow--products + .product-lineup {
-  background: linear-gradient(var(--neo-flow-surface), transparent 3rem),
-              radial-gradient(ellipse at 80% 8%, #e3e9ec, transparent 57%), #f7f9fa;
-}
-
-
 .legal-document, .legal-document #cookies { scroll-margin-top: 6rem; }
+.legal-document { overflow-wrap: anywhere; }
 .legal-document h3 { margin: 1.4rem 0 .45rem; }
 .legal-document a { text-underline-offset: .2em; }
+.legal-document a:is(:hover, :focus-visible) { color: #526b00; }
 .browser-data-notice {
   position: fixed;
   z-index: 12;
@@ -2863,6 +2877,12 @@ html:has(.shade-product) {
   cursor: pointer;
 }
 .browser-data-notice a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.contacts-form-note a { color: inherit; }
 @media (max-width: 430px) {
   .browser-data-notice { flex-direction: column; align-items: flex-start; gap: .55rem; }
+}
+
+.neo-flow--products + .product-lineup {
+  background: linear-gradient(var(--neo-flow-surface), transparent 3rem),
+              radial-gradient(ellipse at 80% 8%, #e3e9ec, transparent 57%), #f7f9fa;
 }

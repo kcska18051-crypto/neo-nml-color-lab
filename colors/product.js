@@ -37,11 +37,29 @@ function showVariant(variant, shade) {
   byId('product-image-link').href = variant.fullImage ? fullImage.href : image.src;
   byId('product-image-caption').hidden = !packagingOnly;
 
+  const direct = byId('product-direct-stores');
+  const fallback = byId('product-fallback-stores');
+  let directCount = 0;
   for (const { link, storefront } of stores) {
     const product = variant.shops[link.dataset.shop];
     link.href = product || storefront;
     link.querySelector('span').textContent = product ? 'Открыть товар' : 'Открыть витрину';
+    if (product) {
+      direct.append(link);
+      directCount += 1;
+    } else {
+      fallback.append(link);
+    }
   }
+
+  direct.hidden = directCount === 0;
+  byId('product-buy-title').textContent = directCount ? 'Купить этот оттенок' : 'Где искать эмаль';
+  byId('product-no-direct').hidden = directCount > 0;
+  byId('product-store-fallback').hidden = directCount === stores.length;
+  byId('product-store-note').textContent = directCount
+    ? 'На этих площадках нет прямой ссылки для выбранной фасовки. Можно открыть витрины «Неоэнамели».'
+    : 'Можно открыть витрины «Неоэнамели».';
+
 }
 
 function bindProductNavigation() {
@@ -85,6 +103,37 @@ function bindProductNavigation() {
   if (location.hash) byId(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 }
 
+function bindCompactProductHeading() {
+  const narrowScreen = matchMedia('(max-width: 375px)');
+  const title = byId('product-title');
+  const code = byId('product-code-line');
+  const label = title.previousElementSibling;
+  const copy = title.parentElement;
+  const identity = code.parentElement;
+  const heading = document.createElement('div');
+  const codeDetails = document.createElement('dl');
+  heading.className = 'shade-product-copy shade-product-compact-heading';
+  codeDetails.className = 'shade-product-identity';
+
+  function positionHeading() {
+    if (narrowScreen.matches) {
+      heading.append(label, title);
+      if (!code.hidden) {
+        codeDetails.append(code);
+        heading.append(codeDetails);
+      }
+      copy.previousElementSibling.before(heading);
+    } else {
+      copy.prepend(label, title);
+      identity.prepend(code);
+      heading.remove();
+    }
+  }
+
+  narrowScreen.addEventListener('change', positionHeading);
+  positionHeading();
+}
+
 function showProduct(make, shade) {
   const code = shade.name.match(/\(([A-Z0-9]+)\)/i);
   const name = code ? shade.name.replace(' ' + code[0], '') : shade.name;
@@ -94,7 +143,6 @@ function showProduct(make, shade) {
   addCrumb(make.name, palette);
   byId('product-palette-link').href = palette;
   addCrumb(shade.name);
-
   byId('product-title').textContent = name;
   byId('product-make').textContent = make.name;
   byId('product-code-line').hidden = !code;
@@ -122,6 +170,7 @@ function showProduct(make, shade) {
   showVariant(selected, shade);
   status.hidden = true;
   byId('shade-product-content').hidden = false;
+  bindCompactProductHeading();
   bindProductNavigation();
 }
 
@@ -131,7 +180,8 @@ async function loadProduct() {
     if (!response.ok) throw new Error('Catalog unavailable');
     const catalog = await response.json();
     const make = catalog.find(item => item.id === params.get('make'));
-    const shade = make?.shades.find(item => item.variants.some(variant => variant.sku === params.get('shade')));
+    const sku = params.get('shade');
+    const shade = make?.shades.find(item => item.variants.some(variant => variant.sku === sku));
     if (shade) showProduct(make, shade);
     else status.textContent = 'Оттенок не найден. Выберите марку и оттенок в каталоге.';
   } catch {

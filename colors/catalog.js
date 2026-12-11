@@ -41,6 +41,8 @@ function bindPaletteScroll(nav) {
   }));
   let active;
   let frame;
+  let anchor;
+  let settleTimer;
 
   function update() {
     frame = undefined;
@@ -49,8 +51,13 @@ function bindPaletteScroll(nav) {
     shades.style.setProperty('--palette-sticky-top', headerHeight + 'px');
     shades.style.setProperty('--palette-jumps-height', navHeight + 'px');
 
-    const line = Math.max(headerHeight + navHeight, nav.getBoundingClientRect().bottom) + 18;
-    const current = entries.findLast(({ section }) => section.getBoundingClientRect().top <= line) || entries[0];
+    // The header can still be compacting after the browser calculates an anchor offset.
+    const line = Math.max(headerHeight + navHeight, nav.getBoundingClientRect().bottom) + 48;
+    const last = entries.at(-1);
+    const reachedEnd = last.section.getBoundingClientRect().bottom <= window.innerHeight;
+    const current = anchor || (reachedEnd
+      ? last
+      : entries.findLast(({ section }) => section.getBoundingClientRect().top <= line) || entries[0]);
     if (current === active) return;
 
     active?.link.removeAttribute('aria-current');
@@ -68,11 +75,54 @@ function bindPaletteScroll(nav) {
     if (frame === undefined) frame = requestAnimationFrame(update);
   }
 
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('hashchange', schedule);
+  function settleAnchor() {
+    clearTimeout(settleTimer);
+    if (!anchor) return;
+    settleTimer = setTimeout(() => {
+      // Layout can shift as the header compacts and earlier cards finish loading.
+      const section = anchor.section;
+      const offset = parseFloat(getComputedStyle(section).scrollMarginTop);
+      if (Math.abs(section.getBoundingClientRect().top - offset) > 1) {
+        section.scrollIntoView({ behavior: 'instant' });
+      }
+      schedule();
+    }, 180);
+  }
+
+  function followAnchor() {
+    anchor = entries.find(({ link }) => link.hash === location.hash);
+    schedule();
+    settleAnchor();
+  }
+
+  function resumeScrollSpy() {
+    anchor = undefined;
+    clearTimeout(settleTimer);
+    schedule();
+  }
+
+  window.addEventListener('scroll', () => {
+    schedule();
+    if (anchor) settleAnchor();
+  }, { passive: true });
+  window.addEventListener('hashchange', followAnchor);
+  window.addEventListener('wheel', event => {
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && !event.shiftKey) resumeScrollSpy();
+  }, { passive: true });
+  window.addEventListener('touchmove', event => {
+    if (!nav.contains(event.target)) resumeScrollSpy();
+  }, { passive: true });
+  window.addEventListener('keydown', event => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) resumeScrollSpy();
+  });
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link && link.hash === location.hash) followAnchor();
+  });
   const observer = new ResizeObserver(schedule);
   observer.observe(header);
   observer.observe(nav);
+  followAnchor();
   update();
 }
 
