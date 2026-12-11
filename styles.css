@@ -779,6 +779,22 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 
 .neo-flow--original, .about-brand { --neo-flow-surface: #e9edf0; }
+
+@supports (mask-composite: exclude) {
+  .hero:has(+ .neo-flow--original) {
+    --neo-flow-height: clamp(.82rem, 2vw, 1.82rem);
+    z-index: 1;
+    mask: linear-gradient(#000, #000),
+          url("assets/section-seam.svg?v=hero-cut") bottom / 100% var(--neo-flow-height) no-repeat;
+    mask-composite: exclude;
+    clip-path: inset(0 0 2px);
+  }
+  .neo-flow--original { display: none; }
+  .neo-flow--original + .about-brand {
+    margin-top: calc(-1 * clamp(.82rem, 2vw, 1.82rem));
+    background: radial-gradient(ellipse at 23% 24%, #fff 0%, #f4f6f7 54%, #e3e7e9 100%);
+  }
+}
 .neo-flow--products, .neo-flow--products + .product-lineup { --neo-flow-surface: #e7ecef; }
 .neo-flow--graphite, .brand-approach { --neo-flow-surface: #273238; }
 .neo-flow--palette, .colors-page { --neo-flow-surface: #e9edf0; }
