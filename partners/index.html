@@ -49,9 +49,34 @@
               <li><a href="../colors/">Каталог оттенков</a></li>
               <li><a href="../where-to-buy/">Дилеры по регионам</a></li>
             </ul>
-            <a class="purchase-action" id="callback" href="../#contacts">Обсудить сотрудничество</a>
+            <a class="purchase-action" href="#callback">Обсудить сотрудничество</a>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="callback-section" aria-labelledby="contacts-feedback">
+      <div class="wrap callback-layout">
+        <div class="callback-copy partnership-copy">
+          <h2 id="contacts-feedback">Обратная связь</h2>
+          <p>Ответим на вопросы по ассортименту и обсудим поставки в ваш регион.</p>
+        </div>
+        <form class="partnership-form" id="callback" method="post" aria-labelledby="partnership-form-title">
+          <h3 id="partnership-form-title">Заказать звонок по сотрудничеству</h3>
+          <div class="partnership-fields">
+            <label>Имя <input name="name" autocomplete="name" maxlength="80" required></label>
+            <label>Телефон <input type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder="+7" required></label>
+          </div>
+          <label class="partnership-consent">
+            <input type="checkbox" name="consent" required>
+            <span>Даю <a href="../consent/">согласие на обработку персональных данных</a></span>
+          </label>
+          <label class="partnership-consent">
+            <input type="checkbox" name="terms" required>
+            <span>Ознакомлен(а) с <a href="../privacy/">политикой конфиденциальности</a> и принимаю <a href="../terms/">пользовательское соглашение</a></span>
+          </label>
+          <p class="contacts-form-note">Чтобы заказать обратный звонок, позвоните по номеру <a href="tel:+79201091234">8 920 109-12-34</a>.</p>
+          <button class="purchase-action" type="submit" disabled>Перезвоните мне</button>
+        </form>
       </div>
     </section>
   </main>
