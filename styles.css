@@ -1882,10 +1882,27 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 }
 
 .dealers-page { background: linear-gradient(147deg, #f9fbfc, #e9eef0); }
+.dealers-hero {
+  background-repeat: no-repeat;
+  background-image: linear-gradient(90deg, #f6f8f9 25%, #f2f5f6 48%, #eff3f4e6 61%, #eff3f41a 100%),
+                    url("assets/brand-hero-metallic.webp");
+  background-position: center, right 54%;
+  background-size: cover, auto 130%;
+}
 .dealers-intro { padding-block: clamp(2rem, 5vw, 4rem); }
+@media (max-width: 44rem) {
+  .dealers-hero {
+    background-image: linear-gradient(115deg, #f6f8f9 25%, #f2f5f6f5 61%, #eff3f4b8 100%),
+                      url("assets/brand-hero-metallic.webp");
+    background-size: cover, auto 100%;
+  }
+}
+.neo-flow--dealers, .dealers-market { --neo-flow-surface: #303c43; }
+
 .dealers-intro p { margin: 1rem 0 0; color: #46545d; }
 .dealers-market {
-  background: linear-gradient(145deg, #354249, #20292e);
+  background: linear-gradient(var(--neo-flow-surface), transparent 3rem),
+              linear-gradient(145deg, #354249, #20292e);
   color: #f6f8f9;
 }
 .dealers-market-layout {
