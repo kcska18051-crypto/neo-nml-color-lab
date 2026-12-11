@@ -1883,18 +1883,24 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 
 .dealers-page { background: linear-gradient(147deg, #f9fbfc, #e9eef0); }
 .dealers-hero {
-  background-repeat: no-repeat;
-  background-image: linear-gradient(90deg, #f6f8f9 25%, #f2f5f6 48%, #eff3f4e6 61%, #eff3f41a 100%),
-                    url("assets/brand-hero-metallic.webp");
-  background-position: center, right 54%;
-  background-size: cover, auto 130%;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(120deg, #f7f9fa, #edf1f3);
+}
+.dealers-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 42%;
+  background: url("assets/brand-hero-metallic.webp") center right / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent 3%, #000 74%);
 }
 .dealers-intro { padding-block: clamp(2rem, 5vw, 4rem); }
 @media (max-width: 44rem) {
-  .dealers-hero {
-    background-image: linear-gradient(115deg, #f6f8f9 25%, #f2f5f6f5 61%, #eff3f4b8 100%),
-                      url("assets/brand-hero-metallic.webp");
-    background-size: cover, auto 100%;
+  .dealers-hero::before {
+    inset-inline-start: 0;
+    opacity: .24;
+    mask-image: linear-gradient(125deg, transparent 38%, #000 100%);
   }
 }
 .neo-flow--dealers, .dealers-market { --neo-flow-surface: #303c43; }
