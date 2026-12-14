@@ -6,7 +6,7 @@
   <title>Сотрудничество — NeoEnamele</title>
   <link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=neo-slogan-approved">
+  <link rel="stylesheet" href="../styles.css?v=neo-client-heroes">
 </head>
 <body id="top">
   <header class="site-header">
@@ -31,7 +31,7 @@
     </div>
   </header>
   <main class="paint-guide-page">
-    <section class="partnership-section" aria-labelledby="partner-page-title">
+    <section class="partnership-section inner-page-hero inner-page-hero--partners" aria-labelledby="partner-page-title">
       <div class="wrap partnership-layout">
         <nav class="paint-guide-breadcrumb" aria-label="Путь к странице"><a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Сотрудничество</span></nav>
         <div class="partnership-panel">
@@ -81,11 +81,11 @@
           <h2 id="contacts-feedback">Обратная связь</h2>
           <p>Ответим на вопросы по ассортименту и обсудим поставки в ваш регион.</p>
         </div>
-        <form class="partnership-form" id="callback" method="post" aria-labelledby="partnership-form-title">
+        <form class="partnership-form" id="callback" method="post" data-form-preview aria-labelledby="partnership-form-title">
           <h3 id="partnership-form-title">Заказать звонок по сотрудничеству</h3>
           <div class="partnership-fields">
             <label>Имя <input name="name" autocomplete="name" maxlength="80" required></label>
-            <label>Телефон <input type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder="+7" required></label>
+            <label>Телефон <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+7" required></label>
           </div>
           <label class="partnership-consent">
             <input type="checkbox" name="consent" required>
@@ -131,6 +131,6 @@
       </div>
     </div>
   </footer>
-  <script src="../navigation.js?v=legal-pages" defer></script>
+  <script src="../navigation.js?v=tilda-preview" defer></script>
 </body>
 </html>

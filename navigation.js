@@ -86,3 +86,8 @@ function showBrowserDataNotice(privacyUrl) {
 }
 
 showBrowserDataNotice(new URL('privacy/', document.currentScript.src).href);
+
+// The static preview has no lead receiver. Keep direct links available until Tilda is configured.
+document.querySelectorAll('form[data-form-preview]').forEach(form => {
+  form.addEventListener('submit', event => event.preventDefault());
+});

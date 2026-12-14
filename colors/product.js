@@ -24,15 +24,15 @@ function showVariant(variant, shade) {
   byId('product-ean').textContent = variant.ean;
   byId('product-ean-line').hidden = !variant.ean;
 
-  const surfaceTrial = params.get('make') === 'volkswagen' && shade.variants.some(item => item.sku === 'BCNEO1033');
-  const packagingOnly = !surfaceTrial && (!variant.image || variant.imagePackagingOnly);
-  const filename = surfaceTrial ? 'palette/lc9x-surface-trial.png' : variant.image || (variant.size === '0,9 кг' ? 'neo-base-enamel.webp' : 'neo-base-canister.webp');
+  const surface = shade.surface;
+  const packagingOnly = !surface && (!variant.image || variant.imagePackagingOnly);
+  const filename = surface?.preview || variant.image || (variant.size === '0,9 кг' ? 'neo-base-enamel.webp' : 'neo-base-canister.webp');
   const image = byId('product-image');
-  image.classList.toggle('product-slide', !surfaceTrial && Boolean(variant.image));
-  image.classList.toggle('product-surface-trial', surfaceTrial);
+  image.classList.toggle('product-slide', !surface && Boolean(variant.image));
+  image.classList.toggle('product-surface-sample', Boolean(surface));
   image.src = '../assets/' + filename;
   image.alt = (packagingOnly ? 'Упаковка базовой эмали NeoEnamele' : shade.name) + ', ' + variant.size;
-  byId('product-image-link').dataset.fullImage = !surfaceTrial && variant.fullImage ? '../assets/' + variant.fullImage : image.src;
+  byId('product-image-link').dataset.fullImage = (surface?.full || variant.fullImage) ? '../assets/' + (surface?.full || variant.fullImage) : image.src;
   byId('product-image-caption').hidden = !packagingOnly;
 
   const direct = byId('product-direct-stores');
@@ -212,7 +212,7 @@ function showProduct(make, shade) {
 
 async function loadProduct() {
   try {
-    const response = await fetch('assortment.json?v=full-image');
+    const response = await fetch('assortment.json?v=surface-samples');
     if (!response.ok) throw new Error('Catalog unavailable');
     const catalog = await response.json();
     const make = catalog.find(item => item.id === params.get('make'));

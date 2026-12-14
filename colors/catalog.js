@@ -221,13 +221,13 @@ function showShades(make) {
     for (const shade of shades) {
       const row = element('li');
       const pack = shade.sizes.includes('0,9 кг') ? 'neo-base-enamel.webp' : 'neo-base-canister.webp';
-      const surfaceTrial = make.id === 'volkswagen' && shade.variants.some(item => item.sku === 'BCNEO1033');
-      const photo = element('img', '', shade.image ? 'palette-image product-slide' : 'palette-image palette-image--pack');
-      photo.src = '../assets/' + (surfaceTrial ? 'palette/lc9x-surface-trial.png' : shade.image || pack);
-      if (surfaceTrial) photo.className = 'palette-image palette-image--surface';
-      photo.alt = !surfaceTrial && (!shade.image || shade.imagePackagingOnly) ? 'Упаковка базовой эмали NeoEnamele' : '';
-      photo.width = 600;
-      photo.height = 800;
+      const surface = shade.surface;
+      const photoClass = surface ? 'palette-image--surface' : shade.image ? 'product-slide' : 'palette-image--pack';
+      const photo = element('img', '', 'palette-image ' + photoClass);
+      photo.src = '../assets/' + (surface?.preview || shade.image || pack);
+      photo.alt = !surface && (!shade.image || shade.imagePackagingOnly) ? 'Упаковка базовой эмали NeoEnamele' : '';
+      photo.width = surface ? 360 : 600;
+      photo.height = surface ? 360 : 800;
       photo.loading = 'lazy';
       photo.decoding = 'async';
       const copy = element('div', '', 'palette-card-copy');
@@ -297,7 +297,7 @@ async function loadCatalog() {
   makes.hidden = true;
   shades.hidden = false;
   try {
-    const response = await fetch('assortment.json?v=shade-variants');
+    const response = await fetch('assortment.json?v=surface-samples');
     if (!response.ok) throw new Error('Catalog data unavailable');
     const catalog = await response.json();
     const make = catalog.find(entry => entry.id === makeId);

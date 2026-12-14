@@ -7,7 +7,7 @@
   <title>Контакты — NeoEnamele</title>
   <link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=neo-slogan-approved">
+  <link rel="stylesheet" href="../styles.css?v=neo-client-heroes">
 </head>
 <body id="top" class="contacts-body">
   <header class="site-header">
@@ -32,12 +32,16 @@
     </div>
   </header>
   <main class="paint-guide-page contacts-page">
-    <section class="wrap contacts-layout" aria-labelledby="contacts-page-title">
+    <section class="inner-page-hero inner-page-hero--contacts" aria-labelledby="contacts-page-title">
+      <div class="wrap inner-page-hero-content">
       <nav class="paint-guide-breadcrumb" aria-label="Путь к странице">
         <a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Контакты</span>
       </nav>
       <h1 id="contacts-page-title" class="purchase-title">Контакты</h1>
       <p class="contacts-lead">Свяжитесь с ООО «Прокрасим», производителем автоэмалей NeoEnamele.</p>
+      </div>
+    </section>
+    <section class="wrap contacts-layout">
       <div class="contacts-grid">
         <article class="contacts-card"><h2>Общий телефон</h2><a href="tel:+78001002593">8 800 100-25-93</a></article>
         <article class="contacts-card"><h2>Для дилеров</h2><a href="tel:+79201091234">8 920 109-12-34</a></article>
@@ -51,11 +55,11 @@
           <h2 id="contacts-feedback">Обратная связь</h2>
           <p>Поможем разобраться в ассортименте, способах покупки и сотрудничестве.</p>
         </div>
-        <form class="partnership-form" id="callback" method="post" aria-labelledby="partnership-form-title">
+        <form class="partnership-form" id="callback" method="post" data-form-preview aria-labelledby="partnership-form-title">
           <h2 id="partnership-form-title">Заказать звонок</h2>
           <div class="partnership-fields">
             <label>Имя <input name="name" autocomplete="name" maxlength="80" required></label>
-            <label>Телефон <input type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder="+7" required></label>
+            <label>Телефон <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+7" required></label>
           </div>
           <label class="partnership-consent">
             <input type="checkbox" name="consent" required>
@@ -101,6 +105,6 @@
       </div>
     </div>
   </footer>
-  <script src="../navigation.js?v=legal-pages" defer></script>
+  <script src="../navigation.js?v=tilda-preview" defer></script>
 </body>
 </html>

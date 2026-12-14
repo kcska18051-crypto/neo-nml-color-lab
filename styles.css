@@ -3156,8 +3156,8 @@ html:has(.shade-product) {
 }
 
 .palette-image--surface { aspect-ratio: 1; height: auto; object-fit: contain; }
-.shade-product-photo .shade-product-image-button:has(.product-surface-trial) { width: 100%; }
-.shade-product-photo img.product-surface-trial { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.shade-product-photo .shade-product-image-button:has(.product-surface-sample) { width: 100%; }
+.shade-product-photo img.product-surface-sample { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 #product-documents a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .dealer-directory a:focus-visible, .shade-list a:focus-visible, .marque:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .shade-list a:focus-visible .palette-image { filter: brightness(1.08); }
@@ -3169,4 +3169,39 @@ html:has(.shade-product) {
   .site-footer-top { grid-template-columns: minmax(0, 1fr) auto; }
   .site-footer-top .site-footer-back-top { grid-column: 2; grid-row: 1; }
   .site-footer-tagline { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.inner-page-hero {
+  --page-hero-overlay: linear-gradient(90deg, #edf1f3 0%, #edf1f3 33%, #edf1f3ee 46%, #edf1f31a 82%);
+  background-color: #edf1f3;
+  background-image: var(--page-hero-overlay), var(--page-hero-photo);
+  background-position: center, right 48%;
+  background-repeat: no-repeat;
+  background-size: cover, clamp(42rem, 77vw, 104rem) auto;
+}
+.inner-page-hero--reviews { --page-hero-photo: url('assets/page-heroes/reviews.webp'); }
+.inner-page-hero--how-to-paint { --page-hero-photo: url('assets/page-heroes/how-to-paint.webp'); }
+.inner-page-hero--partners { --page-hero-photo: url('assets/page-heroes/partners.webp'); }
+.inner-page-hero--contacts { --page-hero-photo: url('assets/page-heroes/contacts.webp'); }
+.inner-page-hero-content {
+  display: flex;
+  min-height: clamp(13rem, 26vw, 22rem);
+  padding-block: clamp(1.75rem, 5vw, 4rem);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.inner-page-hero-content .purchase-title, .inner-page-hero-content h1 { max-width: 17ch; }
+.inner-page-hero-content .contacts-lead,
+.inner-page-hero-content.paint-guide-heading p { max-width: min(54ch, 55vw); }
+.inner-page-hero-content.paint-guide-heading > div { flex: 0 0 auto; }
+.inner-page-hero-content.paint-guide-heading .paint-guide-source { flex: 0 0 auto; margin-top: .75rem; }
+@media (max-width: 48rem) {
+  .inner-page-hero {
+    --page-hero-overlay: linear-gradient(90deg, #edf1f3 3%, #edf1f3ed 37%, #edf1f36b 100%);
+    background-position: center, 83% center;
+    background-size: cover, auto 135%;
+  }
+  .inner-page-hero-content .contacts-lead,
+  .inner-page-hero-content.paint-guide-heading p { max-width: 38ch; }
 }
