@@ -7,7 +7,7 @@
   <title>Продукция — Неоэнамель</title>
   <link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=handoff-polish">
+  <link rel="stylesheet" href="../styles.css?v=neo-release-20261214">
 </head>
 <body id="top" class="products-body">
   <header class="site-header">
@@ -31,85 +31,237 @@
       </nav>
     </div>
   </header>
-  <main class="paint-guide-page products-page">
-    <section class="product-lineup" id="materials" aria-labelledby="products-title">
-      <div class="wrap product-lineup-layout">
-        <nav class="paint-guide-breadcrumb" aria-label="Путь к странице">
-          <a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Продукция</span>
-        </nav>
-        <h1 id="products-title" class="purchase-title">Продукция</h1>
-        <p class="products-intro">Материалы «Неоэнамель» для ремонтной окраски кузова.</p>
-        <div class="product-lineup-grid">
-          <article class="lineup-panel lineup-panel--enamel">
-            <div class="lineup-copy">
-              <h3>Базовые эмали</h3>
-              <p>Для локального ремонта и полной окраски кузова. После нанесения эмаль перекрывают лаком.</p>
-              <div class="enamel-actions">
-                <a class="lineup-link" href="enamel.html">Подробнее об эмали</a>
-                <a class="lineup-detail-link" href="../colors/">Выбрать оттенок</a>
-                <a class="lineup-detail-link" href="../colors/?make=base">Базовые эмали без привязки к марке</a>
-              </div>
-            </div>
-            <div class="lineup-render lineup-render--enamel">
-              <img src="../assets/neo-base-canister.webp" alt="Канистра базовой эмали «Неоэнамель»" width="630" height="651" loading="lazy">
-              <img src="../assets/neo-base-enamel.webp" alt="Банка базовой эмали «Неоэнамель»" width="920" height="920" loading="lazy">
-            </div>
-          </article>
-          <article class="lineup-panel lineup-panel--clear">
-            <div class="lineup-copy">
-              <h3>Акриловый лак</h3>
-              <span class="lineup-status">Скоро</span>
-              <p>Прозрачное финишное покрытие для базовой эмали.</p>
-              <p>Лак 2K HS 2:1 — 0,9 кг. Отвердитель для лака (компонент Б) — 0,45 кг.</p>
-              <p><a href="../assets/neoenamel-sgr-acrylic-clear-coat.pdf">СГР на акриловый лак (PDF)</a></p>
-            </div>
-            <div class="lineup-render lineup-render--clear">
-              <img src="../assets/neo-clear-coat.webp" alt="Упаковка акрилового лака «Неоэнамель»" width="590" height="730" loading="lazy">
-            </div>
-          </article>
+  <main class="paint-guide-page" id="curved-system">
+  <style>
+    #curved-system{padding-bottom:60px;background:#fff;color:var(--ink)}
+    #curved-system .system-intro{padding:26px 0 0}
+    #curved-system h1{margin:14px 0 16px}
+    #curved-system .system-lead{font-size:1rem;line-height:1.5;max-width:78em;margin:0}
+    #curved-system .system-hint{color:#656b70;margin:12px 0 0;font-size:.9rem}
+    #curved-system .system-scene{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1120px;margin:20px auto 8px;align-items:stretch}
+    #curved-system .system-connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+    #curved-system .system-materials{display:grid;grid-template-rows:1fr 1fr;align-content:center;padding:20px 0 80px;gap:8px}
+    #curved-system .material-pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px;position:relative}
+    #curved-system .material-button{--render-scale:.032px;font:inherit;color:inherit;border:0;background:transparent;padding:8px 3px;text-align:center;cursor:pointer;border-radius:8px;min-width:0;position:relative}
+    #curved-system .material-button::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:3px;background:transparent;border-radius:3px}
+    #curved-system .material-button[aria-pressed=true]::after{background:var(--lime)}
+    #curved-system .material-button:hover{background:#f5f7ee}
+    #curved-system .material-image{height:112px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:7px}
+    #curved-system .material-button img{width:calc(var(--render-width) * var(--render-scale));height:auto;max-width:none;display:block;flex-shrink:0;transform:translateY(calc(var(--render-bottom-gap) * var(--render-scale)))}
+    #curved-system .material-name{display:block;font-weight:650;font-size:.86rem}
+    #curved-system .system-visual{position:relative;aspect-ratio:660/470;max-height:470px;min-width:0}
+    #curved-system .layer-art{width:100%;height:100%;display:block;overflow:visible}
+    #curved-system .layer-art .layer-shape{transition:filter 180ms ease,opacity 180ms ease}
+    #curved-system .layer-art a:hover .layer-shape,#curved-system .layer-art a.is-active .layer-shape{filter:url(#neo-active-shadow)}
+    #curved-system .layer-art a{cursor:pointer}
+    #curved-system .layer-art a:focus-visible{outline:2px solid #6c8707;outline-offset:5px}
+    #curved-system .layer-label{position:absolute;left:78%;right:0;text-align:left;padding:6px 0 6px 12px;background:transparent;border:0;color:var(--ink);font:inherit;font-size:.96rem;cursor:pointer;border-left:2px solid transparent;line-height:1.3}
+    #curved-system .layer-label[aria-pressed=true]{border-left-color:var(--lime);font-weight:750}
+    #curved-system .layer-label small{display:block;font-size:.76rem;font-weight:400;color:#656b70;margin-top:5px}
+    #curved-system .label-clear{top:16%}#curved-system .label-base{top:43%}#curved-system .label-surface{top:75%}
+    #curved-system .system-detail{display:grid;grid-template-columns:1fr 1.15fr;column-gap:60px;row-gap:12px;padding:27px 0 15px;border-top:1px solid var(--line);min-height:202px}
+    #curved-system .system-detail h2{font:750 clamp(1.4rem,2.3vw,2rem)/1.15 'Exo 2',sans-serif;margin:0 0 12px}
+    #curved-system .system-detail p{margin:0;max-width:63ch}
+    #curved-system .component-note{color:#656b70;font-size:.92rem;margin-top:10px!important}
+    #curved-system .component-next{margin-top:15px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    #curved-system .component-status{font-size:.8rem;background:#f0f2e9;border-radius:4px;padding:3px 8px;display:inline-block;margin-bottom:10px}
+    #curved-system .component-facts summary{font-weight:650;cursor:pointer;padding:0 0 9px;text-decoration:underline;text-underline-offset:4px}
+    #curved-system .component-facts p{padding-bottom:10px}
+    #curved-system .component-packaging{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0;font-size:.92rem}
+    #curved-system .component-packaging dt{font-weight:650}
+    #curved-system .component-packaging dd{margin:0}
+    #curved-system [hidden]{display:none!important}
+    @media(min-width:761px){
+      #curved-system .system-intro{padding-top:18px}
+      #curved-system h1{margin:10px 0 12px}
+      #curved-system .system-hint{margin-top:8px}
+      #curved-system .system-scene{grid-template-columns:190px minmax(0,1fr);max-width:900px;margin-top:12px}
+      #curved-system .system-visual{max-height:clamp(240px,calc(100svh - 568px),320px)}
+      #curved-system .system-materials{padding:8px 0 32px;gap:4px}
+      #curved-system .material-button{--render-scale:.025px;padding:5px 3px}
+      #curved-system .material-image{height:88px;margin-bottom:4px}
+      #curved-system .system-detail{padding-top:20px}
+    }
+    @media(min-width:761px) and (max-height:820px){
+      #curved-system .system-materials{padding:4px 0 14px}
+      #curved-system .material-button{--render-scale:.02px;padding:4px 3px}
+      #curved-system .material-image{height:66px}
+      #curved-system .material-name{font-size:.8rem}
+    }
+    @media(max-width:760px){
+      #curved-system .system-scene{grid-template-columns:174px minmax(0,1fr)}
+      #curved-system .material-button{--render-scale:.023px}
+      #curved-system .material-image{height:81px}
+      #curved-system .material-name{font-size:.75rem}
+      #curved-system .system-materials{padding-bottom:48px}
+      #curved-system .layer-label{font-size:.81rem;left:76%;padding-left:7px}
+      #curved-system .layer-label small{font-size:.68rem}
+      #curved-system .system-detail{gap:24px}
+    }
+    @media(max-width:540px){
+      #curved-system .system-intro{padding-top:15px}
+      #curved-system .system-scene{display:flex;flex-direction:column;margin-top:10px}
+      #curved-system .system-visual{order:0;width:100%;aspect-ratio:660/520;max-height:none}
+      #curved-system .system-materials{order:1;padding:10px 0 20px;grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:16px}
+      #curved-system .material-pair{gap:0}
+      #curved-system .material-button{--render-scale:.021px}
+      #curved-system .material-image{height:76px}
+      #curved-system .material-name{font-size:.74rem}
+      #curved-system .layer-label{left:76%;font-size:.81rem;padding-left:7px;overflow-wrap:anywhere}
+      #curved-system .layer-label small{display:none}
+      #curved-system .label-clear{top:18%}#curved-system .label-base{top:46%}#curved-system .label-surface{top:77%}
+      #curved-system .label-surface{left:70%;font-size:.6875rem;overflow-wrap:normal;background:#fff}
+      #curved-system .system-detail{grid-template-columns:1fr;gap:20px;padding-top:22px}
+      #curved-system .system-hint{font-size:.8rem}
+    }
+    @media(prefers-reduced-motion:reduce){#curved-system .layer-shape{transition:none}}
+  </style>
+  <section class="system-intro wrap" id="materials">
+    <nav class="paint-guide-breadcrumb" aria-label="Путь к странице"><a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Продукция</span></nav>
+    <h1 class="purchase-title" id="products-title">Продукция</h1>
+    <p class="system-lead">NeoEnamele — линейка авторемонтных лакокрасочных материалов типа «база+лак». Схема поможет разобраться, какие материалы в неё входят, какую задачу решает каждый из них и как они работают вместе.</p>
+    <p class="system-hint">Выберите слой покрытия или упаковку материала, чтобы узнать больше.</p>
+  </section>
+  <section class="wrap" aria-label="Интерактивная система ремонтного покрытия">
+    <div class="system-scene">
+      <div class="system-materials" role="group" aria-label="Материалы до нанесения">
+        <div class="material-pair">
+          <button class="material-button" type="button" data-component="clear" aria-pressed="false" aria-controls="curved-component-detail"><span class="material-image"><img src="../assets/products/clear-coat.png" alt="" width="3543" height="3543" style="--render-width:3543;--render-bottom-gap:159"></span><span class="material-name">Лак</span></button>
+          <button class="material-button" type="button" data-component="hardener" aria-pressed="false" aria-controls="curved-component-detail"><span class="material-image"><img src="../assets/products/hardener.png" alt="" width="2576" height="2576" style="--render-width:2576;--render-bottom-gap:222"></span><span class="material-name">Отвердитель</span></button>
+        </div>
+        <div class="material-pair">
+          <button class="material-button" type="button" data-component="base" aria-pressed="false" aria-controls="curved-component-detail"><span class="material-image"><img src="../assets/products/base-enamel.png" alt="" width="2672" height="2672" style="--render-width:2672;--render-bottom-gap:258"></span><span class="material-name">Эмаль</span></button>
+          <button class="material-button" type="button" data-component="thinner" aria-pressed="false" aria-controls="curved-component-detail"><span class="material-image"><img src="../assets/products/thinner-small.png" alt="" width="2576" height="2576" style="--render-width:2576;--render-bottom-gap:222"></span><span class="material-name">Разбавитель</span></button>
         </div>
       </div>
-    </section>
-    <section class="products-thinner" aria-labelledby="thinner-title">
-      <div class="wrap products-thinner-layout">
-        <figure class="products-thinner-image"><img src="../assets/neo-universal-thinner.webp" alt="Универсальный разбавитель «Неоэнамель», 0,9 кг" width="600" height="600" loading="lazy"></figure>
-        <div>
-          <h2 id="thinner-title">Универсальный разбавитель</h2>
-          <p>Для приготовления рабочей смеси базовой эмали «Неоэнамель».</p>
-          <p><a href="../assets/neoenamel-sgr-base-enamel.pdf">СГР на систему «Базовая эмаль + универсальный разбавитель» (PDF)</a></p>
-          <div class="products-thinner-purchase">
-            <fieldset class="shade-product-sizes products-thinner-picker">
-              <legend>Фасовка</legend>
-              <label><input type="radio" name="thinner-size" value="1"><span>0,45 кг</span></label>
-              <label><input type="radio" name="thinner-size" value="2" checked><span>0,9 кг</span></label>
-              <label><input type="radio" name="thinner-size" value="3"><span>2,5 кг</span></label>
-            </fieldset>
-            <div class="products-thinner-buy">
-              <h3>Где купить</h3>
-              <div class="products-thinner-stores" data-size="1">
-                  <p class="products-thinner-selected">Разбавитель · 0,45 кг</p>
-                  <a href="https://www.ozon.ru/product/2035667231/" aria-label="Ozon, разбавитель 0,45 кг"><img src="../assets/marketplaces/ozon.svg" alt="Ozon" loading="lazy"></a>
-                  <a href="https://www.wildberries.ru/catalog/504077759/detail.aspx" aria-label="Wildberries, разбавитель 0,45 кг"><img src="../assets/marketplaces/wildberries.svg" alt="Wildberries" loading="lazy"></a>
-                  <a href="https://market.yandex.ru/card/slug/4709173430?businessId=216469173" aria-label="Яндекс Маркет, разбавитель 0,45 кг"><img src="../assets/marketplaces/yandex-market.svg" alt="Яндекс Маркет" loading="lazy"></a>
-                </div>
-              <div class="products-thinner-stores" data-size="2">
-                  <p class="products-thinner-selected">Разбавитель · 0,9 кг</p>
-                  <a href="https://www.ozon.ru/product/2035667163/" aria-label="Ozon, разбавитель 0,9 кг"><img src="../assets/marketplaces/ozon.svg" alt="Ozon" loading="lazy"></a>
-                  <a href="https://www.wildberries.ru/catalog/504077760/detail.aspx" aria-label="Wildberries, разбавитель 0,9 кг"><img src="../assets/marketplaces/wildberries.svg" alt="Wildberries" loading="lazy"></a>
-                  <a href="https://market.yandex.ru/card/slug/4709175324?businessId=216469173" aria-label="Яндекс Маркет, разбавитель 0,9 кг"><img src="../assets/marketplaces/yandex-market.svg" alt="Яндекс Маркет" loading="lazy"></a>
-                </div>
-              <div class="products-thinner-stores" data-size="3">
-                  <p class="products-thinner-selected">Разбавитель · 2,5 кг</p>
-                  <a href="https://www.ozon.ru/product/2035667087/" aria-label="Ozon, разбавитель 2,5 кг"><img src="../assets/marketplaces/ozon.svg" alt="Ozon" loading="lazy"></a>
-                  <a href="https://www.wildberries.ru/catalog/504077761/detail.aspx" aria-label="Wildberries, разбавитель 2,5 кг"><img src="../assets/marketplaces/wildberries.svg" alt="Wildberries" loading="lazy"></a>
-                  <a href="https://market.yandex.ru/card/slug/4709175323?businessId=216469173" aria-label="Яндекс Маркет, разбавитель 2,5 кг"><img src="../assets/marketplaces/yandex-market.svg" alt="Яндекс Маркет" loading="lazy"></a>
-                </div>
-            </div>
-          </div>
-        </div>
+      <div class="system-visual">
+        <svg class="layer-art" viewBox="0 0 660 510" preserveAspectRatio="none" aria-label="Изогнутая поверхность кузова, базовая эмаль и прозрачный лак над ней" role="group">
+          <defs>
+            <linearGradient id="neo-body" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#aab0b2"/><stop offset=".28" stop-color="#eef0ed"/><stop offset=".51" stop-color="#b8bcb9"/><stop offset=".74" stop-color="#7b8588"/><stop offset="1" stop-color="#c5cccc"/></linearGradient>
+            <linearGradient id="neo-body-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7b8587"/><stop offset="1" stop-color="#40494f"/></linearGradient>
+            <linearGradient id="neo-paint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9ec77"/><stop offset=".2" stop-color="#ecf69f"/><stop offset=".42" stop-color="#a9c32d"/><stop offset=".66" stop-color="#5a7511"/><stop offset=".82" stop-color="#b5cf34"/><stop offset="1" stop-color="#d8e676"/></linearGradient>
+            <linearGradient id="neo-clear" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e9f2f7" stop-opacity=".66"/><stop offset=".28" stop-color="#fff" stop-opacity=".94"/><stop offset=".5" stop-color="#c5dae2" stop-opacity=".38"/><stop offset=".76" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#bccdd3" stop-opacity=".58"/></linearGradient>
+            <filter id="neo-panel-shadow" x="-30%" y="-40%" width="160%" height="190%"><feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#3c4953" flood-opacity=".14"/></filter>
+            <filter id="neo-active-shadow" x="-30%" y="-40%" width="160%" height="190%"><feDropShadow dx="0" dy="11" stdDeviation="11" flood-color="#6f840a" flood-opacity=".25"/></filter>
+            <pattern id="neo-spark" width="13" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".55" fill="#f4f8d1" opacity=".42"/><circle cx="10" cy="13" r=".4" fill="#4b6611" opacity=".28"/></pattern>
+          </defs>
+          <ellipse cx="285" cy="460" rx="218" ry="25" fill="#e3e7e8" opacity=".55"/>
+          <g fill="none" stroke="#b5bdc0" stroke-width="1" stroke-dasharray="3 6" aria-hidden="true"><path d="M80 138V375M422 90V328"/></g>
+          <a href="#curved-component-detail" data-layer="surface" aria-label="Подготовленная поверхность" class="is-active">
+            <g class="layer-shape" filter="url(#neo-panel-shadow)">
+              <path d="M62 374C151 322 305 305 419 331L491 402C361 377 212 405 129 454L129 464C215 415 362 388 491 413L491 402C360 377 212 405 129 454Z" fill="url(#neo-body-edge)"/>
+              <path d="M62 374C151 322 305 305 419 331L491 402C361 377 212 405 129 454Z" fill="url(#neo-body)" stroke="#929c9f" stroke-width=".9"/>
+              <path d="M91 380C190 333 316 323 422 346" fill="none" stroke="#f7f8f4" stroke-width="3" opacity=".58"/>
+              <path d="M125 440C223 390 365 373 473 397" fill="none" stroke="#626e74" stroke-width=".7" opacity=".6"/>
+            </g>
+          </a>
+          <a href="#curved-component-detail" data-layer="base" aria-label="Слой базовой эмали">
+            <g class="layer-shape" filter="url(#neo-panel-shadow)">
+              <path d="M62 242C151 190 305 173 419 199L491 270C361 245 212 273 129 322L129 327C216 279 362 250 491 276L491 270C361 245 212 273 129 322Z" fill="#587112"/>
+              <path d="M62 242C151 190 305 173 419 199L491 270C361 245 212 273 129 322Z" fill="url(#neo-paint)" stroke="#90a72a" stroke-width=".8"/>
+              <path d="M62 242C151 190 305 173 419 199L491 270C361 245 212 273 129 322Z" fill="url(#neo-spark)"/>
+              <path d="M89 244C181 201 306 190 417 214" fill="none" stroke="#f4f9be" stroke-width="3" opacity=".72"/>
+            </g>
+          </a>
+          <a href="#curved-component-detail" data-layer="clear" aria-label="Слой прозрачного лака">
+            <g class="layer-shape" filter="url(#neo-panel-shadow)">
+              <path d="M62 111C151 59 305 42 419 68L491 139C361 114 212 142 129 191L129 195C216 147 362 119 491 144L491 139C361 114 212 142 129 191Z" fill="#a8bec7" opacity=".65"/>
+              <path d="M62 111C151 59 305 42 419 68L491 139C361 114 212 142 129 191Z" fill="url(#neo-clear)" stroke="#aebfc6" stroke-width="1.2"/>
+              <path d="M81 113C177 67 302 58 414 81" fill="none" stroke="#fff" stroke-width="5" opacity=".95"/>
+              <path d="M111 128C207 84 331 79 430 98" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/>
+            </g>
+          </a>
+          <g fill="none" stroke="#9aa5aa" stroke-width="1" aria-hidden="true"><path d="M458 121H512M454 252H512M454 407H512"/></g>
+        </svg>
+        <button type="button" class="layer-label label-clear" data-component="clear" aria-pressed="false" aria-controls="curved-component-detail">Лак<small>Защита, блеск и глубина</small></button>
+        <button type="button" class="layer-label label-base" data-component="base" aria-pressed="false" aria-controls="curved-component-detail">Эмаль<small>Цвет и декоративный эффект</small></button>
+        <button type="button" class="layer-label label-surface" data-component="surface" aria-pressed="true" aria-controls="curved-component-detail">Подготовленная поверхность<small>Загрунтованная деталь кузова</small></button>
       </div>
-    </section>
-    <section class="products-guide">
+      <svg class="system-connections" aria-hidden="true">
+        <defs><marker id="curved-connection-arrow" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L8 5 1 9" fill="none" stroke="#9aa5aa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <path data-connector="clear" fill="none" stroke="#9aa5aa" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#curved-connection-arrow)"/>
+        <path data-connector="base" fill="none" stroke="#9aa5aa" stroke-width="1.2" stroke-linejoin="round" marker-end="url(#curved-connection-arrow)"/>
+      </svg>
+    </div>
+    <div class="system-detail" id="curved-component-detail" aria-live="polite">
+      <div><span class="component-status" data-status hidden></span><h2 data-title>Подготовленная поверхность</h2><p data-description>Загрунтованная деталь кузова, подготовленная к нанесению эмали.</p></div>
+      <div><p data-connection>Шпатлёвка помогает выровнять дефекты поверхности и применяется при необходимости. Грунт образует основание для эмали.</p><p class="component-note" data-facts>Перед окраской поверхность шлифуют, очищают и обезжиривают.</p><dl class="component-packaging" data-packaging-group hidden><dt>Фасовка:</dt><dd data-packaging>0,9 кг и 2,7 кг</dd></dl><div class="component-next"><a class="purchase-action" data-link href="../how-to-paint/">Как подготовить и окрасить</a><a href="../colors/" data-colors hidden>Выбрать цвет</a></div></div>
+    </div>
+  </section>
+  <script>
+    (()=>{
+      const root=document.getElementById('curved-system');
+      const items={
+        product:{
+          base:{title:'Базовая эмаль NeoEnamele',description:'Для локального ремонта и полной окраски кузова.',connection:'Формирует цвет и декоративный эффект покрытия. Высокая укрывистость помогает перекрыть цвет основания; покрытие получается ровным, с прочным сцеплением с поверхностью.',packaging:'0,9 кг и 2,7 кг',link:'enamel.html',action:'Подробнее об эмали',layer:'base'},
+          // Источник описания: Renders/Лак HS 2К акриловый 900.png, «Назначение», «Применение».
+          clear:{title:'Акриловый лак NeoEnamele',description:'Для прозрачного финишного покрытия поверх базовой эмали.',connection:'Позволяет получить покрытие нужной толщины за 1,5–2 слоя. Обеспечивает высокую стойкость к царапинам и защиту от внешнего воздействия.',packaging:'0,9 кг',status:'Скоро',link:'clear-coat.html',action:'Подробнее о лаке',layer:'clear'},
+          thinner:{title:'Универсальный разбавитель NeoEnamele',description:'Для приготовления рабочих смесей базовой эмали и акрилового лака.',connection:'Доводит эмаль и лак до нужной для нанесения вязкости.',packaging:'0,45 кг, 0,9 кг и 2,5 кг',link:'thinner.html',action:'Подробнее о разбавителе',layer:'base'},
+          // Источник назначения: Renders/Отвердитель лака HS 2K 450.png, «Назначение».
+          hardener:{title:'Отвердитель для лака NeoEnamele',description:'Для акрилового лака HS 2K 2:1.',connection:'Обеспечивает отверждение лака и формирование защитного покрытия.',packaging:'0,45 кг',status:'Скоро',link:'hardener.html',action:'Подробнее об отвердителе',layer:'clear'}
+        },
+        layer:{
+          base:{title:'Слой эмали',description:'Рабочую смесь готовят из базовой эмали и разбавителя.',connection:'Эмаль задаёт цвет и декоративный эффект. Разбавитель помогает довести смесь до рабочей вязкости перед нанесением.',link:'../how-to-paint/',action:'Как приготовить и нанести',layer:'base'},
+          clear:{title:'Слой лака',description:'Рабочую смесь готовят из акрилового лака и отвердителя.',connection:'После смешивания двух компонентов лак наносят поверх базовой эмали.',link:'../how-to-paint/',action:'Как приготовить и нанести',layer:'clear'},
+          surface:{title:'Подготовленная поверхность',description:'Загрунтованная деталь кузова, подготовленная к нанесению эмали.',connection:'Шпатлёвка помогает выровнять дефекты поверхности и применяется при необходимости. Грунт образует основание для эмали.',facts:'Перед окраской поверхность шлифуют, очищают и обезжиривают.',link:'../how-to-paint/',action:'Как подготовить и окрасить',layer:'surface'}
+        }
+      };
+      function select(kind,key){
+        const d=items[kind][key];
+        root.querySelector('[data-title]').textContent=d.title;
+        root.querySelector('[data-description]').textContent=d.description;
+        const connection=root.querySelector('[data-connection]');connection.textContent=d.connection||'';connection.hidden=!d.connection;
+        const facts=root.querySelector('[data-facts]');facts.textContent=d.facts||'';facts.hidden=!d.facts;
+        root.querySelector('[data-packaging]').textContent=d.packaging||'';
+        root.querySelector('[data-packaging-group]').hidden=!d.packaging;
+        const status=root.querySelector('[data-status]');status.textContent=d.status||'';status.hidden=!d.status;
+        const link=root.querySelector('[data-link]');link.href=d.link;link.textContent=d.action;
+        root.querySelector('[data-colors]').hidden=kind!=='product'||key!=='base';
+        root.querySelectorAll('[data-component]').forEach(b=>{
+          const buttonKind=b.classList.contains('material-button')?'product':'layer';
+          b.setAttribute('aria-pressed',String(buttonKind===kind&&b.dataset.component===key));
+        });
+        root.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('is-active',b.dataset.layer===d.layer));
+      }
+      root.querySelectorAll('[data-component]').forEach(b=>b.addEventListener('click',()=>select(b.classList.contains('material-button')?'product':'layer',b.dataset.component)));
+      root.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();select('layer',b.dataset.layer);}));
+      select('layer','surface');
+      const scene=root.querySelector('.system-scene');
+      const visual=root.querySelector('.system-visual');
+      const pairs=[...root.querySelectorAll('.material-pair')];
+      const connectors=root.querySelector('.system-connections');
+      function drawConnections(){
+        const s=scene.getBoundingClientRect();
+        const v=visual.getBoundingClientRect();
+        const stacked=getComputedStyle(scene).display==='flex';
+        connectors.setAttribute('viewBox',`0 0 ${s.width} ${s.height}`);
+        ['clear','base'].forEach((key,i)=>{
+          const p=pairs[i].getBoundingClientRect();
+          const tx=v.left-s.left+52*v.width/660;
+          const ty=v.top-s.top+(i===0?118:249)*v.height/510;
+          let d;
+          if(stacked){
+            const sx=p.left-s.left+p.width/2;
+            const sy=p.top-s.top-3;
+            const lane=i===0?7:19;
+            const turn=sy-(i===0?7:17);
+            d=`M${sx} ${sy}V${turn}H${lane}V${ty}H${tx}`;
+          }else{
+            const sx=p.right-s.left+2;
+            const sy=p.top-s.top+p.height/2;
+            const dx=tx-sx;
+            d=`M${sx} ${sy}C${sx+dx*.45} ${sy} ${sx+dx*.55} ${ty} ${tx} ${ty}`;
+          }
+          connectors.querySelector(`[data-connector="${key}"]`).setAttribute('d',d);
+        });
+      }
+      const connectionObserver=new ResizeObserver(drawConnections);
+      [scene,visual,...pairs].forEach(el=>connectionObserver.observe(el));
+      document.fonts.ready.then(drawConnections);
+      drawConnections();
+    })();
+  </script>
+<section class="products-guide">
       <div class="wrap products-guide-layout">
         <div class="products-guide-copy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -120,7 +272,7 @@
         <a class="purchase-action" href="../how-to-paint/">Открыть инструкцию</a>
       </div>
     </section>
-  </main>
+</main>
   <footer class="site-footer">
     <div class="wrap site-footer-layout">
       <div class="site-footer-top">

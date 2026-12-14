@@ -6,8 +6,8 @@
   <title>Оттенок эмали — Неоэнамель</title>
   <link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=handoff-polish">
-  <script src="product.js?v=handoff-audit" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=neo-release-20261214">
+  <script src="product.js?v=neo-release-20261214" defer></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -36,34 +36,36 @@
       <nav class="paint-guide-breadcrumb" aria-label="Путь к странице" id="product-breadcrumb">
         <a href="../">Главная</a><span aria-hidden="true">/</span><a href="./">Цвета</a>
       </nav>
-      <p id="product-status" role="status">Загружаем данные оттенка…</p>
-      <noscript><p>Для просмотра карточки оттенка включите JavaScript.</p></noscript>
+      <p id="product-status" role="status">Загружаем данные цвета…</p>
+      <noscript><p>Для просмотра карточки цвета включите JavaScript.</p></noscript>
       <article id="shade-product-content" hidden>
         <div class="shade-product-grid">
           <figure class="shade-product-photo">
-            <a id="product-image-link" target="_blank" rel="noopener" aria-label="Открыть изображение целиком"><img id="product-image" width="600" height="800" alt=""></a>
-            <figcaption>
-              <span id="product-image-caption" hidden>Фото упаковки</span>
-              <a id="product-full-image" target="_blank" rel="noopener" hidden>Открыть изображение в полном размере</a>
-            </figcaption>
+            <button id="product-image-link" class="shade-product-image-button" type="button" aria-label="Увеличить изображение" aria-haspopup="dialog" aria-controls="product-image-viewer">
+              <img id="product-image" width="600" height="800" alt="">
+              <span class="shade-product-zoom-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+            </button>
+            <figcaption id="product-image-caption" hidden>Фото упаковки</figcaption>
+            <p id="product-color-note" class="shade-product-color-note">Цвет на экране может отличаться от цвета покрытия. Перед окраской сделайте пробный выкрас и сравните с кузовом.</p>
           </figure>
           <div class="shade-product-copy">
-            <p class="shade-product-label">Базовая автоэмаль «Неоэнамель»</p>
+            <p class="shade-product-label">Базовая автоэмаль NeoEnamele</p>
             <h1 id="product-title"></h1>
-            <p class="shade-product-lead">Базовая эмаль для локального ремонта и полной окраски кузова.</p>
+            <p class="shade-product-lead">Для локального ремонта и полной окраски кузова.</p>
+            <p class="shade-product-lead" id="product-coating-note">Поверх эмали наносят прозрачный двухкомпонентный акриловый лак.</p>
             <div class="shade-product-selection">
               <div class="shade-product-selection-heading">
-                <strong>Выбранный оттенок</strong>
+                <strong id="product-sizes-title">Выберите фасовку</strong>
                 <a id="product-palette-link" href="./">Выбрать другой цвет</a>
               </div>
-              <fieldset class="shade-product-sizes" id="product-sizes"><legend>Фасовка</legend></fieldset>
+              <fieldset class="shade-product-sizes" id="product-sizes" aria-labelledby="product-sizes-title"></fieldset>
               <dl class="shade-product-identity">
-                <div id="product-code-line" hidden><dt>Код оттенка</dt><dd id="product-code"></dd></div>
+                <div id="product-code-line" hidden><dt>Код цвета</dt><dd id="product-code"></dd></div>
                 <div><dt>Артикул</dt><dd id="product-sku"></dd></div>
               </dl>
             </div>
             <section class="shade-product-buy" id="purchase" aria-labelledby="product-buy-title">
-              <h2 id="product-buy-title">Купить этот оттенок</h2>
+              <h2 id="product-buy-title">Купить эмаль</h2>
               <div class="shade-product-stores" id="product-direct-stores">
                 <a data-shop="ozon" href="https://www.ozon.ru/seller/neoenamele-glosaniko/brand/neoenamele-101873839/"><img src="../assets/marketplaces/ozon.svg" alt="Ozon" width="485" height="106"><span>Открыть витрину</span></a>
                 <a data-shop="wildberries" href="https://www.wildberries.ru/seller/250030123?sort=popular&amp;page=1&amp;fbrand=312209558"><img src="../assets/marketplaces/wildberries.svg" alt="Wildberries" width="1001" height="155"><span>Открыть витрину</span></a>
@@ -71,10 +73,10 @@
               </div>
               <p class="shade-product-store-note" id="product-no-direct" role="status" hidden>Для выбранной фасовки нет прямых ссылок на товар.</p>
               <div class="shade-product-store-fallback" id="product-store-fallback" hidden>
-                <p id="product-store-note">Витрины «Неоэнамели»</p>
+                <p id="product-store-note">Витрины NeoEnamele</p>
                 <div class="shade-product-stores" id="product-fallback-stores"></div>
               </div>
-              <a class="shade-product-text-link" href="#dealers">Купить у дилера</a>
+              <a class="shade-product-text-link" href="../where-to-buy/#dealers">Купить у дилера</a>
             </section>
           </div>
         </div>
@@ -84,43 +86,44 @@
         <section class="shade-product-section shade-product-overview" id="description">
           <div>
             <h2>О продукте</h2>
-            <p>Базовая эмаль «Неоэнамель» формирует цвет покрытия на подготовленных металлических и пластиковых деталях кузова. Поверх базы наносят прозрачный двухкомпонентный акриловый лак.</p>
+            <p>Базовая эмаль NeoEnamele формирует цвет покрытия на подготовленных металлических и пластиковых деталях кузова.</p>
+            <p>Высокая укрывистость помогает перекрыть цвет основания. Покрытие получается ровным, с высокой адгезией — прочным сцеплением с поверхностью.</p>
           </div>
-          <ul class="shade-product-points">
-            <li><strong>Назначение</strong><span>Локальный ремонт и полная окраска кузова</span></li>
-            <li><strong>Система покрытия</strong><span>Базовая эмаль и прозрачный акриловый лак</span></li>
-            <li><strong>Проверка цвета</strong><span>Перед окраской сравните пробный выкрас с эталоном</span></li>
-          </ul>
         </section>
         <section class="shade-product-section" id="specs">
           <h2 id="product-specs-title">Характеристики</h2>
           <table class="shade-product-specs" aria-labelledby="product-specs-title">
             <tbody>
-              <tr><th scope="row">Марка автомобиля</th><td id="product-make"></td></tr>
-              <tr><th scope="row">Фасовка</th><td id="product-weight"></td></tr>
+              <tr id="product-spec-type"><th scope="row">Тип материала</th><td>Базовая однокомпонентная автоэмаль</td></tr>
+              <tr id="product-spec-composition"><th scope="row">Состав</th><td>Полимерное связующее, пигменты, органические растворители, функциональные добавки</td></tr>
+              <tr id="product-spec-size"><th scope="row">Фасовка</th><td id="product-weight"></td></tr>
+              <tr id="product-spec-initial-viscosity"><th scope="row">Исходная вязкость</th><td>55–65 с при 20 °C, ВЗ-4 / DIN 4</td></tr>
+              <tr id="product-spec-thinning"><th scope="row">Разбавление</th><td>40–60% универсального разбавителя NeoEnamele или специализированного разбавителя для базовых эмалей</td></tr>
+              <tr id="product-spec-working-viscosity"><th scope="row">Рабочая вязкость</th><td>16–18 с при 20 °C, ВЗ-4 / DIN 4</td></tr>
+              <tr id="product-spec-consumption"><th scope="row">Расход</th><td>До 6 м²/кг</td></tr>
+              <tr id="product-spec-layers"><th scope="row">Количество слоёв и толщина базы</th><td>2–3 слоя; 15–25 мкм</td></tr>
+              <tr id="product-spec-flash-off"><th scope="row">Выдержки между слоями и перед лаком</th><td>10–15 минут между слоями; около 20 минут перед нанесением лака — при 20 °C и влажности не выше 70%</td></tr>
+              <tr id="product-spec-storage"><th scope="row">Срок хранения</th><td>36 месяцев в закрытой заводской таре</td></tr>
+              <tr id="product-spec-manufacturer"><th scope="row">Производитель</th><td>ООО «Прокрасим»</td></tr>
               <tr id="product-ean-line" hidden><th scope="row">Штрихкод</th><td id="product-ean"></td></tr>
-              <tr><th scope="row">Производитель</th><td>ООО «Прокрасим»</td></tr>
-              <tr><th scope="row">Тип материала</th><td>Базовая автоэмаль (компонент А)</td></tr>
-              <tr><th scope="row">Исходная вязкость</th><td>55–65 с при 20 °C, ВЗ-4 / DIN 4</td></tr>
-              <tr><th scope="row">Расход по техописанию</th><td>До 6 м²/кг</td></tr>
-              <tr><th scope="row">Срок хранения</th><td>36 месяцев в закрытой заводской таре</td></tr>
             </tbody>
           </table>
         </section>
         <section class="shade-product-section" id="application">
           <h2>Применение</h2>
-          <ol class="shade-product-steps">
+          <ol class="shade-product-steps shade-product-steps--four">
             <li><span class="shade-step-number" aria-hidden="true">01</span><strong>Подготовьте поверхность</strong><span>Отшлифуйте, очистите и обезжирьте детали.</span></li>
-            <li><span class="shade-step-number" aria-hidden="true">02</span><strong>Приготовьте смесь</strong><span>Перемешайте эмаль и добавьте разбавитель для базовых эмалей до рабочей вязкости.</span></li>
-            <li><span class="shade-step-number" aria-hidden="true">03</span><strong>Нанесите эмаль и лак</strong><span>Нанесите базу с межслойной выдержкой, затем перекройте прозрачным лаком.</span></li>
+            <li><span class="shade-step-number" aria-hidden="true">02</span><strong>Приготовьте смесь</strong><span>Перемешайте эмаль. Добавьте 40–60% универсального разбавителя NeoEnamele или специализированного разбавителя для базовых эмалей. Рабочая вязкость — 16–18 с при 20 °C (ВЗ-4 / DIN 4).</span></li>
+            <li><span class="shade-step-number" aria-hidden="true">03</span><strong>Нанесите эмаль</strong><span>Первый слой — около 60% от полного, затем 1–2 полноценных слоя. При 20 °C и влажности не выше 70% выдерживайте 10–15 минут между слоями.</span></li>
+            <li><span class="shade-step-number" aria-hidden="true">04</span><strong>Выдержите и перекройте лаком</strong><span>При 20 °C и влажности не выше 70% выдержите около 20 минут перед нанесением лака. Затем перекройте эмаль прозрачным двухкомпонентным акриловым лаком.</span></li>
           </ol>
           <a class="shade-product-text-link" href="../how-to-paint/">Полная инструкция по окраске</a>
         </section>
         <section class="shade-product-section" id="components">
           <h2>Компоненты системы</h2>
           <ul class="shade-product-points shade-product-components">
-            <li><strong>Разбавитель</strong><span>Универсальный «Неоэнамель» или специализированный для базовых эмалей.</span></li>
-            <li><strong>Прозрачный акриловый лак</strong><span>Двухкомпонентное финишное покрытие, которое наносят поверх базы.</span></li>
+            <li><strong>Разбавитель</strong><span><a href="../products/thinner.html">Универсальный NeoEnamele</a> или специализированный для базовых эмалей. Фасовки разбавителя NeoEnamele: 0,45 кг, 0,9 кг и 2,5 кг.</span></li>
+            <li><strong>Прозрачный акриловый лак</strong><span>Двухкомпонентное финишное покрытие, которое наносят поверх базы. Лак NeoEnamele — <strong>Скоро</strong>.</span></li>
           </ul>
         </section>
         <section class="shade-product-section shade-product-document" id="documents">
@@ -128,13 +131,16 @@
             <h2>Техническая документация</h2>
             <p>Подготовка, параметры нанесения, хранение и безопасность.</p>
           </div>
-          <a class="paint-guide-source" href="../assets/neoenamel-pds.pdf">Техническое описание (TDS)</a>
-          <p><a href="../assets/neoenamel-sgr-base-enamel.pdf">СГР на систему «Базовая эмаль + универсальный разбавитель» (PDF)</a></p>
+          <div class="shade-product-document-links">
+            <a class="paint-guide-source" href="../assets/neoenamel-pds.pdf">Техническое описание (PDS)</a>
+            <a class="paint-guide-source" href="../assets/neoenamel-sgr-base-enamel.pdf">Свидетельство о государственной регистрации на систему «Базовая эмаль + универсальный разбавитель»</a>
+            <p class="shade-product-document-note">В свидетельстве базовая эмаль указана как компонент А, а универсальный разбавитель — как компонент Б.</p>
+          </div>
         </section>
         <section class="shade-product-section shade-product-dealers" id="dealers">
           <div>
             <h2>Дилеры в вашем регионе</h2>
-            <p>Выберите регион, чтобы увидеть контакты дилера.</p>
+            <p>Выбор региона и контакты дилеров — на странице «Где купить».</p>
           </div>
           <a class="purchase-action" href="../where-to-buy/#dealers">Найти дилера</a>
         </section>
@@ -171,5 +177,15 @@
     </div>
   </footer>
   <script src="../navigation.js?v=legal-pages" defer></script>
+  <dialog id="product-image-viewer" aria-labelledby="product-viewer-title">
+    <div class="product-viewer-heading">
+      <h2 id="product-viewer-title"></h2>
+      <div class="product-viewer-actions">
+        <button id="product-viewer-zoom" type="button" aria-label="Исходный размер" aria-pressed="false" title="Исходный размер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6"/><path class="product-viewer-zoom-plus" d="M10 7v6"/></svg></button>
+        <button id="product-viewer-close" type="button" aria-label="Закрыть изображение" autofocus>×</button>
+      </div>
+    </div>
+    <div class="product-viewer-stage"><img id="product-viewer-image" alt=""></div>
+  </dialog>
 </body>
 </html>

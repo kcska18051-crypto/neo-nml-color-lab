@@ -29,12 +29,8 @@ function showVariant(variant, shade) {
   const image = byId('product-image');
   image.classList.toggle('product-slide', Boolean(variant.image));
   image.src = '../assets/' + filename;
-  image.alt = (packagingOnly ? 'Упаковка базовой эмали «Неоэнамель»' : shade.name) + ', ' + variant.size;
-  const fullImage = byId('product-full-image');
-  fullImage.hidden = !variant.fullImage;
-  if (variant.fullImage) fullImage.href = '../assets/' + variant.fullImage;
-  else fullImage.removeAttribute('href');
-  byId('product-image-link').href = variant.fullImage ? fullImage.href : image.src;
+  image.alt = (packagingOnly ? 'Упаковка базовой эмали NeoEnamele' : shade.name) + ', ' + variant.size;
+  byId('product-image-link').dataset.fullImage = variant.fullImage ? '../assets/' + variant.fullImage : image.src;
   byId('product-image-caption').hidden = !packagingOnly;
 
   const direct = byId('product-direct-stores');
@@ -53,13 +49,50 @@ function showVariant(variant, shade) {
   }
 
   direct.hidden = directCount === 0;
-  byId('product-buy-title').textContent = directCount ? 'Купить этот оттенок' : 'Где искать эмаль';
+  byId('product-buy-title').textContent = 'Купить эмаль ' + variant.size;
   byId('product-no-direct').hidden = directCount > 0;
   byId('product-store-fallback').hidden = directCount === stores.length;
   byId('product-store-note').textContent = directCount
-    ? 'На этих площадках нет прямой ссылки для выбранной фасовки. Можно открыть витрины «Неоэнамели».'
-    : 'Можно открыть витрины «Неоэнамели».';
+    ? 'На этих площадках нет прямой ссылки для выбранной фасовки. Можно открыть витрины NeoEnamele.'
+    : 'Можно открыть витрины NeoEnamele.';
 
+}
+
+function bindProductImageViewer() {
+  const viewer = byId('product-image-viewer');
+  const opener = byId('product-image-link');
+  const preview = byId('product-image');
+  const image = byId('product-viewer-image');
+  const stage = viewer.querySelector('.product-viewer-stage');
+  const zoom = byId('product-viewer-zoom');
+
+  function setZoom(enabled) {
+    stage.classList.toggle('is-zoomed', enabled);
+    zoom.setAttribute('aria-pressed', String(enabled));
+    stage.scrollTop = 0;
+    stage.scrollLeft = 0;
+  }
+
+  opener.addEventListener('click', () => {
+    image.src = opener.dataset.fullImage;
+    image.alt = preview.alt;
+    byId('product-viewer-title').textContent = byId('product-title').textContent + ', ' + byId('product-weight').textContent;
+    setZoom(false);
+    viewer.showModal();
+    document.body.classList.add('product-viewer-open');
+  });
+  zoom.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
+  image.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
+  byId('product-viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target !== viewer) return;
+    const rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    document.body.classList.remove('product-viewer-open');
+    opener.focus({ preventScroll: true });
+  });
 }
 
 function bindProductNavigation() {
@@ -106,26 +139,17 @@ function bindProductNavigation() {
 function bindCompactProductHeading() {
   const narrowScreen = matchMedia('(max-width: 375px)');
   const title = byId('product-title');
-  const code = byId('product-code-line');
   const label = title.previousElementSibling;
   const copy = title.parentElement;
-  const identity = code.parentElement;
   const heading = document.createElement('div');
-  const codeDetails = document.createElement('dl');
   heading.className = 'shade-product-copy shade-product-compact-heading';
-  codeDetails.className = 'shade-product-identity';
 
   function positionHeading() {
     if (narrowScreen.matches) {
       heading.append(label, title);
-      if (!code.hidden) {
-        codeDetails.append(code);
-        heading.append(codeDetails);
-      }
       copy.previousElementSibling.before(heading);
     } else {
       copy.prepend(label, title);
-      identity.prepend(code);
       heading.remove();
     }
   }
@@ -143,11 +167,20 @@ function showProduct(make, shade) {
   addCrumb(make.name, palette);
   byId('product-palette-link').href = palette;
   addCrumb(shade.name);
-  byId('product-title').textContent = name;
-  byId('product-make').textContent = make.name;
+  const heading = byId('product-title');
+  const titleName = document.createElement('span');
+  titleName.className = 'shade-product-title-name';
+  titleName.textContent = name;
+  heading.replaceChildren(titleName);
+  if (code) {
+    const titleCode = document.createElement('span');
+    titleCode.className = 'shade-product-title-code';
+    titleCode.textContent = code[1];
+    heading.append(document.createTextNode(' '), titleCode);
+  }
   byId('product-code-line').hidden = !code;
   if (code) byId('product-code').textContent = code[1];
-  document.title = shade.name + ' — базовая эмаль «Неоэнамель»';
+  document.title = shade.name + ' — базовая эмаль NeoEnamele';
 
   const selected = shade.variants.find(item => item.sku === params.get('variant')) || shade.variants[0];
   for (const variant of shade.variants) {
@@ -172,6 +205,7 @@ function showProduct(make, shade) {
   byId('shade-product-content').hidden = false;
   bindCompactProductHeading();
   bindProductNavigation();
+  bindProductImageViewer();
 }
 
 async function loadProduct() {
@@ -183,7 +217,7 @@ async function loadProduct() {
     const sku = params.get('shade');
     const shade = make?.shades.find(item => item.variants.some(variant => variant.sku === sku));
     if (shade) showProduct(make, shade);
-    else status.textContent = 'Оттенок не найден. Выберите марку и оттенок в каталоге.';
+    else status.textContent = 'Цвет не найден. Выберите марку и цвет в каталоге.';
   } catch {
     status.textContent = 'Карточка не загрузилась. Попробуйте обновить страницу.';
   }

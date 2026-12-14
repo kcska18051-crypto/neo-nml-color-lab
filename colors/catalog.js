@@ -53,11 +53,18 @@ function bindPaletteScroll(nav) {
 
     // The header can still be compacting after the browser calculates an anchor offset.
     const line = Math.max(headerHeight + navHeight, nav.getBoundingClientRect().bottom) + 48;
-    const last = entries.at(-1);
+    const visible = entries.filter(({ section }) => !section.hidden);
+    if (anchor?.section.hidden) anchor = undefined;
+    if (!visible.length) {
+      active?.link.removeAttribute('aria-current');
+      active = undefined;
+      return;
+    }
+    const last = visible.at(-1);
     const reachedEnd = last.section.getBoundingClientRect().bottom <= window.innerHeight;
     const current = anchor || (reachedEnd
       ? last
-      : entries.findLast(({ section }) => section.getBoundingClientRect().top <= line) || entries[0]);
+      : visible.findLast(({ section }) => section.getBoundingClientRect().top <= line) || visible[0]);
     if (current === active) return;
 
     active?.link.removeAttribute('aria-current');
@@ -77,9 +84,10 @@ function bindPaletteScroll(nav) {
 
   function settleAnchor() {
     clearTimeout(settleTimer);
-    if (!anchor) return;
+    if (!anchor || anchor.section.hidden) return;
     settleTimer = setTimeout(() => {
       // Layout can shift as the header compacts and earlier cards finish loading.
+      if (!anchor || anchor.section.hidden) return;
       const section = anchor.section;
       const offset = parseFloat(getComputedStyle(section).scrollMarginTop);
       if (Math.abs(section.getBoundingClientRect().top - offset) > 1) {
@@ -90,7 +98,7 @@ function bindPaletteScroll(nav) {
   }
 
   function followAnchor() {
-    anchor = entries.find(({ link }) => link.hash === location.hash);
+    anchor = entries.find(({ link, section }) => link.hash === location.hash && !section.hidden);
     schedule();
     settleAnchor();
   }
@@ -124,6 +132,35 @@ function bindPaletteScroll(nav) {
   observer.observe(nav);
   followAnchor();
   update();
+  return { refresh: resumeScrollSpy };
+}
+
+function createPaletteSearch() {
+  const control = element('div', '', 'palette-search');
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('aria-hidden', 'true');
+  const circle = document.createElementNS(icon.namespaceURI, 'circle');
+  circle.setAttribute('cx', '10.5');
+  circle.setAttribute('cy', '10.5');
+  circle.setAttribute('r', '6.5');
+  const handle = document.createElementNS(icon.namespaceURI, 'path');
+  handle.setAttribute('d', 'M15.5 15.5 21 21');
+  icon.append(circle, handle);
+  const input = element('input');
+  input.type = 'search';
+  input.id = 'palette-search';
+  input.placeholder = 'Код или название цвета';
+  input.setAttribute('aria-label', 'Код или название цвета');
+  input.setAttribute('aria-controls', 'catalog-content');
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  const clear = element('button', '×', 'palette-search-clear');
+  clear.type = 'button';
+  clear.setAttribute('aria-label', 'Очистить поиск');
+  clear.hidden = true;
+  control.append(icon, input, clear);
+  return { control, input, clear };
 }
 
 function showShades(make) {
@@ -136,7 +173,7 @@ function showShades(make) {
   breadcrumb.append(separator, current);
   document.querySelector('#catalog-description').hidden = false;
   const count = document.querySelector('#catalog-count');
-  count.textContent = 'Оттенков в каталоге: ' + make.shades.length + '.';
+  count.textContent = 'Цветов в каталоге: ' + make.shades.length + '.';
   count.hidden = false;
 
   const brandCard = makes.querySelector(`.marque[href="?make=${CSS.escape(make.id)}"]`);
@@ -146,8 +183,21 @@ function showShades(make) {
     badge.hidden = false;
   }
 
-  content.append(element('h2', 'Оттенки эмали', 'palette-heading'));
-  document.title = make.name + ' — оттенки «Неоэнамель»';
+  const toolbar = element('div', '', 'palette-toolbar');
+  toolbar.append(element('h2', 'Цвета эмали', 'palette-heading'));
+  const search = make.shades.length > 10 ? createPaletteSearch() : null;
+  if (search) toolbar.append(search.control);
+  content.append(toolbar);
+  const searchStatus = search ? element('p', '', 'palette-search-status') : null;
+  if (searchStatus) {
+    searchStatus.id = 'palette-search-status';
+    searchStatus.setAttribute('role', 'status');
+    searchStatus.setAttribute('aria-atomic', 'true');
+    searchStatus.hidden = true;
+    search.input.setAttribute('aria-describedby', searchStatus.id);
+    content.append(searchStatus);
+  }
+  document.title = make.name + ' — цвета NeoEnamele';
 
   const groups = new Map();
   for (const shade of make.shades) {
@@ -159,6 +209,7 @@ function showShades(make) {
   const jumps = make.id === 'lada' ? createPaletteJumps([...groups.keys()]) : null;
   if (jumps) content.append(jumps);
 
+  const searchableGroups = [];
   for (const [index, [group, shades]] of [...groups.entries()].entries()) {
     const section = element('section', '', 'shade-group');
     if (group) {
@@ -166,12 +217,13 @@ function showShades(make) {
       section.append(element('h3', group));
     }
     const list = element('ul', '', 'shade-list palette-grid');
+    const cards = [];
     for (const shade of shades) {
       const row = element('li');
       const pack = shade.sizes.includes('0,9 кг') ? 'neo-base-enamel.webp' : 'neo-base-canister.webp';
       const photo = element('img', '', shade.image ? 'palette-image product-slide' : 'palette-image palette-image--pack');
       photo.src = '../assets/' + (shade.image || pack);
-      photo.alt = !shade.image || shade.imagePackagingOnly ? 'Упаковка базовой эмали «Неоэнамель»' : '';
+      photo.alt = !shade.image || shade.imagePackagingOnly ? 'Упаковка базовой эмали NeoEnamele' : '';
       photo.width = 600;
       photo.height = 800;
       photo.loading = 'lazy';
@@ -187,11 +239,55 @@ function showShades(make) {
       link.append(photo, copy);
       row.append(link);
       list.append(row);
+      cards.push({ row, name: shade.name });
     }
     section.append(list);
     content.append(section);
+    searchableGroups.push({ section, cards, jump: jumps?.children[index] });
   }
-  if (jumps) bindPaletteScroll(jumps);
+  const scroll = jumps ? bindPaletteScroll(jumps) : null;
+  if (search) {
+    const normalize = text => text.toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
+    function filter() {
+      const query = normalize(search.input.value);
+      const terms = query.split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const { section, cards, jump } of searchableGroups) {
+        let count = 0;
+        for (const { row, name } of cards) {
+          row.hidden = !terms.every(term => normalize(name).includes(term));
+          if (!row.hidden) count++;
+        }
+        section.hidden = count === 0;
+        if (jump) jump.hidden = section.hidden;
+        total += count;
+      }
+      if (jumps) jumps.hidden = total === 0;
+      search.clear.hidden = !search.input.value;
+      searchStatus.hidden = !query;
+      searchStatus.textContent = !query ? '' : total
+        ? 'Найдено цветов: ' + total + '.'
+        : 'Цвета не найдены. Попробуйте другой код или название.';
+      // Filtering must not keep scrolling towards a group that is now hidden.
+      if (location.hash && document.getElementById(location.hash.slice(1))?.hidden) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      scroll?.refresh();
+    }
+    search.input.addEventListener('input', filter);
+    search.input.addEventListener('search', filter);
+    search.clear.addEventListener('click', () => {
+      search.input.value = '';
+      filter();
+      search.input.focus();
+    });
+    search.input.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      search.input.value = '';
+      filter();
+    });
+  }
 
 }
 

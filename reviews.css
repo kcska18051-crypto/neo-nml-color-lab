@@ -1,0 +1,45 @@
+.reviews-grid { align-items: stretch; }
+.review-card { min-width: 0; }
+.review-card .review-product { margin: .65rem 0 0; font-size: .875rem; color: #52636d; }
+.review-quote { flex: 1; margin: 1.25rem 0 1.5rem; font-size: var(--text-body); line-height: 1.65; color: #344149; white-space: pre-line; overflow-wrap: anywhere; }
+.review-card .review-screenshot {
+  align-self: stretch;
+  width: 100%;
+  margin-top: auto;
+  padding: .75rem 1rem;
+  border: 1px solid #cbd4d9;
+  border-radius: .75rem;
+  background: #ffffff66;
+  color: #506500;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: zoom-in;
+}
+.review-card .review-screenshot:hover { background: #ffffffaa; }
+.review-screenshot:focus-visible, .review-viewer-close:focus-visible { outline: 3px solid #829a28; outline-offset: 3px; }
+.review-viewer-open { overflow: hidden; }
+#review-viewer {
+  width: min(58rem, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
+  max-height: 90svh;
+  margin: auto;
+  padding: 0 1.25rem 1.25rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d3dce0;
+  border-radius: 1.1rem;
+  background: #f5f7f8;
+  color: #273137;
+}
+#review-viewer::backdrop { background: #10191fdb; }
+.review-viewer-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; padding-block: 1rem; background: #f5f7f8; }
+.review-viewer-heading h2 { margin: 0; font-size: clamp(1rem, 2vw, 1.3rem); line-height: 1.3; }
+.review-viewer-close { display: grid; place-items: center; flex: 0 0 auto; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid #cbd4d9; border-radius: .6rem; background: #e2e8eb; color: inherit; font: inherit; font-size: 1.75rem; cursor: pointer; }
+.review-viewer-image { display: block; width: 100%; height: auto; margin: 0 auto; background: #fff; }
+@media (max-width: 44rem) {
+  .reviews-grid { grid-template-columns: 1fr; }
+  #review-viewer { padding-inline: .8rem; padding-bottom: .8rem; }
+}
