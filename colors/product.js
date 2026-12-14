@@ -24,13 +24,15 @@ function showVariant(variant, shade) {
   byId('product-ean').textContent = variant.ean;
   byId('product-ean-line').hidden = !variant.ean;
 
-  const packagingOnly = !variant.image || variant.imagePackagingOnly;
-  const filename = variant.image || (variant.size === '0,9 кг' ? 'neo-base-enamel.webp' : 'neo-base-canister.webp');
+  const surfaceTrial = params.get('make') === 'volkswagen' && shade.variants.some(item => item.sku === 'BCNEO1033');
+  const packagingOnly = !surfaceTrial && (!variant.image || variant.imagePackagingOnly);
+  const filename = surfaceTrial ? 'palette/lc9x-surface-trial.png' : variant.image || (variant.size === '0,9 кг' ? 'neo-base-enamel.webp' : 'neo-base-canister.webp');
   const image = byId('product-image');
-  image.classList.toggle('product-slide', Boolean(variant.image));
+  image.classList.toggle('product-slide', !surfaceTrial && Boolean(variant.image));
+  image.classList.toggle('product-surface-trial', surfaceTrial);
   image.src = '../assets/' + filename;
   image.alt = (packagingOnly ? 'Упаковка базовой эмали NeoEnamele' : shade.name) + ', ' + variant.size;
-  byId('product-image-link').dataset.fullImage = variant.fullImage ? '../assets/' + variant.fullImage : image.src;
+  byId('product-image-link').dataset.fullImage = !surfaceTrial && variant.fullImage ? '../assets/' + variant.fullImage : image.src;
   byId('product-image-caption').hidden = !packagingOnly;
 
   const direct = byId('product-direct-stores');

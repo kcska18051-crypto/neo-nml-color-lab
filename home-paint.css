@@ -1,0 +1,33 @@
+#guide.home-paint-preview{background:radial-gradient(ellipse at 0 0,#eef2e3,transparent 55%),#f4f6f7;scroll-margin-top:6rem}
+.home-paint-layout{padding-block:var(--section-space)}
+.home-paint-heading{margin-bottom:1.6rem}
+.home-paint-heading h2{margin:0;font:var(--title-section);letter-spacing:-.035em;transform:skewX(-5deg);transform-origin:left}
+.home-paint-heading h2:after{content:'';display:block;width:5.1rem;height:3px;margin-top:.72rem;background:var(--brand-line)}
+.home-paint-heading>p{font-size:1.15rem;line-height:1.5;color:#43525b;margin:.9rem 0 0}
+.home-paint-row+.home-paint-row{margin-top:1.65rem}
+.home-paint-row-title{margin:0 0 .75rem;color:#51606a;font:650 .85rem/1.4 Manrope,sans-serif;letter-spacing:.025em}
+.home-paint-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.home-paint-card{background:#fff;border:1px solid #ced7dc;border-radius:12px;padding:22px 20px 24px;min-width:0}
+.home-paint-card-meta{display:flex;align-items:center;justify-content:flex-start;gap:14px;margin-bottom:16px}
+.home-paint-card-meta svg{width:50px;height:50px;color:#61717a}
+.home-paint-icon-accent{stroke:#91aa0c;stroke-width:2.2}
+.home-paint-card h3{font:750 clamp(1.1rem,1.5vw,1.35rem)/1.25 'Exo 2',sans-serif;margin:0 0 12px;color:#222d34;letter-spacing:-.015em}
+.home-paint-card>p{font-size:.94rem;line-height:1.6;color:#43525b;margin:0}
+.home-paint-card--accent{background:linear-gradient(145deg,#35434b,#252f36);border-color:#46575f}
+.home-paint-card--accent h3{color:#fff}
+.home-paint-card--accent>p{color:#e0e8ec}
+.home-paint-card--accent svg{color:#e0e8ec}
+.home-paint-card--accent .home-paint-icon-accent{stroke:#c4df46}
+.home-paint-next{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:1.7rem}
+.home-paint-next>p{max-width:64ch;font-size:.94rem;line-height:1.5;color:#51606a;margin:0}
+.home-paint-next .purchase-action{flex-shrink:0}
+@media(max-width:1050px){.home-paint-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.home-paint-card h3{font-size:1.3rem}.home-paint-next{align-items:flex-start;flex-direction:column}}
+@media(max-width:540px){.home-paint-cards{grid-template-columns:1fr;gap:12px}.home-paint-card{padding:20px}.home-paint-card-meta{margin-bottom:14px}.home-paint-heading>p{font-size:1rem}.home-paint-card-meta svg{width:44px;height:44px}.home-paint-next .purchase-action{font-size:.85rem}}
+
+.home-paint-heading h2{font:750 clamp(2rem,3.2vw,3rem)/1.12 'Exo 2',sans-serif}
+.home-paint-copy{font-size:.94rem;line-height:1.6;color:#43525b}
+.home-paint-copy p{margin:0}
+.home-paint-copy p+p{margin-top:.7rem}
+.home-paint-copy strong{font-weight:750;color:#26363f}
+.home-paint-card--accent .home-paint-copy{color:#e0e8ec}
+.home-paint-card--accent .home-paint-copy strong{color:#fff}

@@ -1,0 +1,15 @@
+.paint-guide-heading{align-items:flex-start}
+.paint-guide-heading>div{flex:1 1 40rem}
+.paint-guide-heading .paint-guide-start{font-size:.95rem;line-height:1.5;color:#5c6870;max-width:85ch}
+.paint-guide-jumps{display:flex;flex-wrap:wrap;gap:.7rem 1.8rem;padding:1rem 0;border-block:1px solid #c9d3d8;margin:0 0 1.8rem}
+.paint-guide-jumps a{color:#40580b;font-weight:700;text-underline-offset:4px}
+.paint-guide-section{scroll-margin-top:7rem;margin-bottom:2.5rem}
+.paint-guide-section>h2{font:750 clamp(1.6rem,2.5vw,2.1rem)/1.2 'Exo 2',sans-serif;margin:0 0 1rem}
+.paint-guide-section-lead{margin:0 0 1.3rem;color:#3b474e;max-width:85ch}
+.paint-parameter-label{display:block;font-size:.8rem;font-weight:700;color:#61707a;margin-bottom:.18rem}
+.paint-step p{max-width:none}
+.paint-step p+p{margin-top:.9rem}
+.paint-steps-lacquer{grid-template-columns:repeat(3,minmax(0,1fr))}
+#safety,#documents{scroll-margin-top:7rem}
+@media(max-width:1000px){.paint-steps-lacquer{grid-template-columns:repeat(2,minmax(0,1fr))}.paint-steps-lacquer>li:last-child{grid-column:1/-1}}
+@media(max-width:42rem){.paint-steps-lacquer{grid-template-columns:1fr}.paint-guide-heading .paint-guide-start{font-size:.9rem}.paint-guide-heading>div{flex:auto}.paint-guide-jumps{gap:.7rem 1.4rem}.paint-guide-section{margin-bottom:2rem}}
