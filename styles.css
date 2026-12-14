@@ -3165,4 +3165,8 @@ html:has(.shade-product) {
 .partner-reference h2 { margin-bottom: 1.35rem; }
 .partner-reference-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 
-.site-footer-top--without-tagline { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 35rem) {
+  .site-footer-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .site-footer-top .site-footer-back-top { grid-column: 2; grid-row: 1; }
+  .site-footer-tagline { grid-column: 1 / -1; grid-row: 2; }
+}
