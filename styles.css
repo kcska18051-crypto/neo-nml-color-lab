@@ -3162,7 +3162,8 @@ html:has(.shade-product) {
 .dealer-directory a:focus-visible, .shade-list a:focus-visible, .marque:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .shade-list a:focus-visible .palette-image { filter: brightness(1.08); }
 .partner-reference { padding-block: clamp(1.5rem, 4vw, 3.5rem); }
-.partner-reference h2 { margin-bottom: 1.35rem; }
+.partner-reference h2 { font: var(--title-section); margin-bottom: 1.35rem; }
+.partner-reference h3 { font: var(--title-card); margin: 0 0 .75rem; overflow-wrap: anywhere; }
 .partner-reference-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 
 @media (max-width: 35rem) {

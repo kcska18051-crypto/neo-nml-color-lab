@@ -35,11 +35,14 @@ async function run() {
           await toggle.click();
         }
         if (name === 'home') {
-          for (const label of ['Выбрать марку авто', 'Выбрать оттенок']) {
-            const icon = page.getByRole('link', { name: label, exact: true }).locator('svg[aria-hidden=true]');
-            assert.ok(await icon.isVisible(), label);
-            assert.equal(await icon.locator('path').count(), 1);
-          }
+          const chooseMake = page.getByRole('link', { name: 'Выбрать марку авто', exact: true });
+          assert.equal(await chooseMake.getAttribute('href'), '#colors');
+          const icon = chooseMake.locator('svg[aria-hidden=true]');
+          assert.ok(await icon.isVisible());
+          assert.equal(await icon.locator('path').count(), 1);
+          const catalogue = page.getByRole('link', { name: 'Каталог цветов', exact: true });
+          assert.ok(await catalogue.isVisible());
+          assert.equal(await catalogue.getAttribute('href'), 'colors/');
         }
         if (name === 'reviews') {
           const ratings = page.getByRole('img', { name: '5 из 5', exact: true });

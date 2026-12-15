@@ -235,7 +235,7 @@ function showShades(make) {
       if (code) copy.append(element('span', code[1], 'palette-card-code'));
       const name = code ? shade.name.replace(' ' + code[0], '') : shade.name;
       copy.append(element('strong', name), element('small', shade.sizes.join(' · '), 'palette-card-sizes'));
-      if (!shade.image || shade.imagePackagingOnly) copy.append(element('small', 'Фото упаковки'));
+      if (!surface && (!shade.image || shade.imagePackagingOnly)) copy.append(element('small', 'Фото упаковки'));
       const link = element('a', '', 'palette-product-link');
       link.href = 'product.html?' + new URLSearchParams({ make: make.id, shade: shade.variants[0].sku });
       link.append(photo, copy);
@@ -297,7 +297,7 @@ async function loadCatalog() {
   makes.hidden = true;
   shades.hidden = false;
   try {
-    const response = await fetch('assortment.json?v=surface-samples');
+    const response = await fetch('assortment.json?v=palette-copy-2');
     if (!response.ok) throw new Error('Catalog data unavailable');
     const catalog = await response.json();
     const make = catalog.find(entry => entry.id === makeId);
