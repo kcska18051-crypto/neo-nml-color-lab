@@ -38,7 +38,7 @@
     #curved-system h1{margin:14px 0 16px}
     #curved-system .system-lead{font-size:1rem;line-height:1.5;max-width:78em;margin:0}
     #curved-system .system-hint{color:#656b70;margin:12px 0 0;font-size:.9rem}
-    #curved-system .system-scene{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1120px;margin:20px auto 8px;align-items:stretch}
+    #curved-system .system-scene{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);margin:20px auto 8px;align-items:stretch}
     #curved-system .system-connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
     #curved-system .system-materials{display:grid;grid-template-rows:1fr 1fr;align-content:center;padding:20px 0 80px;gap:8px}
     #curved-system .material-pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px;position:relative}
@@ -49,16 +49,15 @@
     #curved-system .material-image{height:112px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:7px}
     #curved-system .material-button img{width:calc(var(--render-width) * var(--render-scale));height:auto;max-width:none;display:block;flex-shrink:0;transform:translateY(calc(var(--render-bottom-gap) * var(--render-scale)))}
     #curved-system .material-name{display:block;font-weight:650;font-size:.86rem}
-    #curved-system .system-visual{position:relative;aspect-ratio:660/470;max-height:470px;min-width:0}
+    #curved-system .system-visual{position:relative;min-width:0}
     #curved-system .layer-art{width:100%;height:100%;display:block;overflow:visible}
     #curved-system .layer-art .layer-shape{transition:filter 180ms ease,opacity 180ms ease}
     #curved-system .layer-art a:hover .layer-shape,#curved-system .layer-art a.is-active .layer-shape{filter:url(#neo-active-shadow)}
     #curved-system .layer-art a{cursor:pointer}
     #curved-system .layer-art a:focus-visible{outline:2px solid #6c8707;outline-offset:5px}
-    #curved-system .layer-label{position:absolute;left:78%;right:0;text-align:left;padding:6px 0 6px 12px;background:transparent;border:0;color:var(--ink);font:inherit;font-size:.96rem;cursor:pointer;border-left:2px solid transparent;line-height:1.3}
+    #curved-system .layer-label{text-align:left;padding:6px 0 6px 12px;background:transparent;border:0;color:var(--ink);font:inherit;font-size:.96rem;cursor:pointer;border-left:2px solid transparent;line-height:1.3}
     #curved-system .layer-label[aria-pressed=true]{border-left-color:var(--lime);font-weight:750}
     #curved-system .layer-label small{display:block;font-size:.76rem;font-weight:400;color:#656b70;margin-top:5px}
-    #curved-system .label-clear{top:16%}#curved-system .label-base{top:43%}#curved-system .label-surface{top:75%}
     #curved-system .system-detail{display:grid;grid-template-columns:1fr 1.15fr;column-gap:60px;row-gap:12px;padding:27px 0 15px;border-top:1px solid var(--line);min-height:202px}
     #curved-system .system-detail h2{font:750 clamp(1.4rem,2.3vw,2rem)/1.15 'Exo 2',sans-serif;margin:0 0 12px}
     #curved-system .system-detail p{margin:0;max-width:63ch}
@@ -71,12 +70,36 @@
     #curved-system .component-packaging dt{font-weight:650}
     #curved-system .component-packaging dd{margin:0}
     #curved-system [hidden]{display:none!important}
+    @media (width > 680px){
+      #curved-system .system-scene {
+        --art-height: min(34vw, clamp(240px, 100svh - 568px, 320px));
+        --art-width: calc(var(--art-height) * 660 / 470);
+        /* The three leader lines end at x=512 in the 660-unit SVG. */
+        --label-start: calc(var(--art-width) * 512 / 660);
+        max-width: calc(190px + var(--label-start) + 18rem);
+      }
+      #curved-system .system-visual {
+        display: grid;
+        align-self: center;
+        align-items: center;
+        grid-template-columns: var(--label-start) 1fr;
+        grid-template-rows: 10% 26% 27% 37%;
+        height: var(--art-height);
+      }
+      #curved-system .layer-art {
+        grid-area: 1 / 1 / -1 / -1;
+        width: var(--art-width);
+      }
+      #curved-system .layer-label { position: relative; grid-column: 2; }
+      #curved-system .label-clear { grid-row: 2; }
+      #curved-system .label-base { grid-row: 3; }
+      #curved-system .label-surface { grid-row: 4; }
+    }
     @media(min-width:761px){
       #curved-system .system-intro{padding-top:18px}
       #curved-system h1{margin:10px 0 12px}
       #curved-system .system-hint{margin-top:8px}
-      #curved-system .system-scene{grid-template-columns:190px minmax(0,1fr);max-width:900px;margin-top:12px}
-      #curved-system .system-visual{max-height:clamp(240px,calc(100svh - 568px),320px)}
+      #curved-system .system-scene{margin-top:12px}
       #curved-system .system-materials{padding:8px 0 32px;gap:4px}
       #curved-system .material-button{--render-scale:.025px;padding:5px 3px}
       #curved-system .material-image{height:88px;margin-bottom:4px}
@@ -94,23 +117,27 @@
       #curved-system .material-image{height:81px}
       #curved-system .material-name{font-size:.75rem}
       #curved-system .system-materials{padding-bottom:48px}
-      #curved-system .layer-label{font-size:.81rem;left:76%;padding-left:7px}
+      #curved-system .layer-label{font-size:.81rem;padding-left:7px}
       #curved-system .layer-label small{font-size:.68rem}
       #curved-system .system-detail{gap:24px}
     }
     @media(max-width:680px){
       #curved-system .system-intro{padding-top:15px}
       #curved-system .system-scene{display:flex;flex-direction:column;margin-top:10px}
-      #curved-system .system-visual{order:0;width:100%;aspect-ratio:660/520;max-height:none}
+      #curved-system .system-visual{
+        --label-start:min(100% * 512 / 660, 100% - 6.6rem);
+        order:0;width:100%;aspect-ratio:660/520
+      }
+      #curved-system .layer-art{width:calc(var(--label-start) * 660 / 512)}
       #curved-system .system-materials{order:1;padding:10px 0 20px;grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:16px}
       #curved-system .material-pair{gap:0}
       #curved-system .material-button{--render-scale:.021px}
       #curved-system .material-image{height:76px}
       #curved-system .material-name{font-size:.74rem}
-      #curved-system .layer-label{left:76%;font-size:.81rem;padding-left:7px;overflow-wrap:anywhere}
+      #curved-system .layer-label{position:absolute;left:var(--label-start);right:0;overflow-wrap:anywhere}
       #curved-system .layer-label small{display:none}
-      #curved-system .label-clear{top:18%}#curved-system .label-base{top:46%}#curved-system .label-surface{top:77%}
-      #curved-system .label-surface{left:70%;font-size:.6875rem;overflow-wrap:normal;background:#fff}
+      #curved-system .label-clear{top:18%}#curved-system .label-base{top:46%}
+      #curved-system .label-surface{top:72%;font-size:.6875rem}
       #curved-system .system-detail{grid-template-columns:1fr;gap:20px;padding-top:22px}
       #curved-system .system-hint{font-size:.8rem}
     }
@@ -227,7 +254,7 @@
       root.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();select('layer',b.dataset.layer);}));
       select('layer','surface');
       const scene=root.querySelector('.system-scene');
-      const visual=root.querySelector('.system-visual');
+      const visual=root.querySelector('.layer-art');
       const pairs=[...root.querySelectorAll('.material-pair')];
       const connectors=root.querySelector('.system-connections');
       function drawConnections(){
@@ -243,7 +270,7 @@
           if(stacked){
             const sx=p.left-s.left+p.width/2;
             const sy=p.top-s.top-3;
-            const lane=i===0?7:19;
+            const lane=tx*(i===0?0.25:0.6);
             const turn=sy-(i===0?7:17);
             d=`M${sx} ${sy}V${turn}H${lane}V${ty}H${tx}`;
           }else{
