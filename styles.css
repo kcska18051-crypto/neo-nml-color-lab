@@ -3197,6 +3197,23 @@ html:has(.shade-product) {
 .partner-reference h2 { font: var(--title-section); margin-bottom: 1.35rem; }
 .partner-reference h3 { font: var(--title-card); margin: 0 0 .75rem; overflow-wrap: anywhere; }
 .partner-reference-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.partner-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.partner-steps h3 span {
+  display: block;
+  color: var(--lime-heading);
+  font-size: 1.25rem;
+  margin-bottom: .8rem;
+}
+.partner-reference-grid p { margin: 0; }
+.partnership-form .optional-field { font-weight: 400; color: #d0dce1; }
+@media (max-width: 47rem) {
+  .partner-steps { grid-template-columns: 1fr; }
+}
 
 .inner-page-hero {
   --page-hero-overlay: linear-gradient(90deg, #edf1f3 0%, #edf1f3 33%, #edf1f3ee 46%, #edf1f31a 82%);
@@ -3208,7 +3225,24 @@ html:has(.shade-product) {
 }
 .inner-page-hero--reviews { --page-hero-photo: url('assets/page-heroes/reviews.webp'); }
 .inner-page-hero--how-to-paint { --page-hero-photo: url('assets/page-heroes/how-to-paint.webp'); }
-.inner-page-hero--partners { --page-hero-photo: url('assets/page-heroes/partners.webp'); }
+/* Keep the entire photograph in flow, away from both the copy and the banner edge. */
+.inner-page-hero--partners { background: #edf1f3; }
+.inner-page-hero--partners .partnership-layout {
+  padding-block: clamp(1.4rem, 3vw, 2.5rem) var(--section-space);
+}
+.partner-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.partner-hero .purchase-action { margin-top: 1.5rem; }
+.partner-photo { display: block; width: 100%; height: auto; border-radius: var(--surface-radius); }
+@media (max-width: 48rem) {
+  .partner-hero { grid-template-columns: minmax(0, 1fr); }
+  .partner-hero .partnership-offer p { max-width: 55ch; }
+}
 .inner-page-hero--contacts { --page-hero-photo: url('assets/page-heroes/contacts.webp'); }
 .inner-page-hero-content {
   display: flex;

@@ -6,7 +6,7 @@
   <title>Сотрудничество — NeoEnamele</title>
   <link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=heading-fit">
+  <link rel="stylesheet" href="../styles.css?v=neo-partners-sv28">
 </head>
 <body id="top">
   <header class="site-header">
@@ -34,23 +34,14 @@
     <section class="partnership-section inner-page-hero inner-page-hero--partners" aria-labelledby="partner-page-title">
       <div class="wrap partnership-layout">
         <nav class="paint-guide-breadcrumb" aria-label="Путь к странице"><a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Сотрудничество</span></nav>
-        <div class="partnership-panel">
-          <div class="partnership-copy">
-            <h1 id="partner-page-title">Станьте нашим партнёром</h1>
-            <div class="partnership-products">
-              <img src="../assets/neo-base-canister.webp" alt="Канистра базовой эмали NeoEnamele" width="630" height="651" loading="lazy">
-              <img src="../assets/neo-base-enamel.webp" alt="Банка базовой эмали NeoEnamele" width="920" height="920" loading="lazy">
-            </div>
-          </div>
-          <div class="partnership-offer">
-            <p>Если вы хотите добавить базовые автоэмали NeoEnamele в свой ассортимент, расскажите нам о своей компании и регионе. Обсудим поставки и ответим на вопросы о продукции.</p>
-            <ul class="partnership-points" role="list">
-              <li><a href="../products/">Продукция NeoEnamele</a></li>
-              <li><a href="../colors/">Каталог цветов</a></li>
-              <li><a href="../where-to-buy/">Дилеры по регионам</a></li>
-            </ul>
+        <div class="partnership-panel partner-hero">
+          <div class="partnership-copy partnership-offer">
+            <h1 id="partner-page-title">Станьте партнёром NeoEnamele</h1>
+            <p>NeoEnamele развивает дилерскую сеть. Обсудим сотрудничество и условия работы в вашем регионе.</p>
             <a class="purchase-action" href="#callback">Обсудить сотрудничество</a>
           </div>
+          <img class="partner-photo" src="../assets/page-heroes/partner-colors.webp" width="1536" height="1024"
+               alt="Два партнёра рассматривают образцы цветов автоэмалей на складе" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -68,24 +59,30 @@
     <section class="partner-reference" aria-labelledby="partner-steps">
       <div class="wrap">
         <h2 id="partner-steps">Как стать партнёром</h2>
-        <div class="partner-reference-grid">
-          <article class="contacts-card"><h3>Рассказать о своём бизнесе</h3><p>Позвоните или оставьте заявку — познакомимся с вашей компанией и обсудим, как вы хотели бы работать с NeoEnamele.</p></article>
-          <article class="contacts-card"><h3>Согласовать первую поставку</h3><p>Поможем выбрать ассортимент, обсудим цены, оплату и доставку.</p></article>
-          <article class="contacts-card"><h3>Заключить договор</h3><p>Закрепим согласованные условия в дилерском договоре.</p></article>
-        </div>
+        <ol class="partner-reference-grid partner-steps">
+          <li class="contacts-card"><h3><span>01</span> Рассказать о своём бизнесе</h3><p>Позвоните или оставьте заявку — познакомимся с вашей компанией и обсудим, как вы хотели бы работать с NeoEnamele.</p></li>
+          <li class="contacts-card"><h3><span>02</span> Согласовать первую поставку</h3><p>Поможем выбрать ассортимент, обсудим цены, оплату и доставку.</p></li>
+          <li class="contacts-card"><h3><span>03</span> Заключить договор</h3><p>Закрепим согласованные условия в дилерском договоре.</p></li>
+        </ol>
       </div>
     </section>
     <section class="callback-section" aria-labelledby="contacts-feedback">
       <div class="wrap callback-layout">
         <div class="callback-copy partnership-copy">
-          <h2 id="contacts-feedback">Обратная связь</h2>
-          <p>Ответим на вопросы по ассортименту и обсудим поставки в ваш регион.</p>
+          <h2 id="contacts-feedback">Обсудим сотрудничество</h2>
+          <p>Позвоните, напишите нам или оставьте контакты — мы свяжемся с вами.</p>
+          <dl class="callback-contacts">
+            <div><dt>Для дилеров</dt><dd><a href="tel:+79201091234">+7 (920) 109-12-34</a></dd></div>
+            <div><dt>Почта</dt><dd><a href="mailto:fullprokraska@yandex.ru">fullprokraska@yandex.ru</a></dd></div>
+          </dl>
         </div>
         <form class="partnership-form" id="callback" method="post" data-form-preview aria-labelledby="partnership-form-title">
-          <h3 id="partnership-form-title">Заказать звонок по сотрудничеству</h3>
+          <h3 id="partnership-form-title">Заявка на сотрудничество</h3>
+          <p class="contacts-form-note">Оставьте имя и телефон, чтобы мы могли связаться с вами.</p>
           <div class="partnership-fields">
             <label>Имя <input name="name" autocomplete="name" maxlength="80" required></label>
             <label>Телефон <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+7" required></label>
+            <label>Почта <span class="optional-field">(необязательно)</span> <input type="email" name="email" autocomplete="email"></label>
           </div>
           <label class="partnership-consent">
             <input type="checkbox" name="consent" required>
@@ -95,8 +92,8 @@
             <input type="checkbox" name="terms" required>
             <span>Ознакомлен(а) с <a href="../privacy/">политикой конфиденциальности</a> и принимаю <a href="../terms/">пользовательское соглашение</a></span>
           </label>
-          <p class="contacts-form-note">Чтобы заказать обратный звонок, позвоните по номеру <a href="tel:+79201091234">8 920 109-12-34</a>.</p>
-          <button class="purchase-action" type="submit" disabled>Перезвоните мне</button>
+          <p class="contacts-form-note">Отправка заявки пока не подключена.</p>
+          <button class="purchase-action" type="submit" disabled>Свяжитесь со мной</button>
         </form>
       </div>
     </section>
