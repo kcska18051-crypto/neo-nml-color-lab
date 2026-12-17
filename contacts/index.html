@@ -7,7 +7,7 @@
   <title>Контакты — NeoEnamele</title>
   <link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=neo-client-heroes">
+  <link rel="stylesheet" href="../styles.css?v=neo-contacts-sv34">
 </head>
 <body id="top" class="contacts-body">
   <header class="site-header">
@@ -37,28 +37,26 @@
       <nav class="paint-guide-breadcrumb" aria-label="Путь к странице">
         <a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Контакты</span>
       </nav>
-      <h1 id="contacts-page-title" class="purchase-title">Контакты</h1>
-      <p class="contacts-lead">Свяжитесь с ООО «Прокрасим», производителем автоэмалей NeoEnamele.</p>
+      <h1 id="contacts-page-title" class="purchase-title">Свяжитесь <span>с NeoEnamele</span></h1>
+      <p class="contacts-lead">ООО «ПРОКРАСИМ» — производитель авторемонтных лакокрасочных материалов.</p>
       </div>
     </section>
     <section class="wrap contacts-layout">
       <div class="contacts-grid">
-        <article class="contacts-card"><h2>Общий телефон</h2><a href="tel:+78001002593">8 800 100-25-93</a></article>
-        <article class="contacts-card"><h2>Для дилеров</h2><a href="tel:+79201091234">8 920 109-12-34</a></article>
-        <article class="contacts-card"><h2>Электронная почта</h2><a href="mailto:fullprokraska@yandex.ru">fullprokraska@yandex.ru</a></article>
-        <article class="contacts-card"><h2>Мессенджеры</h2><p><a href="https://max.ru/u/f9LHodD0cOJMJ3g-8sNAI1xlirX9piKlwpp16gzn_HkL9EM0x6HnT4PjrMY">Написать в MAX</a></p><a href="https://t.me/+79301091234">Написать в Telegram</a></article>
+        <article class="contacts-card"><h2>Общий телефон</h2><a href="tel:+78001002593">+7 (800) 100-25-93</a></article>
+        <article class="contacts-card"><h2>Для дилеров</h2><a href="tel:+79201091234">+7 (920) 109-12-34</a></article>
+        <article class="contacts-card"><h2>Почта</h2><a href="mailto:fullprokraska@yandex.ru">fullprokraska@yandex.ru</a></article>
       </div>
     </section>
     <section class="callback-section" aria-labelledby="contacts-feedback">
       <div class="wrap callback-layout">
         <div class="callback-copy partnership-copy">
           <h2 id="contacts-feedback">Обратная связь</h2>
-          <p>Поможем разобраться в ассортименте, способах покупки и сотрудничестве.</p>
+          <p id="contacts-prompt">Оставьте имя и телефон для связи.</p>
         </div>
-        <form class="partnership-form" id="callback" method="post" data-form-preview aria-labelledby="partnership-form-title">
-          <h2 id="partnership-form-title">Заказать звонок</h2>
+        <form class="partnership-form" id="callback" method="post" data-form-preview aria-labelledby="contacts-feedback" aria-describedby="contacts-prompt">
           <div class="partnership-fields">
-            <label>Имя <input name="name" autocomplete="name" maxlength="80" required></label>
+            <label>Ваше имя <input name="name" autocomplete="name" maxlength="80" required></label>
             <label>Телефон <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+7" required></label>
           </div>
           <label class="partnership-consent">
@@ -69,8 +67,8 @@
             <input type="checkbox" name="terms" required>
             <span>Ознакомлен(а) с <a href="../privacy/">политикой конфиденциальности</a> и принимаю <a href="../terms/">пользовательское соглашение</a></span>
           </label>
-          <p class="contacts-form-note">Чтобы заказать обратный звонок, позвоните по номеру <a href="tel:+78001002593">8 800 100-25-93</a>.</p>
-          <button class="purchase-action" type="submit" disabled>Перезвоните мне</button>
+          <p class="contacts-form-note">Отправка заявки пока не подключена.</p>
+          <button class="purchase-action" type="submit" disabled>Оставить заявку</button>
         </form>
       </div>
     </section>

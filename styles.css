@@ -1881,7 +1881,9 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
 .contacts-layout {
   padding-block: clamp(2rem, 5vw, 4rem) var(--section-space);
 }
-.contacts-lead { margin: .9rem 0 1.8rem; color: #47545e; }
+.contacts-page .purchase-title { margin-bottom: 1rem; }
+.contacts-page .purchase-title span { white-space: nowrap; }
+.contacts-lead { margin: 0; color: #344149; }
 .contacts-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1902,14 +1904,19 @@ h2 { line-height: 1.06; margin-block: 0 .55em; font-size: clamp(1.65rem, 4vw, 2.
   text-underline-offset: .22em;
 }
 .contacts-card a:is(:hover, :focus-visible) { color: #293900; }
-.contacts-page .partnership-form h2 { margin-top: 0; }
 .contacts-form-note { color: #d0dce1; font-size: .85rem; }
 .callback-copy > .callback-map {
   color: #d7ea72;
   text-underline-offset: .22em;
 }
-@media (max-width: 42rem) {
+@media (max-width: 55rem) {
+  .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.27fr); }
+}
+@media (max-width: 45rem) {
   .contacts-grid { grid-template-columns: 1fr; }
+  .contacts-page .inner-page-hero--contacts {
+    --page-hero-overlay: linear-gradient(90deg, #edf1f3 3%, #edf1f3ed 37%, #edf1f3b3 100%);
+  }
 }
 @media (max-width: 22rem) {
   .contacts-body .site-footer-nav { grid-template-columns: minmax(0, 1fr); }
