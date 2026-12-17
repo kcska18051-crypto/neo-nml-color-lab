@@ -16,6 +16,32 @@ async function verifyRibbon(page, selector) {
   assert.ok(await ribbon.evaluate(node => node.scrollLeft > 0), selector + ' must scroll');
 }
 
+async function verifyMobileFooter(page) {
+  const footer = page.locator('#footer');
+  const groups = await footer.locator('.site-footer-contacts > div').evaluateAll(nodes =>
+    nodes.map(node => node.getBoundingClientRect().toJSON()));
+  assert.equal(groups.length, 4);
+  for (const [i, group] of groups.entries()) {
+    assert.equal(group.left, groups[0].left);
+    if (i) assert.ok(group.top >= groups[i - 1].bottom, 'Footer contacts must stack vertically');
+  }
+  const mail = footer.locator('a[href^="mailto:"]');
+  assert.equal(await mail.getAttribute('href'), 'mailto:fullprokraska@yandex.ru');
+  const textBounds = locator => locator.evaluate(node => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    return Array.from(range.getClientRects(), rect => rect.toJSON());
+  });
+  assert.equal((await textBounds(mail)).length, 1, 'Footer email must fit on one line');
+  const logo = await footer.locator('.site-footer-brand img').boundingBox();
+  const [tagline] = await textBounds(footer.locator('.site-footer-tagline'));
+  assert.ok(tagline.top >= logo.y + logo.height && Math.abs(tagline.left - logo.x) < 1,
+    'Footer slogan must align below the logo');
+  const back = await footer.locator('a[href="#top"]').boundingBox();
+  assert.ok(back.x >= logo.x + logo.width && back.y < logo.y + logo.height && back.y + back.height > logo.y,
+    'Back to top must be beside the logo');
+}
+
 async function run() {
   const browser = await webkit.launch();
   try {
@@ -28,6 +54,7 @@ async function run() {
         const header = page.locator('.site-header');
         assert.equal(await header.evaluate(node => getComputedStyle(node).position), 'fixed', 'Shared styles must load');
         if (width === 390) {
+          await verifyMobileFooter(page);
           const toggle = page.getByRole('button', { name: 'Меню', exact: true });
           await toggle.click();
           await page.locator('#site-navigation').waitFor({ state: 'visible' });
