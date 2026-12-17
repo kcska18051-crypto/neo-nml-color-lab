@@ -6,7 +6,7 @@
   <title>Где купить — NeoEnamele</title>
   <link rel="icon" href="../assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=neo-slogan-approved">
+  <link rel="stylesheet" href="../styles.css?v=neo-dealers-sv16">
 </head>
 <body id="top">
   <header class="site-header">
@@ -35,7 +35,7 @@
       <div class="wrap dealers-intro">
         <nav class="paint-guide-breadcrumb" aria-label="Путь к странице"><a href="../">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Где купить</span></nav>
         <h1 class="purchase-title" id="dealers-title">Где купить NeoEnamele</h1>
-        <p>Выберите регион, чтобы найти дилера, или закажите эмаль на маркетплейсе.</p>
+        <p>Выберите удобный способ покупки: на маркетплейсе или у дилера в вашем регионе.</p>
         <div class="dealers-actions">
           <a class="purchase-action" href="#marketplaces">Маркетплейсы</a>
           <a class="dealers-secondary" href="#dealers">Найти дилера</a>
@@ -47,18 +47,32 @@
     </div>
     <section class="dealers-market" id="marketplaces" aria-labelledby="market-title">
       <div class="wrap dealers-market-layout">
-        <h2 id="market-title">Покупка на маркетплейсах</h2>
-        <div class="dealers-market-links">
-          <a class="purchase-marketplace" href="https://www.ozon.ru/seller/neoenamele-glosaniko/brand/neoenamele-101873839/"><img src="../assets/marketplaces/ozon.svg" alt="Ozon" width="485" height="106"></a>
-          <a class="purchase-marketplace" href="https://www.wildberries.ru/seller/250030123?sort=popular&amp;page=1&amp;fbrand=312209558"><img src="../assets/marketplaces/wildberries.svg" alt="Wildberries" width="1001" height="155"></a>
-          <a class="purchase-marketplace" href="https://market.yandex.ru/business--neoenamele-glosaniko/216469173?glfilter=7893318%3A73884561"><img src="../assets/marketplaces/yandex-market.svg" alt="Яндекс Маркет" width="190" height="32"></a>
+        <div>
+          <h2 id="market-title">Покупка на маркетплейсах</h2>
+          <p>Выберите удобную площадку</p>
+        </div>
+        <div class="dealers-market-links dealer-market-grid">
+          <a class="dealer-market-card" href="https://www.ozon.ru/seller/neoenamele-glosaniko/brand/neoenamele-101873839/">
+            <img src="../assets/marketplaces/ozon.svg" alt="" width="485" height="106">
+            <strong>Ozon</strong>
+            <span class="purchase-action">Перейти в магазин</span>
+          </a>
+          <a class="dealer-market-card" href="https://www.wildberries.ru/seller/250030123?sort=popular&amp;page=1&amp;fbrand=312209558">
+            <img src="../assets/marketplaces/wildberries.svg" alt="" width="1001" height="155">
+            <strong>Wildberries</strong>
+            <span class="purchase-action">Перейти в магазин</span>
+          </a>
+          <a class="dealer-market-card" href="https://market.yandex.ru/business--neoenamele-glosaniko/216469173?glfilter=7893318%3A73884561">
+            <img src="../assets/marketplaces/yandex-market.svg" alt="" width="190" height="32">
+            <strong>Яндекс Маркет</strong>
+            <span class="purchase-action">Перейти в магазин</span>
+          </a>
         </div>
       </div>
     </section>
     <section class="dealers-directory" id="dealers" aria-labelledby="directory-title">
       <div class="wrap dealers-directory-layout">
         <h2 id="directory-title">Найдите дилера в вашем регионе</h2>
-        <p class="dealers-directory-lead">Укажите регион, чтобы посмотреть доступные способы покупки.</p>
         <div class="dealer-search-layout">
           <div class="dealer-filter" hidden>
             <label for="dealer-region">Ваш регион</label>
@@ -154,137 +168,279 @@
                 <option value="83">Ямало-Ненецкий автономный округ</option>
                 <option value="76">Ярославская область</option>
             </select>
+            <p class="dealers-directory-lead" hidden>Выберите регион, чтобы посмотреть доступные способы покупки продукции NeoEnamele.</p>
           </div>
-          <div class="dealer-result">
-            <p class="dealer-selected" hidden></p>
-            <h3 class="dealer-status" id="dealer-status" role="status">Выберите регион, чтобы увидеть доступные способы покупки.</h3>
+          <div class="dealer-result" aria-live="polite" aria-atomic="true">
+            <p class="dealer-status" id="dealer-status" hidden>Выберите регион — покажем доступные способы покупки</p>
             <ul class="dealer-grid" role="list" hidden></ul>
-            <template id="dealer-market-options">
-              <div class="dealer-market-options">
-                <p>Вы можете купить эмаль на маркетплейсах.</p>
-                <div class="dealer-market-grid"></div>
-              </div>
-            </template>
+            <div class="dealer-market-options" hidden>
+              <h3>Дилера в выбранном регионе пока нет</h3>
+              <p>Вы можете купить материалы NeoEnamele на маркетплейсах.</p>
+            </div>
           <template id="dealer-cards">
               <li class="dealer-card" data-region="30">
                 <h3>Астраханская область</h3>
-                <p>ООО &quot;БЭЙС АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79624448959">8 (962) 444- 89-59</a> <a href="mailto:zrv@baseavto.ru">zrv@baseavto.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;БЭЙС АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79624448959">8 (962) 444-89-59</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:zrv@baseavto.ru">zrv@baseavto.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="35">
                 <h3>Вологодская область</h3>
-                <p>ИП Суслов М.В. (Автоколор)</p>
-                <div class="dealer-contact"><a href="tel:+78172536668">8 (8172) 53-66-68</a> <a href="mailto:color-auto@mail.ru">color-auto@mail.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ИП Суслов М.В. (Автоколор)</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+78172536668">8 (8172) 53-66-68</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:color-auto@mail.ru">color-auto@mail.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="7">
                 <h3>Кабардино-Балкарская Республика</h3>
-                <p>ООО &quot;БЭЙС АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79620008592">8 (962) 000-85-92</a> <a href="mailto:info@baseavto.ru">info@baseavto.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;БЭЙС АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79620008592">8 (962) 000-85-92</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:info@baseavto.ru">info@baseavto.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="9">
                 <h3>Карачаево-Черкесская Республика</h3>
-                <p>ООО &quot;БЭЙС АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79620008592">8 (962) 000-85-92</a> <a href="mailto:info@baseavto.ru">info@baseavto.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;БЭЙС АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79620008592">8 (962) 000-85-92</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:info@baseavto.ru">info@baseavto.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="23">
                 <h3>Краснодарский край</h3>
-                <p>ООО &quot;БЭЙС АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79887062380">8 (988) 706-23-80</a> <a href="mailto:la@baseavto.ru">la@baseavto.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;БЭЙС АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79887062380">8 (988) 706-23-80</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:la@baseavto.ru">la@baseavto.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="45">
                 <h3>Курганская область</h3>
-                <p>ООО &quot;ЭКОПОЛ УРАЛ&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79222111711">8 (922) 211-17-11</a> <a href="mailto:info@ecopol-ural.ru">info@ecopol-ural.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;ЭКОПОЛ УРАЛ&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79222111711">8 (922) 211-17-11</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:info@ecopol-ural.ru">info@ecopol-ural.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="48">
                 <h3>Липецкая область</h3>
-                <p>ИП Косарев И.А. (Кузов Маркет)</p>
-                <div class="dealer-contact"><a href="tel:+79931866368">8 (993) 186-63-68</a> <a href="mailto:kosarev-tmb@ya.ru">kosarev-tmb@ya.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ИП Косарев И.А. (Кузов Маркет)</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79931866368">8 (993) 186-63-68</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:kosarev-tmb@ya.ru">kosarev-tmb@ya.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="59">
                 <h3>Пермский край</h3>
-                <p>ООО &quot;ФОРА&quot;</p>
-                <div class="dealer-contact"><a href="tel:+73422062633">8 (342) 20-62-633</a> <a href="mailto:fora@fora-perm.ru">fora@fora-perm.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;ФОРА&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+73422062633">8 (342) 20-62-633</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:fora@fora-perm.ru">fora@fora-perm.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="25">
                 <h3>Приморский край</h3>
-                <p>ООО &quot;ФАБРИКА ЦВЕТА&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79147059922">8 (914) 705‒99‒22</a> <a href="mailto:info@colorfactory.ru">info@colorfactory.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;ФАБРИКА ЦВЕТА&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79147059922">8 (914) 705-99-22</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:info@colorfactory.ru">info@colorfactory.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="1">
                 <h3>Республика Адыгея</h3>
-                <p>ООО &quot;БЭЙС АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79887062380">8 (988) 706-23-80</a> <a href="mailto:la@baseavto.ru">la@baseavto.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;БЭЙС АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79887062380">8 (988) 706-23-80</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:la@baseavto.ru">la@baseavto.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="2">
                 <h3>Республика Башкортостан</h3>
-                <p>ИП Курышев А.П.</p>
-                <div class="dealer-contact"><a href="tel:+79173456879">8 (917) 345-68-79</a> <a href="mailto:avtokolor1@mail.ru">avtokolor1@mail.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ИП Курышев А.П.</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79173456879">8 (917) 345-68-79</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:avtokolor1@mail.ru">avtokolor1@mail.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="5">
                 <h3>Республика Дагестан</h3>
-                <p>ИП Хаджахмедов Р.Р.</p>
-                <div class="dealer-contact"><a href="tel:+79285510231">8 (928) 551-02-31</a> <a href="mailto:rashid-lkm@mail.ru">rashid-lkm@mail.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ИП Хаджахмедов Р.Р.</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79285510231">8 (928) 551-02-31</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:rashid-lkm@mail.ru">rashid-lkm@mail.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="6">
                 <h3>Республика Ингушетия</h3>
-                <p>ООО &quot;БЭЙС АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79620008592">8 (962) 000-85-92</a> <a href="mailto:info@baseavto.ru">info@baseavto.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;БЭЙС АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79620008592">8 (962) 000-85-92</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:info@baseavto.ru">info@baseavto.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="15">
                 <h3>Республика Северная Осетия - Алания</h3>
-                <p>ООО &quot;БЭЙС АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79620008592">8 (962) 000-85-92</a> <a href="mailto:info@baseavto.ru">info@baseavto.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;БЭЙС АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79620008592">8 (962) 000-85-92</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:info@baseavto.ru">info@baseavto.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="61">
                 <h3>Ростовская область</h3>
-                <p>ИП Капля Р.О. (сеть магазинов &quot;ПУЛЬВЕР&quot;)</p>
-                <div class="dealer-contact"><a href="tel:+79188515300">8 (918) 851-53-00</a> <a href="mailto:sale@pulver-rostov.ru">sale@pulver-rostov.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ИП Капля Р.О. (сеть магазинов &quot;ПУЛЬВЕР&quot;)</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79188515300">8 (918) 851-53-00</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:sale@pulver-rostov.ru">sale@pulver-rostov.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="63">
                 <h3>Самарская область</h3>
-                <p>ООО &quot;ЭКОНОМ АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79379909262">8 (937) 990-92-62</a> <a href="tel:+79276577489">8 (927) 657 -74-89</a> <a href="mailto:vos06@yandex.ru">vos06@yandex.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;ЭКОНОМ АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79379909262">8 (937) 990-92-62</a> <a href="tel:+79276577489">8 (927) 657-74-89</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:vos06@yandex.ru">vos06@yandex.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="64">
                 <h3>Саратовская область</h3>
-                <p>ИП Журавлева О.Н. (Автоэмали)</p>
-                <div class="dealer-contact"><a href="tel:+79272660903">8 (927) 266-09-03</a> <a href="mailto:kam-9999@mail.ru">kam-9999@mail.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ИП Журавлева О.Н. (Автоэмали)</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79272660903">8 (927) 266-09-03</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:kam-9999@mail.ru">kam-9999@mail.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="66">
                 <h3>Свердловская область</h3>
-                <p>ООО &quot;ЭКОПОЛ УРАЛ&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79222111711">8 (922) 211-17-11</a> <a href="mailto:info@ecopol-ural.ru">info@ecopol-ural.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;ЭКОПОЛ УРАЛ&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79222111711">8 (922) 211-17-11</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:info@ecopol-ural.ru">info@ecopol-ural.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="26">
                 <h3>Ставропольский край</h3>
-                <p>ООО &quot;БЭЙС АВТО&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79624293151">8 (962) 429-31-51</a> <a href="mailto:rsn@baseavto.ru">rsn@baseavto.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;БЭЙС АВТО&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79624293151">8 (962) 429-31-51</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:rsn@baseavto.ru">rsn@baseavto.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="68">
                 <h3>Тамбовская область</h3>
-                <p>ООО &quot;АВТОКОМПЛЕКТ&quot;</p>
-                <div class="dealer-contact"><a href="tel:+74752454763">8 (4752) 45-47-63</a> <a href="mailto:Autoemali@mail.ru">Autoemali@mail.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;АВТОКОМПЛЕКТ&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+74752454763">8 (4752) 45-47-63</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:Autoemali@mail.ru">Autoemali@mail.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="72">
                 <h3>Тюменская область</h3>
-                <p>ООО &quot;ЭКОПОЛ УРАЛ&quot;</p>
-                <div class="dealer-contact"><a href="tel:+79222111711">8 (922) 211-17-11</a> <a href="mailto:info@ecopol-ural.ru">info@ecopol-ural.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;ЭКОПОЛ УРАЛ&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79222111711">8 (922) 211-17-11</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:info@ecopol-ural.ru">info@ecopol-ural.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="81">
                 <h3>Ханты-Мансийский АО - Югра</h3>
-                <p>ООО &quot;АВТО МАКСИМУМ&quot;</p>
-                <div class="dealer-contact"><a href="tel:+73462556001">8 (3462) 556-001</a> <a href="tel:+79120899549">8 (912) 089-95-49</a> <a href="mailto:surgutautomaximum@mail.ru">surgutautomaximum@mail.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ООО &quot;АВТО МАКСИМУМ&quot;</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+73462556001">8 (3462) 556-001</a> <a href="tel:+79120899549">8 (912) 089-95-49</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:surgutautomaximum@mail.ru">surgutautomaximum@mail.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="74">
                 <h3>Челябинская область</h3>
-                <p>ИП Паламарчук К.В. (Мир красок)</p>
-                <div class="dealer-contact"><a href="tel:+73517779071">8 (351) 777-90-71</a> <a href="mailto:mir_krasok74@mail.ru">mir_krasok74@mail.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ИП Паламарчук К.В. (Мир красок)</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+73517779071">8 (351) 777-90-71</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:mir_krasok74@mail.ru">mir_krasok74@mail.ru</a></dd>
+                </dl>
               </li>
               <li class="dealer-card" data-region="20">
                 <h3>Чеченская Республика</h3>
-                <p>ИП Хаджахмедов Р.Р.</p>
-                <div class="dealer-contact"><a href="tel:+79635905553">8 (963) 590-55-53</a> <a href="mailto:Rashid-lkm@mail.ru">Rashid-lkm@mail.ru</a></div>
+                <span class="dealer-badge">Официальный дилер</span>
+                <p class="dealer-company">ИП Хаджахмедов Р.Р.</p>
+                <dl class="dealer-contact">
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79635905553">8 (963) 590-55-53</a></dd>
+                  <dt>Почта</dt>
+                  <dd><a href="mailto:Rashid-lkm@mail.ru">Rashid-lkm@mail.ru</a></dd>
+                </dl>
               </li>
             </template>
             <noscript><p>Включите JavaScript для поиска дилера или <a href="#marketplaces">перейдите к маркетплейсам</a>.</p></noscript>
@@ -296,7 +452,7 @@
       <div class="wrap dealers-support-layout">
         <div>
           <h2 id="dealers-support-title">Поможем с выбором</h2>
-          <p>Свяжитесь с нами, если нужна помощь с покупкой эмали.</p>
+          <p>Свяжитесь с NeoEnamele, если нужна помощь с покупкой материалов.</p>
         </div>
         <div class="dealers-actions">
           <a class="purchase-action" href="tel:+78001002593">8 800 100-25-93</a>
@@ -336,6 +492,6 @@
     </div>
   </footer>
   <script src="../navigation.js?v=legal-pages" defer></script>
-  <script src="dealers.js?v=dealer-fallback-only" defer></script>
+  <script src="dealers.js?v=neo-dealers-sv16" defer></script>
 </body>
 </html>
