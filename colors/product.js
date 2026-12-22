@@ -212,7 +212,7 @@ function showProduct(make, shade) {
 
 async function loadProduct() {
   try {
-    const response = await fetch('assortment.json?v=palette-copy-2');
+    const response = await fetch('assortment.json?v=three-shade-surfaces');
     if (!response.ok) throw new Error('Catalog unavailable');
     const catalog = await response.json();
     const make = catalog.find(item => item.id === params.get('make'));

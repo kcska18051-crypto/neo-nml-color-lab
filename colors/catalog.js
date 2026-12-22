@@ -297,7 +297,7 @@ async function loadCatalog() {
   makes.hidden = true;
   shades.hidden = false;
   try {
-    const response = await fetch('assortment.json?v=palette-copy-2');
+    const response = await fetch('assortment.json?v=three-shade-surfaces');
     if (!response.ok) throw new Error('Catalog data unavailable');
     const catalog = await response.json();
     const make = catalog.find(entry => entry.id === makeId);
